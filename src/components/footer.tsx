@@ -202,10 +202,32 @@ export function Footer() {
             <p className="type-eyebrow text-[color:var(--muted)]">
               © {new Date().getFullYear()} {site.name}
             </p>
-            <p className="type-eyebrow mt-2 max-w-md text-[color:var(--muted)]">
-              Юридические документы (политика конфиденциальности, оферта,
-              согласие на обработку данных) появятся после согласования.
-            </p>
+            <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <li>
+                <Link
+                  href="/privacy"
+                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
+                >
+                  Политика конфиденциальности
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/offer"
+                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
+                >
+                  Публичная оферта
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/consent"
+                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
+                >
+                  Согласие на обработку данных
+                </Link>
+              </li>
+            </ul>
           </div>
           <p className="type-eyebrow text-[color:var(--muted)]">
             Тишина · Присутствие · Любовь

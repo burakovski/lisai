@@ -92,15 +92,15 @@ export function HomeAbout() {
               </span>
             </h3>
 
-            <div className="mt-12 grid items-start gap-10 md:mt-14 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:mt-16 lg:gap-14">
-              <div className="relative z-0">
-                <div className="relative aspect-[3/4] w-full max-w-[280px] overflow-hidden bg-[color:var(--ink)] md:max-w-[300px]">
+            <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:gap-10 lg:gap-14">
+              <div className="relative z-0 md:-mt-[4.5rem] lg:-mt-[5.5rem]">
+                <div className="relative aspect-[3/4] w-full max-w-[360px] overflow-hidden bg-[color:var(--ink)] md:max-w-[440px]">
                   <Image
                     src="/images/margarita-v2.webp"
                     alt=""
                     fill
                     className="object-cover object-[48%_20%] grayscale"
-                    sizes="(max-width: 768px) 70vw, 300px"
+                    sizes="(max-width: 768px) 80vw, 440px"
                     style={{ imageOrientation: "none" }}
                   />
                 </div>

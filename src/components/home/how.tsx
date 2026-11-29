@@ -13,12 +13,9 @@ export function HomeHow() {
             <h2 className="type-title mt-8 max-w-[14rem] text-[clamp(2.4rem,5vw,4.5rem)] text-[color:var(--ink)] md:max-w-[18rem]">
               {how.title}
             </h2>
-            <p className="type-display mt-14 text-[clamp(2.25rem,5.5vw,4.25rem)] text-[color:var(--ink)]">
-              между строк
-            </p>
           </div>
 
-          <div className="border-t border-[color:var(--ink)] pt-8 md:pt-10 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-2 xl:pl-16">
+          <div>
             {how.paragraphs.map((p, i) => (
               <p
                 key={p}

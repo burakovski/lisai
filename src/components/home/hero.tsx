@@ -55,10 +55,7 @@ export function HomeHero() {
           >
             {hero.brand}
           </h1>
-          <p className="type-lead mt-7 max-w-[28rem] text-[clamp(1.25rem,2.2vw,1.75rem)] text-[color:var(--ink)]">
-            {hero.h1}
-          </p>
-          <p className="type-body-caps mt-5 max-w-[26rem] text-[color:var(--ink-soft)]">
+          <p className="type-body-caps mt-7 max-w-[26rem] text-[color:var(--ink-soft)]">
             {hero.lead}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">

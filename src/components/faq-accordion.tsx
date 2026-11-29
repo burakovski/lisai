@@ -1,12 +1,13 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 type Item = { q: string; a: string };
 
 export function FaqAccordion({ items }: { items: readonly Item[] }) {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <div className="divide-y divide-[color:var(--line)] border-y border-[color:var(--line)]">
@@ -16,22 +17,21 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
           <div key={item.q}>
             <button
               type="button"
-              className="flex w-full items-start justify-between gap-6 py-6 text-left transition hover:opacity-70"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left transition hover:opacity-70"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
             >
               <span className="type-lead max-w-[40rem] text-[clamp(1.1rem,1.6vw,1.35rem)] text-[color:var(--ink)]">
                 {item.q}
               </span>
-              <span
+              <ChevronDown
                 className={cn(
-                  "mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center text-sm text-[color:var(--muted)] transition-transform",
-                  isOpen && "rotate-45",
+                  "h-8 w-8 shrink-0 text-[color:var(--ink)] transition-transform duration-300",
+                  isOpen && "rotate-180",
                 )}
+                strokeWidth={1.5}
                 aria-hidden
-              >
-                +
-              </span>
+              />
             </button>
             <div
               className={cn(
