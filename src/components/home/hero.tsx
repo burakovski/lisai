@@ -50,7 +50,7 @@ export function HomeHero() {
       <div className="relative z-[2] mx-auto flex max-w-[1680px] flex-col justify-end px-5 pb-14 pt-4 md:min-h-[100svh] md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14">
         <div className="reveal max-w-[40rem] md:max-w-[44rem] md:pt-16">
           <h1
-            className="type-display text-[clamp(3.5rem,9vw,7.5rem)] text-[color:var(--ink)]"
+            className="type-display text-[clamp(4.25rem,11vw,9.5rem)] text-[color:var(--ink)]"
             style={{ lineHeight: 0.98 }}
           >
             {hero.brand}

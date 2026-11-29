@@ -10,7 +10,7 @@ export function HomeHow() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 xl:gap-28">
           <div>
             <SectionEyebrow className="max-w-[12rem]">Практика</SectionEyebrow>
-            <h2 className="type-title mt-8 max-w-[14rem] text-[clamp(2.4rem,5vw,4.5rem)] text-[color:var(--ink)] md:max-w-[18rem]">
+            <h2 className="type-title mt-8 max-w-[14rem] text-[clamp(3rem,6vw,5.5rem)] text-[color:var(--ink)] md:max-w-[18rem]">
               {how.title}
             </h2>
           </div>

@@ -14,7 +14,7 @@ export function HomeFinalCta() {
           <SectionEyebrow className="mx-auto max-w-[22rem]">
             {finalCta.text}
           </SectionEyebrow>
-          <h2 className="type-display mt-10 text-[clamp(2.75rem,8vw,6rem)] text-[color:var(--ink)]">
+          <h2 className="type-display mt-10 text-[clamp(3.5rem,10vw,7.5rem)] text-[color:var(--ink)]">
             {finalCta.title}
           </h2>
           <Link

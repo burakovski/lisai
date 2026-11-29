@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -24,10 +24,10 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
               <span className="type-lead max-w-[40rem] text-[clamp(1.1rem,1.6vw,1.35rem)] text-[color:var(--ink)]">
                 {item.q}
               </span>
-              <ChevronDown
+              <Heart
                 className={cn(
-                  "h-8 w-8 shrink-0 text-[color:var(--ink)] transition-transform duration-300",
-                  isOpen && "rotate-180",
+                  "h-8 w-8 shrink-0 fill-[color:var(--ink)] text-[color:var(--ink)] transition-transform duration-300",
+                  isOpen && "scale-110",
                 )}
                 strokeWidth={1.5}
                 aria-hidden

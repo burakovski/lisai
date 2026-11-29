@@ -5,36 +5,42 @@ import { cn } from "@/lib/utils";
 
 type AnimatedSmokeProps = {
   className?: string;
-  /** Overall density 0–1 */
   smokeDensity?: number;
-  /** Noise scale */
   smokeScale?: number;
-  /** Internal turbulence */
   smokeTurbulence?: number;
-  /** Alpha multiplier */
   smokeOpacity?: number;
-  /** Base animation speed */
   smokeSpeed?: number;
-  /** Cursor vortex radius (uv space) */
-  vortexRadius?: number;
-  /** Curl intensity */
-  vortexStrength?: number;
-  /** Directional push from cursor velocity */
-  windStrength?: number;
-  /** How long trail samples persist */
-  trailPersistence?: number;
-  /** How fast field recovers when idle */
-  recoverySpeed?: number;
+  /** Sensitivity multiplier for cursor impulse */
+  cursorSensitivity?: number;
+  /** Dead zone — uv/sec below this ≈ no reaction */
+  minCursorSpeed?: number;
+  /** Speed that maps to full impulse */
+  maxCursorSpeed?: number;
+  /** Peak directed impulse strength */
+  impulseStrength?: number;
+  /** How long motion continues after cursor stops (0–1, higher = longer) */
+  inertia?: number;
+  /** Per-frame decay of impulse when idle */
+  decay?: number;
+  /** Local influence radius in uv space */
+  influenceRadius?: number;
+  /** How much smoke expands along motion */
+  expansion?: number;
   tone?: "dark" | "light";
   scrollLinked?: boolean;
-  /** 1 = only right side */
   sideBias?: number;
   interactive?: boolean;
-  /** @deprecated use smokeDensity */
   intensity?: number;
-  /** @deprecated use smokeSpeed */
   speed?: number;
   opacity?: number;
+  /** @deprecated mapped to influenceRadius */
+  vortexRadius?: number;
+  /** @deprecated mapped to curl portion of impulse */
+  vortexStrength?: number;
+  /** @deprecated mapped to impulseStrength */
+  windStrength?: number;
+  trailPersistence?: number;
+  recoverySpeed?: number;
 };
 
 const VERT = `#version 300 es
@@ -62,13 +68,14 @@ uniform float u_scroll;
 uniform float u_mobile;
 uniform float u_tone;
 uniform float u_sideBias;
-uniform float u_vortexRadius;
-uniform float u_vortexStrength;
-uniform float u_windStrength;
 
-// Trail: xy = uv, zw = velocity (uv/frame-ish)
-uniform vec4 u_trail[8];
-uniform float u_trailStr[8];
+// Cursor impulse field
+uniform vec2 u_impPos;   // uv
+uniform vec2 u_impDir;   // unit direction * smoothed strength
+uniform float u_impAmt;  // 0–1 intensity
+uniform float u_radius;
+uniform float u_expansion;
+uniform float u_curl;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -100,7 +107,6 @@ float fbm(vec2 p, int octaves) {
   return v;
 }
 
-// Dense volumetric smoke sample
 float denseSmoke(vec2 p, float t, float turb, int octaves) {
   vec2 q = vec2(
     fbm(p + vec2(0.0, t * 0.045), octaves),
@@ -114,9 +120,7 @@ float denseSmoke(vec2 p, float t, float turb, int octaves) {
   float ridge = 1.0 - abs(fbm(p * 1.25 + r * 1.8 - t * 0.02, max(3, octaves - 1)) * 2.0 - 1.0);
   ridge = pow(ridge, 2.1);
   float body = mix(f, ridge, 0.32 + turb * 0.15);
-  float clumps = smoothstep(0.28, 0.78, body);
-  clumps = pow(clumps, 1.15);
-  return clumps;
+  return pow(smoothstep(0.28, 0.78, body), 1.15);
 }
 
 void main() {
@@ -127,49 +131,57 @@ void main() {
   float t = u_time * u_speed;
   int octaves = u_mobile > 0.5 ? 4 : 6;
 
-  // --- B. Cursor-driven vortex field (local curl + wind) ---
+  // --- Local directional impulse (not follow-the-cursor) ---
   vec2 displace = vec2(0.0);
   float turbBoost = 0.0;
+  float swell = 1.0;
 
-  for (int i = 0; i < 8; i++) {
-    float str = u_trailStr[i];
-    if (str < 0.001) continue;
-
-    vec2 c = (u_trail[i].xy - 0.5) * vec2(aspect, 1.0);
-    vec2 vel = u_trail[i].zw * vec2(aspect, 1.0);
+  if (u_impAmt > 0.001) {
+    vec2 c = (u_impPos - 0.5) * vec2(aspect, 1.0);
     vec2 d = p - c;
     float dist = length(d);
-    float R = u_vortexRadius * mix(1.0, 0.75, u_mobile);
-    float falloff = smoothstep(R, 0.0, dist);
-    falloff *= falloff;
+    float R = u_radius * mix(1.0, 0.85, u_mobile) * aspect * 0.55 + u_radius * 0.55;
+    // Soft wide falloff — no hard rim
+    float fall = 1.0 - smoothstep(0.0, R, dist);
+    fall = pow(fall, 1.8);
 
-    vec2 tangential = vec2(-d.y, d.x);
-    float tLen = length(tangential);
-    if (tLen > 0.0001) tangential /= tLen;
-    float spin = length(vel) * 18.0 + 0.35;
-    float sense = sign(vel.x * d.y - vel.y * d.x);
+    vec2 dir = u_impDir;
+    float dLen = length(dir);
+    if (dLen > 0.0001) dir /= dLen;
+
+    // Stretch / puff along motion
+    float along = u_impAmt * u_expansion * fall;
+    displace += dir * along * 0.28;
+
+    // Soft curl (swirl) — secondary, not dominant
+    vec2 tang = vec2(-d.y, d.x);
+    float tLen = length(tang);
+    if (tLen > 0.0001) tang /= tLen;
+    float sense = sign(dir.x * d.y - dir.y * d.x);
     if (abs(sense) < 0.01) sense = 1.0;
+    displace += tang * sense * u_impAmt * u_curl * fall * 0.16;
 
-    vec2 vortex = tangential * sense * spin * u_vortexStrength * falloff * str;
-    vec2 wind = vel * 14.0 * u_windStrength * falloff * str;
-    vec2 radial = (dist > 0.0001 ? d / dist : vec2(0.0)) * length(vel) * 6.0 * falloff * str;
+    // Gentle inflate ahead of the impulse
+    vec2 radial = dist > 0.0001 ? d / dist : dir;
+    displace += radial * u_impAmt * fall * 0.06 * u_expansion;
 
-    displace += vortex + wind + radial * 0.35;
-    turbBoost += falloff * str * length(vel) * 12.0;
+    turbBoost = fall * u_impAmt * 0.45;
+    swell = 1.0 - fall * u_impAmt * 0.07 * u_expansion;
   }
 
   float dMag = length(displace);
-  if (dMag > 0.55) displace *= 0.55 / dMag;
+  if (dMag > 0.22) displace *= 0.22 / dMag;
 
   vec2 sampleP = p - displace;
 
+  // --- Calm base smoke on the right ---
   vec2 pivot = vec2(0.34 * aspect, 0.02);
   float ang = t * 0.048;
   mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
-  vec2 local = rot * (sampleP - pivot);
+  vec2 local = rot * (sampleP - pivot) * swell;
 
   float sc = u_scale;
-  float turb = u_turbulence + turbBoost * 0.35;
+  float turb = u_turbulence + turbBoost;
 
   float s1 = denseSmoke(local * sc * 1.15 + vec2(0.2, 0.0), t, turb, octaves);
   float s2 = denseSmoke(local * sc * 1.55 + vec2(-1.1, 0.7), t * 0.92 + 7.0, turb * 1.1, octaves);
@@ -188,7 +200,6 @@ void main() {
   float edgeWisps = pow(max(s2 * s3, 0.0), 1.5) * spatial * 0.9;
   float density = clamp(body * 0.95 + edgeWisps * 0.35, 0.0, 1.0);
   density *= u_density * u_scroll;
-
   density *= smoothstep(0.0, 0.06, uv.y) * smoothstep(1.0, 0.92, uv.y);
   density *= smoothstep(1.0, 0.97, uv.x);
 
@@ -201,8 +212,6 @@ void main() {
     outColor = vec4(col, a * 0.85);
   }
 }`;
-
-const TRAIL_N = 8;
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   const sh = gl.createShader(type);
@@ -245,13 +254,15 @@ function scrollEnvelope(el: HTMLElement) {
   return Math.max(0, Math.min(1, progress));
 }
 
-type TrailPoint = {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  str: number;
-};
+/** Soft ramp through dead zone — no hard step */
+function speedCurve(speed: number, min: number, max: number) {
+  if (speed <= min * 0.5) return 0;
+  const softMin = min * 0.5;
+  const t = (speed - softMin) / Math.max(1e-6, max - softMin);
+  const c = Math.max(0, Math.min(1, t));
+  // Ease-in: slow ≈ invisible, fast ≈ strong
+  return c * c;
+}
 
 export function AnimatedSmoke({
   className,
@@ -260,11 +271,14 @@ export function AnimatedSmoke({
   smokeTurbulence = 0.55,
   smokeOpacity = 1,
   smokeSpeed,
-  vortexRadius = 0.32,
-  vortexStrength = 1,
-  windStrength = 0.85,
-  trailPersistence = 0.92,
-  recoverySpeed = 0.88,
+  cursorSensitivity = 1,
+  minCursorSpeed = 0.35,
+  maxCursorSpeed = 2.8,
+  impulseStrength = 1,
+  inertia = 0.94,
+  decay = 0.965,
+  influenceRadius,
+  expansion = 1,
   tone = "dark",
   scrollLinked = true,
   sideBias = 1,
@@ -272,9 +286,16 @@ export function AnimatedSmoke({
   intensity,
   speed,
   opacity = 1,
+  vortexRadius,
+  vortexStrength,
+  windStrength,
 }: AnimatedSmokeProps) {
   const density = smokeDensity ?? intensity ?? 0.95;
   const animSpeed = smokeSpeed ?? speed ?? 0.75;
+  const radius = influenceRadius ?? vortexRadius ?? 0.38;
+  const curlAmt = (vortexStrength ?? 0.7) * 0.55;
+  const impulsePeak = impulseStrength * (windStrength ?? 1);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -321,15 +342,12 @@ export function AnimatedSmoke({
       mobile: gl.getUniformLocation(prog, "u_mobile"),
       tone: gl.getUniformLocation(prog, "u_tone"),
       sideBias: gl.getUniformLocation(prog, "u_sideBias"),
-      vortexRadius: gl.getUniformLocation(prog, "u_vortexRadius"),
-      vortexStrength: gl.getUniformLocation(prog, "u_vortexStrength"),
-      windStrength: gl.getUniformLocation(prog, "u_windStrength"),
-      trail: Array.from({ length: TRAIL_N }, (_, i) =>
-        gl.getUniformLocation(prog, `u_trail[${i}]`),
-      ),
-      trailStr: Array.from({ length: TRAIL_N }, (_, i) =>
-        gl.getUniformLocation(prog, `u_trailStr[${i}]`),
-      ),
+      impPos: gl.getUniformLocation(prog, "u_impPos"),
+      impDir: gl.getUniformLocation(prog, "u_impDir"),
+      impAmt: gl.getUniformLocation(prog, "u_impAmt"),
+      radius: gl.getUniformLocation(prog, "u_radius"),
+      expansion: gl.getUniformLocation(prog, "u_expansion"),
+      curl: gl.getUniformLocation(prog, "u_curl"),
     };
 
     gl.useProgram(prog);
@@ -347,20 +365,24 @@ export function AnimatedSmoke({
     let visible = false;
     const start = performance.now();
     let scrollVal = scrollLinked ? 0 : 1;
+    let lastFrame = performance.now();
 
+    // Pointer tracking
     let lastX = 0.72;
     let lastY = 0.5;
     let hasPointer = false;
     let lastMoveAt = 0;
-    let spawnAcc = 0;
-    const trail: TrailPoint[] = Array.from({ length: TRAIL_N }, () => ({
+
+    // Smoothed instantaneous velocity (uv / sec)
+    const rawVel = { x: 0, y: 0 };
+    // Inertial impulse field
+    const impulse = {
       x: 0.72,
       y: 0.5,
-      vx: 0,
-      vy: 0,
-      str: 0,
-    }));
-    let trailHead = 0;
+      dirX: 0,
+      dirY: 0,
+      amt: 0,
+    };
 
     const section = wrap.closest("section") ?? wrap;
 
@@ -376,81 +398,102 @@ export function AnimatedSmoke({
       }
     };
 
-    const pushTrail = (x: number, y: number, vx: number, vy: number, str: number) => {
-      trailHead = (trailHead + 1) % TRAIL_N;
-      const p = trail[trailHead];
-      p.x = x;
-      p.y = y;
-      p.vx = vx;
-      p.vy = vy;
-      p.str = str;
-    };
-
     const onPointerMove = (e: PointerEvent) => {
       if (!interactive || !visible || isMobile) return;
       const rect = wrap.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) return;
       const x = (e.clientX - rect.left) / rect.width;
       const y = 1 - (e.clientY - rect.top) / rect.height;
+      const now = performance.now();
 
       if (hasPointer) {
+        const dt = Math.max(0.008, Math.min(0.05, (now - lastMoveAt || 16) / 1000));
+        // Use lastFrame-ish: store previous move time
+        const moveDt = Math.max(0.008, Math.min(0.064, (now - (lastMoveAt || now - 16)) / 1000));
         const dx = x - lastX;
         const dy = y - lastY;
-        const spd = Math.hypot(dx, dy);
-        if (spd > 0.0004) {
-          const str = Math.min(1, spd * 28);
-          spawnAcc += spd;
-          if (spawnAcc > 0.012) {
-            pushTrail(x, y, dx, dy, str);
-            spawnAcc = 0;
-          } else {
-            const p = trail[trailHead];
-            if (p.str > 0) {
-              p.x = x;
-              p.y = y;
-              p.vx = dx;
-              p.vy = dy;
-              p.str = Math.max(p.str, str);
-            }
-          }
-          lastMoveAt = performance.now();
-        }
+        // uv/sec
+        const vx = dx / moveDt;
+        const vy = dy / moveDt;
+        // Smooth velocity — avoid spikes
+        rawVel.x += (vx - rawVel.x) * 0.35;
+        rawVel.y += (vy - rawVel.y) * 0.35;
+        void dt;
       }
 
       lastX = x;
       lastY = y;
       hasPointer = true;
+      lastMoveAt = now;
     };
 
     const onPointerLeave = () => {
       hasPointer = false;
+      // Don't zero velocity instantly — inertia continues in draw
+    };
+
+    const onBlur = () => {
+      hasPointer = false;
+      rawVel.x = 0;
+      rawVel.y = 0;
     };
 
     const draw = (now: number) => {
       if (!running) return;
       resize();
+      const dt = Math.max(0.008, Math.min(0.05, (now - lastFrame) / 1000));
+      lastFrame = now;
+
       if (scrollLinked) {
         scrollVal += (scrollEnvelope(section as HTMLElement) - scrollVal) * 0.08;
       }
 
-      const idle = now - lastMoveAt > 90;
-      const decay = idle ? recoverySpeed * 0.96 : trailPersistence;
-
-      for (let i = 0; i < TRAIL_N; i++) {
-        const p = trail[i];
-        p.str *= decay;
-        if (idle) {
-          p.vx *= recoverySpeed;
-          p.vy *= recoverySpeed;
+      const moving = hasPointer && now - lastMoveAt < 48;
+      if (!moving) {
+        // Softly kill raw velocity after stop
+        rawVel.x *= Math.pow(0.82, dt * 60);
+        rawVel.y *= Math.pow(0.82, dt * 60);
+        if (Math.hypot(rawVel.x, rawVel.y) < 0.02) {
+          rawVel.x = 0;
+          rawVel.y = 0;
         }
-        if (p.str < 0.008) {
-          p.str = 0;
-          p.vx = 0;
-          p.vy = 0;
+      }
+
+      const speed = Math.hypot(rawVel.x, rawVel.y);
+      const targetAmt =
+        speedCurve(speed, minCursorSpeed, maxCursorSpeed) *
+        cursorSensitivity *
+        impulsePeak;
+
+      if (moving && targetAmt > 0.001) {
+        // Rise smoothly toward target
+        impulse.amt += (Math.min(1, targetAmt) - impulse.amt) * (1 - Math.pow(0.85, dt * 60));
+        // Follow cursor position softly (field center, not whole smoke)
+        impulse.x += (lastX - impulse.x) * (1 - Math.pow(0.78, dt * 60));
+        impulse.y += (lastY - impulse.y) * (1 - Math.pow(0.78, dt * 60));
+        // Direction from smoothed velocity
+        const sl = Math.hypot(rawVel.x, rawVel.y) || 1;
+        const tdx = rawVel.x / sl;
+        const tdy = rawVel.y / sl;
+        impulse.dirX += (tdx - impulse.dirX) * (1 - Math.pow(0.8, dt * 60));
+        impulse.dirY += (tdy - impulse.dirY) * (1 - Math.pow(0.8, dt * 60));
+      } else {
+        // Inertia: keep direction, decay amount slowly
+        const decayPer = Math.pow(decay * (0.85 + inertia * 0.15), dt * 60);
+        impulse.amt *= decayPer;
+        // Drift field center slightly along remaining direction
+        impulse.x += impulse.dirX * impulse.amt * 0.15 * dt;
+        impulse.y += impulse.dirY * impulse.amt * 0.15 * dt;
+        if (impulse.amt < 0.004) {
+          impulse.amt = 0;
+          impulse.dirX *= 0.9;
+          impulse.dirY *= 0.9;
         }
       }
 
       const t = (now - start) / 1000;
+      const enableImp = interactive && !isMobile;
+
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(locs.time, t);
@@ -464,15 +507,12 @@ export function AnimatedSmoke({
       gl.uniform1f(locs.mobile, isMobile ? 1 : 0);
       gl.uniform1f(locs.tone, tone === "light" ? 1 : 0);
       gl.uniform1f(locs.sideBias, sideBias);
-      gl.uniform1f(locs.vortexRadius, vortexRadius);
-      gl.uniform1f(locs.vortexStrength, interactive && !isMobile ? vortexStrength : 0);
-      gl.uniform1f(locs.windStrength, interactive && !isMobile ? windStrength : 0);
-
-      for (let i = 0; i < TRAIL_N; i++) {
-        const p = trail[i];
-        gl.uniform4f(locs.trail[i], p.x, p.y, p.vx, p.vy);
-        gl.uniform1f(locs.trailStr[i], interactive && !isMobile ? p.str : 0);
-      }
+      gl.uniform2f(locs.impPos, impulse.x, impulse.y);
+      gl.uniform2f(locs.impDir, impulse.dirX, impulse.dirY);
+      gl.uniform1f(locs.impAmt, enableImp ? impulse.amt : 0);
+      gl.uniform1f(locs.radius, radius);
+      gl.uniform1f(locs.expansion, expansion);
+      gl.uniform1f(locs.curl, curlAmt);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       raf = requestAnimationFrame(draw);
@@ -481,6 +521,7 @@ export function AnimatedSmoke({
     const startLoop = () => {
       if (running || !visible) return;
       running = true;
+      lastFrame = performance.now();
       raf = requestAnimationFrame(draw);
     };
 
@@ -496,11 +537,9 @@ export function AnimatedSmoke({
         else {
           stopLoop();
           hasPointer = false;
-          for (const p of trail) {
-            p.str = 0;
-            p.vx = 0;
-            p.vy = 0;
-          }
+          rawVel.x = 0;
+          rawVel.y = 0;
+          impulse.amt = 0;
         }
       },
       { threshold: [0, 0.02, 0.1, 0.25] },
@@ -511,6 +550,7 @@ export function AnimatedSmoke({
       passive: true,
     });
     section.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("blur", onBlur);
     window.addEventListener("resize", resize, { passive: true });
     resize();
 
@@ -519,6 +559,7 @@ export function AnimatedSmoke({
       io.disconnect();
       section.removeEventListener("pointermove", onPointerMove as EventListener);
       section.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("blur", onBlur);
       window.removeEventListener("resize", resize);
       gl.deleteProgram(prog);
       gl.deleteBuffer(buf);
@@ -529,11 +570,15 @@ export function AnimatedSmoke({
     smokeTurbulence,
     smokeOpacity,
     animSpeed,
-    vortexRadius,
-    vortexStrength,
-    windStrength,
-    trailPersistence,
-    recoverySpeed,
+    cursorSensitivity,
+    minCursorSpeed,
+    maxCursorSpeed,
+    impulsePeak,
+    inertia,
+    decay,
+    radius,
+    expansion,
+    curlAmt,
     tone,
     scrollLinked,
     sideBias,

@@ -43,7 +43,7 @@ export function HomeAbout() {
               <p className="type-eyebrow mb-4 text-[color:var(--ink)] md:hidden">
                 {about.verticalLabel}
               </p>
-              <h2 className="type-title text-[clamp(2.5rem,5vw,4rem)] text-[color:var(--ink)]">
+              <h2 className="type-title text-[clamp(3rem,6vw,5rem)] text-[color:var(--ink)]">
                 {about.title}
               </h2>
 
@@ -92,15 +92,15 @@ export function HomeAbout() {
               </span>
             </h3>
 
-            <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] md:gap-10 lg:gap-14">
-              <div className="relative z-0 md:-mt-[4.5rem] lg:-mt-[5.5rem]">
-                <div className="relative aspect-[3/4] w-full max-w-[360px] overflow-hidden bg-[color:var(--ink)] md:max-w-[440px]">
+            <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:gap-14">
+              <div className="relative z-0 md:-mt-[2.25rem] lg:-mt-[2.75rem]">
+                <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden bg-[color:var(--ink)] md:max-w-[340px]">
                   <Image
                     src="/images/margarita-v2.webp"
                     alt=""
                     fill
                     className="object-cover object-[48%_20%] grayscale"
-                    sizes="(max-width: 768px) 80vw, 440px"
+                    sizes="(max-width: 768px) 70vw, 340px"
                     style={{ imageOrientation: "none" }}
                   />
                 </div>

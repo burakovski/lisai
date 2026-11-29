@@ -21,11 +21,14 @@ export function HomeOracle() {
         smokeTurbulence={0.5}
         smokeOpacity={1}
         smokeSpeed={0.7}
-        vortexRadius={0.34}
-        vortexStrength={1.15}
-        windStrength={0.9}
-        trailPersistence={0.93}
-        recoverySpeed={0.86}
+        cursorSensitivity={1}
+        minCursorSpeed={0.4}
+        maxCursorSpeed={2.6}
+        impulseStrength={1}
+        inertia={0.94}
+        decay={0.968}
+        influenceRadius={0.4}
+        expansion={1.1}
         className="z-0"
       />
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(255,255,255,0.06),transparent_38%)]" />
@@ -36,7 +39,7 @@ export function HomeOracle() {
             <SectionEyebrow tone="on-dark" className="max-w-[8rem]">
               Продукт
             </SectionEyebrow>
-            <h2 className="type-display mt-8 text-[clamp(3.25rem,8vw,6.75rem)]">
+            <h2 className="type-display mt-8 text-[clamp(4rem,10vw,8.5rem)]">
               {oracle.title}
             </h2>
             <p className="type-body-caps mt-6 max-w-md text-white/70">

@@ -71,7 +71,7 @@ export function Footer() {
             inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
           )}
         >
-          <h2 className="type-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.92] text-[color:var(--ink)]">
+          <h2 className="type-display text-[clamp(3.25rem,9vw,7rem)] leading-[0.92] text-[color:var(--ink)]">
             Вернись к источнику{" "}
             <span className="font-semibold tracking-[-0.02em]">ЛЮБВИ</span>.
           </h2>
