@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --paper-soft: #f6f6f5;
+  --ink: #0a0a0a;
+  --ink-soft: #2a2a2a;
+  --muted: #6b6b6b;
+  --line: #e6e6e4;
+  --fog: rgba(120, 120, 125, 0.18);
+  --fog-strong: rgba(90, 90, 95, 0.28);
+  --rose-dust: #c9a8a8;
+  --bordeaux-soft: #6e3b42;
+  --brown-deep: #3d2c24;
+  --scarlet-wash: #b85a5a;
+  /* aliases for secondary pages until full restyle */
+  --wash: var(--paper-soft);
+  --rose: var(--rose-dust);
+  --rose-soft: #ebe4e4;
+  --bordeaux: var(--ink);
+  --scarlet: var(--ink-soft);
+  --brown: var(--brown-deep);
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Human Interest type scale */
+.type-display {
+  font-family: var(--font-display), Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.0225em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.type-title {
+  font-family: var(--font-display), Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.type-eyebrow {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.type-body-caps {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.type-lead {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.type-nav {
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+img {
+  image-orientation: none;
+}
+
+::selection {
+  background: #e8e8e6;
+  color: var(--ink);
+}
+
+/* Atmospheric smoke drift */
+@keyframes smoke-drift-a {
+  0% {
+    transform: translate3d(-2%, 1%, 0) scale(1.05);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.12);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.08);
+    opacity: 0.5;
+  }
+}
+
+@keyframes smoke-drift-b {
+  0% {
+    transform: translate3d(2%, -1%, 0) scale(1.1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-4%, 2%, 0) scale(1.18);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(1%, -2%, 0) scale(1.05);
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.smoke-layer-a {
+  animation: smoke-drift-a 28s ease-in-out infinite alternate;
+}
+
+.smoke-layer-b {
+  animation: smoke-drift-b 36s ease-in-out infinite alternate;
+}
+
+.reveal {
+  animation: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay {
+  animation: fade-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.reveal-soft {
+  animation: soft-in 1.4s ease-out both;
+}
+
+/* Rectangular hover: fill bottom → top; black↔white invert */
+.ripple-rect {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --ripple: #0a0a0a;
+  --ripple-ink: #0a0a0a;
+  --ripple-paper: #ffffff;
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ripple-rect--on-dark {
+  --ripple: #ffffff;
+}
+
+.ripple-rect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--ripple);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  border-radius: 0;
+}
+
+.ripple-rect:hover::before,
+.ripple-rect:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* White button → black fill → white label */
+.ripple-rect:not(.ripple-rect--on-dark):hover,
+.ripple-rect:not(.ripple-rect--on-dark):focus-visible {
+  color: var(--ripple-paper) !important;
+  border-color: var(--ripple-ink) !important;
+}
+
+/* Black button → white fill → black label + outline */
+.ripple-rect--on-dark:hover,
+.ripple-rect--on-dark:focus-visible {
+  color: var(--ripple-ink) !important;
+  border-color: var(--ripple-ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .smoke-layer-a,
+  .smoke-layer-b,
+  .reveal,
+  .reveal-delay,
+  .reveal-soft {
+    animation: none !important;
+  }
+
+  .ripple-rect::before {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .ripple-rect {
+    transition: none !important;
+  }
+
+  .depth-word {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

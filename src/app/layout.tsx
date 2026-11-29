@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { Messengers } from "@/components/messengers";
+import { site } from "@/data/site";
+import { CartProvider } from "@/lib/cart";
+import "./globals.css";
+
+/** Human Interest uses Overused Grotesk — no Cyrillic; Inter Tight is the closest OFL match. */
+const sans = Inter_Tight({
+  variable: "--font-body",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const display = Inter_Tight({
+  variable: "--font-display",
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
+});
+
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="ru"
+      className={`${sans.variable} ${display.variable} ${serif.variable} h-full`}
+    >
+      <body className="flex min-h-full flex-col antialiased">
+        <CartProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <Messengers />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

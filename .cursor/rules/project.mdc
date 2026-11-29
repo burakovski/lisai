@@ -1,0 +1,19 @@
+---
+description: Lisay Margarita — фазы A/B, канон PROJECT_SPEC
+alwaysApply: true
+---
+
+# Лисай Маргарита
+
+Канон: `docs/PROJECT_SPEC.md`. Плагины: `docs/DEPENDENCIES.md`. Старый `docs/TZ.md` — stub.
+
+## Фазы
+
+- **A (сейчас):** Next.js порт `3012` + Vercel preview для согласования с клиентом. Корзина/оплата — мок. Без живого WebPay/Belpost/SMTP на Next.
+- **B (после согласования):** WordPress + WooCommerce на Docker `3013`; тема `lisay-margarita`; плагин `lisay-belpost-world`; WebPay; CURCY free.
+- Текущий UI Next — черновик. Motion — после дизайна. Не пилить Этапы B1–B4 без явного запроса, пока идёт фаза A.
+
+## Git / секреты
+
+- В git: тема и свой Belpost-плагин. Ядро WP, Woo, WebPay, CURCY, SEO — не коммитить.
+- Секреты не в репозитории. LocalWP не использовать как основной стенд.

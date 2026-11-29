@@ -1,0 +1,52 @@
+# Лисай Маргарита
+
+Витрина и блог бренда Лисай Маргарита.  
+**Полное ТЗ:** [`docs/PROJECT_SPEC.md`](./docs/PROJECT_SPEC.md) · плагины: [`docs/DEPENDENCIES.md`](./docs/DEPENDENCIES.md).
+
+## Две фазы
+
+| Фаза | Что | Зачем |
+|------|-----|--------|
+| **A (сейчас)** | Next.js → демо на **Vercel free** | Согласовать структуру и дизайн с клиентом до домена |
+| **B (после «ок»)** | WordPress + WooCommerce + тема + Belpost-плагин | Прод: WebPay, Белпочта, блог, кабинет |
+
+Текущий Next UI — **черновик**. Motion — после правок дизайна. Живая оплата только на WP.
+
+## Фаза A — макет
+
+```bash
+npm install
+npm run dev
+```
+
+- Локально: [http://localhost:3012](http://localhost:3012) — закладка **«Лисай Маргарита local (макет)»**
+- Публично: Vercel (`*.vercel.app`) по отдельной команде на деплой
+
+| Путь | Раздел |
+|------|--------|
+| `/` | Главная |
+| `/catalog` | Каталог |
+| `/catalog/[slug]` | Карточка |
+| `/prices` | Цены |
+| `/blog` | Блог |
+| `/delivery` | Доставка и оплата (инфо) |
+| `/contacts` | Контакты |
+| `/cart` | Корзина (мок) |
+| `/account` | Заглушка кабинета |
+
+## Фаза B — WordPress (локально)
+
+```bash
+cp .env.wp.example .env
+docker compose up -d
+```
+
+- WP: [http://localhost:3013](http://localhost:3013) — закладка **«Лисай Маргарита local (WP)»**
+- Тема в git: `wp-content/themes/lisay-margarita`
+- Плагин доставки (этап B4): `wp-content/plugins/lisay-belpost-world`
+- WooCommerce, WebPay, CURCY — из админки, **не в git**
+
+## Бриф
+
+Google Sheets «Eskviz-бриф на разработку сайта» (15.11.2026).  
+Контакт: Ирина, +375 44 546-53-50. Продавец — самозанятый РБ (НПД).
