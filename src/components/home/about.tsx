@@ -18,7 +18,7 @@ function accentLove(text: string) {
 }
 
 export function HomeAbout() {
-  const { about } = homeContent;
+  const { about, philosophy } = homeContent;
 
   return (
     <section id={about.id} className="relative scroll-mt-24 bg-white">
@@ -74,6 +74,25 @@ export function HomeAbout() {
         </div>
       </div>
 
+      <div className="relative flex min-h-[100svh] items-center bg-white">
+        <div className="mx-auto w-full max-w-[1680px] px-5 py-24 md:px-10 lg:px-14">
+          <div className="flex flex-col gap-6 md:gap-8">
+            {philosophy.paragraphs.map((p) => (
+              <p
+                key={p}
+                className="type-lead max-w-none text-center text-[clamp(1.85rem,4.5vw,3.5rem)] leading-[1.15] text-[color:var(--ink)]"
+              >
+                {p}{" "}
+                <span className="font-semibold tracking-[-0.02em]">
+                  {philosophy.accent}
+                </span>
+                .
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Human Interest «Our Mission»: text from left, photo lower so no overlap */}
       <div className="border-t border-[color:var(--line)] bg-white">
         <div className="mx-auto max-w-[1680px] px-5 py-20 md:px-10 md:py-28 lg:px-14 lg:py-32">
@@ -82,12 +101,14 @@ export function HomeAbout() {
               <SectionEyebrow>{about.missionTitle}</SectionEyebrow>
             </div>
 
-            <h3 className="type-display relative z-[2] max-w-[18ch] text-[clamp(2.75rem,9vw,7.5rem)] text-[color:var(--ink)] md:pt-10">
-              <span className="block">Выбрать</span>
-              <span className="mt-[-0.06em] block pl-[8%] md:pl-[12%]">
+            <h3 className="type-display relative z-[2] grid w-full max-w-none grid-cols-[1fr_auto_1fr] items-baseline gap-y-[0.02em] text-[clamp(2.75rem,12vw,7.5rem)] text-[color:var(--ink)] md:max-w-[18ch] md:grid-cols-1 md:pt-10 md:text-[clamp(2.75rem,9vw,7.5rem)]">
+              <span className="col-span-3 justify-self-start md:col-span-1">
+                Выбрать
+              </span>
+              <span className="col-span-3 mt-[-0.06em] justify-self-center md:col-span-1 md:justify-self-start md:pl-[12%]">
                 любовь
               </span>
-              <span className="mt-[-0.06em] block pl-[18%] md:pl-[26%]">
+              <span className="col-span-3 mt-[-0.06em] justify-self-end md:col-span-1 md:justify-self-start md:pl-[26%]">
                 снова
               </span>
             </h3>

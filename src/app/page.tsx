@@ -1,6 +1,5 @@
 import { HomeAbout } from "@/components/home/about";
 import { HomeFaq } from "@/components/home/faq";
-import { HomeFinalCta } from "@/components/home/final-cta";
 import { HomeFuture } from "@/components/home/future";
 import { HomeHero } from "@/components/home/hero";
 import { HomeHow } from "@/components/home/how";
@@ -17,7 +16,6 @@ export default function HomePage() {
       <HomeHow />
       <HomeFuture />
       <HomeFaq />
-      <HomeFinalCta />
     </>
   );
 }

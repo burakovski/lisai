@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/data/site";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
@@ -13,16 +13,29 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const isHome = pathname === "/";
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   return (
     <header
       className={cn(
-        "z-40",
+        "z-50",
         isHome
           ? "absolute inset-x-0 top-0"
           : "sticky top-0 border-b border-[color:var(--line)] bg-white/90 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
+      <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
         <Link href="/" className="min-w-0">
           <span className="type-nav text-[color:var(--ink)] md:text-[17px]">
             {site.name}
@@ -40,13 +53,13 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "ripple-rect type-nav px-3 py-2 transition-opacity",
+                  "type-nav relative px-3 py-2 transition-opacity after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[color:var(--ink)] after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100",
                   active
-                    ? "text-[color:var(--ink)]"
+                    ? "text-[color:var(--ink)] after:scale-x-100"
                     : "text-[color:var(--ink-soft)] opacity-70 hover:opacity-100",
                 )}
               >
-                <span className="relative z-[1]">{item.label}</span>
+                {item.label}
               </Link>
             );
           })}
@@ -66,41 +79,58 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
-            aria-label="Меню"
+            className="relative z-[3] inline-flex h-10 w-10 items-center justify-center lg:hidden"
+            aria-label={open ? "Закрыть меню" : "Меню"}
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
             <span className="flex flex-col gap-1.5">
-              <span className="block h-px w-5 bg-[color:var(--ink)]" />
-              <span className="block h-px w-5 bg-[color:var(--ink)]" />
+              <span
+                className={cn(
+                  "block h-px w-5 bg-[color:var(--ink)] transition-transform duration-300",
+                  open && "translate-y-[3.5px] rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-px w-5 bg-[color:var(--ink)] transition-transform duration-300",
+                  open && "-translate-y-[3.5px] -rotate-45",
+                )}
+              />
             </span>
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="border-t border-[color:var(--line)] bg-white/95 px-5 py-4 backdrop-blur-md lg:hidden">
-          <nav className="flex flex-col gap-1">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="type-nav px-2 py-3 text-[color:var(--ink)]"
-              >
-                {item.label}
-              </Link>
-            ))}
+      <div
+        className={cn(
+          "fixed inset-0 z-[1] flex flex-col bg-white px-5 pb-10 pt-24 transition-[opacity,visibility] duration-300 lg:hidden",
+          open
+            ? "visible opacity-100"
+            : "pointer-events-none invisible opacity-0",
+        )}
+        aria-hidden={!open}
+      >
+        <nav className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center gap-2">
+          {nav.map((item) => (
             <Link
-              href="/account"
+              key={item.href}
+              href={item.href}
               onClick={() => setOpen(false)}
-              className="type-nav px-2 py-3 text-[color:var(--ink)]"
+              className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)]"
             >
-              Личный кабинет
+              {item.label}
             </Link>
-          </nav>
-        </div>
-      )}
+          ))}
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)]"
+          >
+            Личный кабинет
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }

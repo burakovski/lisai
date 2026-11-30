@@ -47,26 +47,24 @@ export function HomeOracle() {
             </p>
             <Link
               href={oracle.cta.href}
-              className="ripple-rect type-nav mt-10 inline-flex items-center bg-white px-7 py-3.5 text-[color:var(--ink)]"
+              className="ripple-rect type-nav mt-10 inline-flex w-full items-center justify-center bg-white px-7 py-3.5 text-[color:var(--ink)] md:w-auto"
             >
               <span className="relative z-[1]">{oracle.cta.label}</span>
             </Link>
           </div>
 
-          <div className="relative z-[2] mx-auto w-full max-w-[640px] lg:mx-0 lg:max-w-none">
+          <div className="relative z-[2] mx-auto w-full max-w-none lg:mx-0 lg:max-w-none">
             <div className="flex flex-col gap-5 md:gap-6 lg:pl-4">
               {oracle.items.map((item, i) => (
                 <div
                   key={item.label}
-                  className="relative isolate min-h-[200px] overflow-hidden border border-white/15 bg-[#0a0a0a] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]"
-                  style={{
-                    transform:
-                      i === 1
-                        ? "translateX(8%)"
-                        : i === 2
-                          ? "translateX(4%)"
-                          : undefined,
-                  }}
+                  className={[
+                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/15 bg-[#0a0a0a] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
+                    i === 1 && "md:translate-x-[8%]",
+                    i === 2 && "md:translate-x-[4%]",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                 >
                   <div
                     className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full border border-white/10"

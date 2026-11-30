@@ -56,8 +56,8 @@ export function DepthFlythrough({
       });
 
       const n = items.length;
-      // Shorter pin → faster perceived scroll
-      const endDistance = `${Math.max(220, n * 130)}%`;
+      // Shorter pin → faster scroll through the scene
+      const endDistance = `${Math.max(140, n * 80)}%`;
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -66,15 +66,17 @@ export function DepthFlythrough({
           start: "top top",
           end: `+=${endDistance}`,
           pin: true,
-          scrub: 0.25,
+          scrub: 0.15,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
       items.forEach((el, i) => {
-        // Continuous stream: next word arrives as previous flies past — no hold gap
-        const at = i * 1.35;
+        // Stagger + hold at readable scale before fly-out
+        const at = i * 2.35;
+        const approach = 0.7;
+        const hold = 0.85;
         tl.fromTo(
           el,
           {
@@ -88,7 +90,7 @@ export function DepthFlythrough({
             scale: 1.05,
             z: 0,
             filter: "blur(0px)",
-            duration: 0.95,
+            duration: approach,
           },
           at,
         ).to(
@@ -98,9 +100,9 @@ export function DepthFlythrough({
             scale: 22,
             z: 900,
             filter: "blur(8px)",
-            duration: 0.95,
+            duration: 0.75,
           },
-          at + 0.9,
+          at + approach + hold,
         );
       });
     }, root);

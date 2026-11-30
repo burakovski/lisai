@@ -81,7 +81,7 @@ export function Footer() {
           </p>
           <Link
             href="/catalog/orakul-lyubvi"
-            className="ripple-rect ripple-rect--on-dark type-nav mt-10 inline-flex items-center bg-[color:var(--ink)] px-8 py-4 text-white"
+            className="ripple-rect ripple-rect--on-dark type-nav mt-10 inline-flex w-full items-center justify-center border border-[color:var(--ink)] bg-[color:var(--ink)] px-8 py-4 text-white md:w-auto"
           >
             <span className="relative z-[1]">Познакомиться с Оракулом</span>
           </Link>

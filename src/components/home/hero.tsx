@@ -8,7 +8,7 @@ export function HomeHero() {
 
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-white">
-      {/* Photo plane — soft left mask into page white (no overlay seam) */}
+      {/* Desktop photo plane */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[72%] md:block"
         style={{
@@ -32,8 +32,8 @@ export function HomeHero() {
         <Smoke className="opacity-20" intensity="soft" tone="light" />
       </div>
 
-      {/* Mobile */}
-      <div className="relative h-[54svh] md:hidden">
+      {/* Mobile: photo fills viewport; copy overlays and may sit on photo */}
+      <div className="pointer-events-none absolute inset-0 md:hidden">
         <Image
           src="/images/margarita-v2.webp"
           alt="Маргарита Лисай"
@@ -43,39 +43,44 @@ export function HomeHero() {
           sizes="100vw"
           style={{ imageOrientation: "none" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/12 via-transparent to-white" />
-        <Smoke className="opacity-25" intensity="soft" tone="light" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/40 to-white" />
+        <Smoke className="opacity-20" intensity="soft" tone="light" />
       </div>
 
-      <div className="relative z-[2] mx-auto flex max-w-[1680px] flex-col justify-end px-5 pb-14 pt-4 md:min-h-[100svh] md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14">
+      <div className="relative z-[2] mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-end px-5 pb-10 pt-24 md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14">
         <div className="reveal max-w-[40rem] md:max-w-[44rem] md:pt-16">
           <h1
-            className="type-display text-[clamp(4.25rem,11vw,9.5rem)] text-[color:var(--ink)]"
+            className="type-display text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:text-[clamp(4.25rem,11vw,9.5rem)]"
             style={{ lineHeight: 0.98 }}
           >
             {hero.brand}
           </h1>
-          <p className="type-body-caps mt-7 max-w-[26rem] text-[color:var(--ink-soft)]">
-            {hero.lead}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-5 max-w-[32rem] space-y-3 md:mt-7 md:space-y-4">
+            <p className="type-body-caps text-[color:var(--ink-soft)]">
+              {hero.lead}
+            </p>
+            <p className="text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+              {hero.leadExtra}
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
             <Link
               href={hero.cta.href}
-              className="ripple-rect ripple-rect--on-dark type-nav inline-flex items-center bg-[color:var(--ink)] px-7 py-3.5 text-white"
+              className="ripple-rect ripple-rect--on-dark type-nav inline-flex w-full items-center justify-center border border-[color:var(--ink)] bg-[color:var(--ink)] px-7 py-3.5 text-white sm:w-auto"
             >
               <span className="relative z-[1]">{hero.cta.label}</span>
             </Link>
             <Link
               href={hero.secondary.href}
-              className="ripple-rect type-nav inline-flex items-center border border-[color:var(--ink)] bg-transparent px-7 py-3.5 text-[color:var(--ink)]"
+              className="ripple-rect type-nav inline-flex w-full items-center justify-center border border-[color:var(--ink)] bg-transparent px-7 py-3.5 text-[color:var(--ink)] sm:w-auto"
             >
               <span className="relative z-[1]">{hero.secondary.label}</span>
             </Link>
           </div>
         </div>
 
-        <blockquote className="reveal-delay mt-12 max-w-[28rem] border-l border-[color:var(--ink)]/25 pl-5 md:mt-0 md:mb-6 md:max-w-[30rem] md:self-start">
-          <p className="type-lead text-[clamp(1.2rem,2vw,1.55rem)] text-[color:var(--ink-soft)]">
+        <blockquote className="reveal-delay mt-8 max-w-[28rem] border-l border-[color:var(--ink)]/25 pl-5 md:mt-0 md:mb-6 md:max-w-[30rem] md:self-start">
+          <p className="type-lead text-[clamp(1.05rem,2vw,1.55rem)] text-[color:var(--ink-soft)]">
             «{hero.quote}»
           </p>
         </blockquote>
