@@ -22,6 +22,25 @@ export function HomeAbout() {
 
   return (
     <section id={about.id} className="relative scroll-mt-24 bg-white">
+      <div className="relative flex min-h-[100svh] items-center bg-white">
+        <div className="mx-auto w-full max-w-[1680px] px-5 py-24 md:px-10 lg:px-14">
+          <div className="flex flex-col gap-6 md:gap-8">
+            {philosophy.paragraphs.map((p) => (
+              <p
+                key={p}
+                className="type-lead max-w-none text-center text-[clamp(1.85rem,4.5vw,3.5rem)] leading-[1.15] text-[color:var(--ink)]"
+              >
+                {p}{" "}
+                <span className="font-semibold tracking-[-0.02em]">
+                  {philosophy.accent}
+                </span>
+                .
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Сетка как Human Interest: label | text | image */}
       <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-32 lg:px-14">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:gap-14 xl:gap-20">
@@ -70,25 +89,6 @@ export function HomeAbout() {
                 sizes="(max-width: 768px) 100vw, 34vw"
               />
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative flex min-h-[100svh] items-center bg-white">
-        <div className="mx-auto w-full max-w-[1680px] px-5 py-24 md:px-10 lg:px-14">
-          <div className="flex flex-col gap-6 md:gap-8">
-            {philosophy.paragraphs.map((p) => (
-              <p
-                key={p}
-                className="type-lead max-w-none text-center text-[clamp(1.85rem,4.5vw,3.5rem)] leading-[1.15] text-[color:var(--ink)]"
-              >
-                {p}{" "}
-                <span className="font-semibold tracking-[-0.02em]">
-                  {philosophy.accent}
-                </span>
-                .
-              </p>
-            ))}
           </div>
         </div>
       </div>
