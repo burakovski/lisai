@@ -19,7 +19,7 @@ const MISSION_PHOTOS = [
 
 type MissionHoverProps = {
   missionTitle: string;
-  mission: string[];
+  mission: readonly string[];
 };
 
 export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
