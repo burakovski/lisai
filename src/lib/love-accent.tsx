@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 const LOVE_WORD = /ЛЮБОВЬ|ЛЮБВИ|Любовь|Любви|любовь|любви/g;
 
 /**
- * Wraps love-word forms in bordeaux emphasis.
+ * Wraps love-word forms in site accent (#A77479).
  */
 export function loveAccent(
   text: string,
-  className = "font-semibold tracking-[-0.02em] text-[color:var(--bordeaux)]",
+  className = "font-semibold tracking-[-0.02em] text-[color:var(--accent)]",
 ) {
   const nodes: ReactNode[] = [];
   let last = 0;

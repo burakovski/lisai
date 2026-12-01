@@ -123,7 +123,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/cart"
-            className="ripple-rect ripple-rect--on-dark type-nav inline-flex items-center border border-transparent bg-[color:var(--ink)] px-4 py-2.5 text-white hover:border-[color:var(--ink)]"
+            className="ripple-rect type-nav inline-flex items-center border border-[color:var(--ink)] bg-white px-4 py-2.5 text-[color:var(--ink)]"
           >
             <span className="relative z-[1]">
               Корзина

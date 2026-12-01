@@ -54,8 +54,10 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
               <GuidanceHeart
                 filled={isOpen}
                 className={cn(
-                  "h-8 w-8 shrink-0 text-[color:var(--ink)] transition-transform duration-300",
-                  isOpen && "scale-110",
+                  "h-8 w-8 shrink-0 transition-[transform,color] duration-300",
+                  isOpen
+                    ? "scale-110 text-[color:var(--accent)]"
+                    : "text-[color:var(--ink)]",
                 )}
               />
             </button>

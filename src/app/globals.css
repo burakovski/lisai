@@ -14,8 +14,10 @@
   --fog: rgba(120, 120, 125, 0.18);
   --fog-strong: rgba(90, 90, 95, 0.28);
   --rose-dust: #c9a8a8;
-  --bordeaux: #6e3b42;
-  --bordeaux-soft: #8a4a52;
+  /* Site accent; oracle section keeps its own mauve palette */
+  --accent: #874b4a;
+  --bordeaux: #874b4a;
+  --bordeaux-soft: #a77479;
   --brown-deep: #3d2c24;
   --scarlet-wash: #b85a5a;
   /* aliases for secondary pages until full restyle */
@@ -187,8 +189,8 @@ img {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  --ripple: var(--ink);
-  --ripple-ink: var(--ink);
+  --ripple: var(--accent);
+  --ripple-ink: var(--accent);
   --ripple-paper: #ffffff;
   transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

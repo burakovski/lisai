@@ -78,7 +78,7 @@ export function ExpandImage({ src, alt, className, sizes }: ExpandImageProps) {
       <div className="relative aspect-[3/4] w-full">
         <div
           ref={frameRef}
-          className="absolute inset-y-0 left-0 overflow-hidden bg-[color:var(--ink)] will-change-[width]"
+          className="absolute inset-y-0 left-0 overflow-hidden bg-[color:var(--accent)] will-change-[width]"
           style={{ width: "0%" }}
         >
           <div

@@ -213,11 +213,12 @@ void main() {
     vec3 col = mix(vec3(0.55, 0.56, 0.58), vec3(0.28, 0.29, 0.3), smoke * 0.5);
     outColor = vec4(col, a * 0.85);
   } else {
-    // rose on dark: translucent blush silk (ref flower tones)
-    vec3 mauve = vec3(0.847, 0.655, 0.694); // #D8A7B1
-    vec3 blush = vec3(0.992, 0.886, 0.894); // #FDE2E4
-    vec3 col = mix(mauve, blush, clamp(smoke * 1.1, 0.0, 1.0));
-    outColor = vec4(col * a, a);
+    // rose on mauve: pale blush → white (contrast vs #A77479–#EACFD6)
+    vec3 blush = vec3(0.96, 0.90, 0.92);
+    vec3 white = vec3(1.0, 0.99, 0.99);
+    vec3 col = mix(blush, white, clamp(smoke * 1.2, 0.0, 1.0));
+    float aRose = clamp(a * 1.35, 0.0, 1.0);
+    outColor = vec4(col * aRose, aRose);
   }
 }`;
 
@@ -601,6 +602,7 @@ export function AnimatedSmoke({
       ref={wrapRef}
       className={cn(
         "pointer-events-none absolute inset-0 overflow-hidden",
+        tone === "rose" && "mix-blend-screen",
         className,
       )}
       aria-hidden

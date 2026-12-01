@@ -46,7 +46,7 @@ export function HomeAbout() {
               <p className="type-eyebrow mb-4 text-[color:var(--ink)] md:hidden">
                 {about.verticalLabel}
               </p>
-              <h2 className="type-title text-[clamp(3rem,6vw,5rem)] text-[color:var(--ink)]">
+              <h2 className="type-title text-[clamp(3rem,6vw,5rem)] text-[color:var(--accent)]">
                 {about.title}
               </h2>
 

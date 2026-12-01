@@ -60,7 +60,7 @@ export function HomeHero() {
             className="type-display mt-5 text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:mt-7 md:text-[clamp(4.25rem,11vw,9.5rem)]"
             style={{ lineHeight: 0.98 }}
           >
-            {hero.brand}
+            Маргарита Лисай
           </h1>
           <div className="mt-5 max-w-[32rem] md:mt-7">
             <p className="type-body-caps text-[color:var(--ink-soft)]">
@@ -70,13 +70,13 @@ export function HomeHero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
             <Link
               href={hero.cta.href}
-              className="ripple-rect ripple-rect--on-dark type-nav inline-flex w-full items-center justify-center border border-[color:var(--ink)] bg-[color:var(--ink)] px-7 py-3.5 text-white sm:w-auto"
+              className="ripple-rect ripple-rect--on-dark type-nav inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-7 py-3.5 text-white sm:w-auto"
             >
               <span className="relative z-[1]">{hero.cta.label}</span>
             </Link>
             <Link
               href={hero.secondary.href}
-              className="ripple-rect type-nav inline-flex w-full items-center justify-center border border-[color:var(--ink)] bg-transparent px-7 py-3.5 text-[color:var(--ink)] sm:w-auto"
+              className="ripple-rect type-nav inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-transparent px-7 py-3.5 text-[color:var(--ink)] sm:w-auto"
             >
               <span className="relative z-[1]">{hero.secondary.label}</span>
             </Link>

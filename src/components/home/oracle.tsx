@@ -12,7 +12,7 @@ export function HomeOracle() {
       className="relative flex min-h-[100svh] items-center overflow-hidden text-white"
       style={{
         background:
-          "radial-gradient(ellipse 80% 65% at 78% 48%, var(--ink-lift) 0%, var(--ink-mid) 48%, var(--ink) 100%)",
+          "radial-gradient(ellipse 80% 65% at 78% 48%, #EACFD6 0%, #C99A9E 42%, #A77479 100%)",
       }}
     >
       <AnimatedSmoke
@@ -20,10 +20,10 @@ export function HomeOracle() {
         sideBias={1}
         interactive
         scrollLinked
-        smokeDensity={1}
-        smokeScale={1.4}
+        smokeDensity={1.15}
+        smokeScale={1.33}
         smokeTurbulence={0.5}
-        smokeOpacity={1}
+        smokeOpacity={1.55}
         smokeSpeed={0.7}
         cursorSensitivity={1}
         minCursorSpeed={0.4}
@@ -33,9 +33,9 @@ export function HomeOracle() {
         decay={0.968}
         influenceRadius={0.4}
         expansion={1.1}
-        className="z-0"
+        className="z-0 scale-[1.05] origin-right"
       />
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(253,226,228,0.08),transparent_38%)]" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(234,207,214,0.35),transparent_42%)]" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1680px] px-5 py-20 md:px-10 md:py-24 lg:px-14">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-20">
@@ -61,7 +61,7 @@ export function HomeOracle() {
                 <div
                   key={item.label}
                   className={[
-                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/15 bg-[color:var(--ink)] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
+                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/20 bg-[#A77479] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
                     i === 1 && "md:translate-x-[8%]",
                     i === 2 && "md:translate-x-[4%]",
                   ]

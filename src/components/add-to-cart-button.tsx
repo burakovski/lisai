@@ -20,7 +20,7 @@ export function AddToCartButton({
     <button
       type="button"
       className={cn(
-        "ripple-rect ripple-rect--on-dark type-nav inline-flex items-center justify-center bg-[color:var(--ink)] px-5 py-3 text-white",
+        "ripple-rect ripple-rect--on-dark type-nav inline-flex items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-5 py-3 text-white",
         className,
       )}
       onClick={() => {
