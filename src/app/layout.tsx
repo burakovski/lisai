@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="ru"
       className={`${sans.variable} ${display.variable} ${serif.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col antialiased">
+      <body className="relative flex min-h-full flex-col antialiased">
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>

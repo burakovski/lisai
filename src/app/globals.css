@@ -3,21 +3,25 @@
 :root {
   --paper: #ffffff;
   --paper-soft: #f6f6f5;
-  --ink: #0a0a0a;
-  --ink-soft: #2a2a2a;
+  --ink: #1a0f12;
+  --ink-soft: #3d282e;
+  --ink-mid: #2a171c;
+  --ink-lift: #5c3a42;
+  /* Hairline under section eyebrows — fixed, same everywhere */
+  --eyebrow-rule: 32rem;
   --muted: #6b6b6b;
   --line: #e6e6e4;
   --fog: rgba(120, 120, 125, 0.18);
   --fog-strong: rgba(90, 90, 95, 0.28);
   --rose-dust: #c9a8a8;
-  --bordeaux-soft: #6e3b42;
+  --bordeaux: #6e3b42;
+  --bordeaux-soft: #8a4a52;
   --brown-deep: #3d2c24;
   --scarlet-wash: #b85a5a;
   /* aliases for secondary pages until full restyle */
   --wash: var(--paper-soft);
   --rose: var(--rose-dust);
   --rose-soft: #ebe4e4;
-  --bordeaux: var(--ink);
   --scarlet: var(--ink-soft);
   --brown: var(--brown-deep);
   --background: var(--paper);
@@ -183,8 +187,8 @@ img {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  --ripple: #0a0a0a;
-  --ripple-ink: #0a0a0a;
+  --ripple: var(--ink);
+  --ripple-ink: var(--ink);
   --ripple-paper: #ffffff;
   transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -223,6 +227,18 @@ img {
 .ripple-rect--on-dark:focus-visible {
   color: var(--ripple-ink) !important;
   border-color: var(--ripple-ink) !important;
+}
+
+/* White CTA on dark surface: keep white stroke (beats generic :not(--on-dark) rule) */
+.ripple-rect.ripple-rect--outline-paper {
+  border: 1px solid #ffffff;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.ripple-rect.ripple-rect--outline-paper:hover,
+.ripple-rect.ripple-rect--outline-paper:focus-visible {
+  border-color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,7 +7,7 @@ type SectionEyebrowProps = {
   tone?: "ink" | "muted" | "on-dark";
 };
 
-/** Надзаголовок HI: 17px medium uppercase + hairline. */
+/** Надзаголовок HI: 17px medium uppercase + hairline одной ширины по сайту. */
 export function SectionEyebrow({
   children,
   className,
@@ -27,7 +27,10 @@ export function SectionEyebrow({
         : "bg-[color:var(--ink)]";
 
   return (
-    <div className={cn("w-full max-w-full", className)}>
+    <div
+      className={cn("shrink-0", className)}
+      style={{ width: "min(var(--eyebrow-rule), calc(100vw - 2.5rem))" }}
+    >
       <p className={cn("type-eyebrow", text)}>{children}</p>
       <div className={cn("mt-3 h-px w-full", line)} aria-hidden />
     </div>

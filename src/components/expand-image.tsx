@@ -12,7 +12,8 @@ type ExpandImageProps = {
 };
 
 /**
- * Scroll reveal: black rect grows 0 → full width, then dissolves into photo.
+ * Scroll reveal: black rect grows 0 → full width;
+ * photo starts fading in once width reaches 50%.
  */
 export function ExpandImage({ src, alt, className, sizes }: ExpandImageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -44,18 +45,16 @@ export function ExpandImage({ src, alt, className, sizes }: ExpandImageProps) {
         Math.max(0, (start - rect.top) / Math.max(1, start - end)),
       );
 
-      // Phase A (0–0.58): black grows from 0 → 100% width
-      // Phase B (0.58–1): photo fades in over black
-      if (progress < 0.58) {
-        const t = progress / 0.58;
-        const eased = 1 - Math.pow(1 - t, 2.4);
-        frame.style.width = `${eased * 100}%`;
+      const widthEased = 1 - Math.pow(1 - progress, 2.4);
+      frame.style.width = `${widthEased * 100}%`;
+
+      // Reveal photo from half-width onward
+      if (widthEased < 0.5) {
         photo.style.opacity = "0";
       } else {
-        frame.style.width = "100%";
-        const t = (progress - 0.58) / 0.42;
-        const eased = 1 - Math.pow(1 - t, 1.8);
-        photo.style.opacity = String(eased);
+        const t = (widthEased - 0.5) / 0.5;
+        const fade = 1 - Math.pow(1 - t, 1.8);
+        photo.style.opacity = String(fade);
       }
     };
 

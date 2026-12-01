@@ -26,7 +26,7 @@ type AnimatedSmokeProps = {
   influenceRadius?: number;
   /** How much smoke expands along motion */
   expansion?: number;
-  tone?: "dark" | "light";
+  tone?: "dark" | "light" | "rose";
   scrollLinked?: boolean;
   sideBias?: number;
   interactive?: boolean;
@@ -205,11 +205,19 @@ void main() {
 
   float a = density * u_opacity;
   if (u_tone < 0.5) {
+    // dark bg: cool white wisps
     vec3 col = mix(vec3(0.55, 0.56, 0.58), vec3(0.92, 0.93, 0.95), clamp(smoke * 1.1, 0.0, 1.0));
     outColor = vec4(col * a, a);
-  } else {
+  } else if (u_tone < 1.5) {
+    // light bg: soft gray
     vec3 col = mix(vec3(0.55, 0.56, 0.58), vec3(0.28, 0.29, 0.3), smoke * 0.5);
     outColor = vec4(col, a * 0.85);
+  } else {
+    // rose on dark: translucent blush silk (ref flower tones)
+    vec3 mauve = vec3(0.847, 0.655, 0.694); // #D8A7B1
+    vec3 blush = vec3(0.992, 0.886, 0.894); // #FDE2E4
+    vec3 col = mix(mauve, blush, clamp(smoke * 1.1, 0.0, 1.0));
+    outColor = vec4(col * a, a);
   }
 }`;
 
@@ -505,7 +513,10 @@ export function AnimatedSmoke({
       gl.uniform1f(locs.speed, animSpeed * (isMobile ? 0.65 : 1));
       gl.uniform1f(locs.scroll, Math.max(0.12, scrollVal));
       gl.uniform1f(locs.mobile, isMobile ? 1 : 0);
-      gl.uniform1f(locs.tone, tone === "light" ? 1 : 0);
+      gl.uniform1f(
+        locs.tone,
+        tone === "rose" ? 2 : tone === "light" ? 1 : 0,
+      );
       gl.uniform1f(locs.sideBias, sideBias);
       gl.uniform2f(locs.impPos, impulse.x, impulse.y);
       gl.uniform2f(locs.impDir, impulse.dirX, impulse.dirY);

@@ -2,12 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Smoke } from "@/components/smoke";
 import { homeContent } from "@/data/home";
+import { loveAccent } from "@/lib/love-accent";
 
 export function HomeHero() {
   const { hero } = homeContent;
 
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-white">
+    <section
+      id="hero"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-white"
+    >
       {/* Desktop photo plane */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[72%] md:block"
@@ -49,17 +53,17 @@ export function HomeHero() {
 
       <div className="relative z-[2] mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-end px-5 pb-10 pt-24 md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14">
         <div className="reveal max-w-[40rem] md:max-w-[44rem] md:pt-16">
+          <p className="max-w-[32rem] text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            {loveAccent(hero.lead)}
+          </p>
           <h1
-            className="type-display text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:text-[clamp(4.25rem,11vw,9.5rem)]"
+            className="type-display mt-5 text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:mt-7 md:text-[clamp(4.25rem,11vw,9.5rem)]"
             style={{ lineHeight: 0.98 }}
           >
             {hero.brand}
           </h1>
-          <div className="mt-5 max-w-[32rem] space-y-3 md:mt-7 md:space-y-4">
+          <div className="mt-5 max-w-[32rem] md:mt-7">
             <p className="type-body-caps text-[color:var(--ink-soft)]">
-              {hero.lead}
-            </p>
-            <p className="text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
               {hero.leadExtra}
             </p>
           </div>

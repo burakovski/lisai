@@ -12,10 +12,60 @@ export function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   const isHome = pathname === "/";
+  /** After hero leaves — fixed white bar appears */
+  const [pinned, setPinned] = useState(!isHome);
+  const [pinVisible, setPinVisible] = useState(!isHome);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setPinned(true);
+      setPinVisible(true);
+      return;
+    }
+
+    const hero = document.getElementById("hero");
+    if (!hero) {
+      setPinned(false);
+      setPinVisible(false);
+      return;
+    }
+
+    const sync = () => {
+      setPinned(hero.getBoundingClientRect().bottom <= 0);
+    };
+    sync();
+
+    const io = new IntersectionObserver(
+      ([entry]) => setPinned(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    io.observe(hero);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", sync);
+    };
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setPinVisible(true);
+      return;
+    }
+    if (!pinned) {
+      setPinVisible(false);
+      return;
+    }
+    setPinVisible(false);
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setPinVisible(true));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [pinned, isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -29,10 +79,15 @@ export function Header() {
   return (
     <header
       className={cn(
-        "z-50",
-        isHome
-          ? "absolute inset-x-0 top-0"
-          : "sticky top-0 border-b border-[color:var(--line)] bg-white/90 backdrop-blur-md",
+        "inset-x-0 top-0 z-50 border-b transition-[transform,opacity,border-color,box-shadow,background-color] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        pinned
+          ? cn(
+              "fixed border-[color:var(--line)] bg-white",
+              pinVisible
+                ? "translate-y-0 opacity-100"
+                : "pointer-events-none -translate-y-6 opacity-0",
+            )
+          : "absolute border-transparent bg-transparent shadow-none",
       )}
     >
       <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">

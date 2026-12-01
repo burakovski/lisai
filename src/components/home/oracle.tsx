@@ -9,10 +9,14 @@ export function HomeOracle() {
   return (
     <section
       id="oracle"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-[color:var(--ink)] text-white"
+      className="relative flex min-h-[100svh] items-center overflow-hidden text-white"
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 65% at 78% 48%, var(--ink-lift) 0%, var(--ink-mid) 48%, var(--ink) 100%)",
+      }}
     >
       <AnimatedSmoke
-        tone="dark"
+        tone="rose"
         sideBias={1}
         interactive
         scrollLinked
@@ -31,14 +35,12 @@ export function HomeOracle() {
         expansion={1.1}
         className="z-0"
       />
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(255,255,255,0.06),transparent_38%)]" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(253,226,228,0.08),transparent_38%)]" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1680px] px-5 py-20 md:px-10 md:py-24 lg:px-14">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-20">
           <div className="max-w-xl">
-            <SectionEyebrow tone="on-dark" className="max-w-[8rem]">
-              Продукт
-            </SectionEyebrow>
+            <SectionEyebrow tone="on-dark">Продукт</SectionEyebrow>
             <h2 className="type-display mt-8 text-[clamp(4rem,10vw,8.5rem)]">
               {oracle.title}
             </h2>
@@ -47,7 +49,7 @@ export function HomeOracle() {
             </p>
             <Link
               href={oracle.cta.href}
-              className="ripple-rect type-nav mt-10 inline-flex w-full items-center justify-center bg-white px-7 py-3.5 text-[color:var(--ink)] md:w-auto"
+              className="ripple-rect ripple-rect--outline-paper type-nav mt-10 inline-flex w-full items-center justify-center border border-white bg-white px-7 py-3.5 text-[color:var(--ink)] md:w-auto"
             >
               <span className="relative z-[1]">{oracle.cta.label}</span>
             </Link>
@@ -59,7 +61,7 @@ export function HomeOracle() {
                 <div
                   key={item.label}
                   className={[
-                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/15 bg-[#0a0a0a] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
+                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/15 bg-[color:var(--ink)] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
                     i === 1 && "md:translate-x-[8%]",
                     i === 2 && "md:translate-x-[4%]",
                   ]

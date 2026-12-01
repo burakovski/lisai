@@ -1,5 +1,6 @@
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { homeContent } from "@/data/home";
+import { loveAccent } from "@/lib/love-accent";
 
 export function HomeHow() {
   const { how } = homeContent;
@@ -9,7 +10,7 @@ export function HomeHow() {
       <div className="mx-auto max-w-[1680px] px-5 py-24 md:px-10 md:py-32 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 xl:gap-28">
           <div>
-            <SectionEyebrow className="max-w-[12rem]">Практика</SectionEyebrow>
+            <SectionEyebrow>Практика</SectionEyebrow>
             <h2 className="type-title mt-8 max-w-[14rem] text-[clamp(3rem,6vw,5.5rem)] text-[color:var(--ink)] md:max-w-[18rem]">
               {how.title}
             </h2>
@@ -24,17 +25,7 @@ export function HomeHow() {
                 <span className="type-eyebrow mb-3 block text-[color:var(--muted)]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {p.includes("ЛЮБВИ") ? (
-                  <>
-                    {p.split("ЛЮБВИ")[0]}
-                    <span className="font-semibold tracking-[-0.02em] text-[color:var(--ink)]">
-                      ЛЮБВИ
-                    </span>
-                    {p.split("ЛЮБВИ")[1]}
-                  </>
-                ) : (
-                  p
-                )}
+                {loveAccent(p)}
               </p>
             ))}
           </div>

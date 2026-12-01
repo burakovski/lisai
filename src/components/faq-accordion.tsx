@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { loveAccent } from "@/lib/love-accent";
 import { cn } from "@/lib/utils";
 
 type Item = { q: string; a: string };
@@ -48,7 +49,7 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
               onClick={() => setOpen(isOpen ? null : i)}
             >
               <span className="type-lead max-w-[40rem] text-[clamp(1.1rem,1.6vw,1.35rem)] text-[color:var(--ink)]">
-                {item.q}
+                {loveAccent(item.q)}
               </span>
               <GuidanceHeart
                 filled={isOpen}
@@ -66,7 +67,7 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
             >
               <div className="overflow-hidden">
                 <p className="max-w-[38rem] pb-6 text-base leading-relaxed text-[color:var(--muted)]">
-                  {item.a}
+                  {loveAccent(item.a)}
                 </p>
               </div>
             </div>
