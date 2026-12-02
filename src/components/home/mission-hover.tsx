@@ -25,24 +25,39 @@ type MissionHoverProps = {
 export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   const [index, setIndex] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stop = useCallback(() => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-    setIndex(0);
+    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    leaveTimerRef.current = setTimeout(() => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      setIndex(0);
+      leaveTimerRef.current = null;
+    }, 40);
   }, []);
 
   const start = useCallback(() => {
+    if (leaveTimerRef.current) {
+      clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
+    }
+    if (timerRef.current) return;
     setIndex(0);
-    if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       setIndex((i) => (i + 1) % MISSION_PHOTOS.length);
     }, CYCLE_MS);
   }, []);
 
-  useEffect(() => () => stop(), [stop]);
+  useEffect(
+    () => () => {
+      if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+      if (timerRef.current) clearInterval(timerRef.current);
+    },
+    [],
+  );
 
   return (
     <div className="relative">
@@ -56,19 +71,23 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
         onPointerLeave={stop}
       >
         <span className="col-span-3 justify-self-start md:col-span-1">
-          Выбрать
+          сделать
         </span>
         <span className="col-span-3 mt-[-0.06em] justify-self-center md:col-span-1 md:justify-self-start md:pl-[12%]">
-          {loveAccent("любовь")}
+          выбор
         </span>
-        <span className="col-span-3 mt-[-0.06em] justify-self-end md:col-span-1 md:justify-self-start md:pl-[26%]">
-          снова
+        <span className="col-span-3 mt-[-0.06em] justify-self-end uppercase italic font-semibold tracking-[-0.02em] text-[color:var(--accent)] md:col-span-1 md:justify-self-start md:pl-[26%]">
+          в любовь
         </span>
       </h3>
 
       <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:gap-14">
         <div className="relative z-0 md:-mt-[2.25rem] lg:-mt-[2.75rem]">
-          <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden bg-[color:var(--ink)] md:max-w-[340px]">
+          <div
+            className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden bg-[color:var(--ink)] md:max-w-[340px]"
+            onPointerEnter={start}
+            onPointerLeave={stop}
+          >
             {MISSION_PHOTOS.map((photo, i) => (
               <Image
                 key={photo}

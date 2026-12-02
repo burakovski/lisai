@@ -12,6 +12,7 @@ const sans = Inter_Tight({
   variable: "--font-body",
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const display = Inter_Tight({
@@ -28,6 +29,7 @@ const serif = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — ${site.tagline}`,
     template: `%s · ${site.name}`,

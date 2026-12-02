@@ -40,6 +40,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -109,7 +110,7 @@ img {
 }
 
 ::selection {
-  background: #e8e8e6;
+  background: #eacfd6;
   color: var(--ink);
 }
 

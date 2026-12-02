@@ -1,5 +1,6 @@
 "use client";
 
+import { ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -69,10 +70,19 @@ export function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
+    const sb = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPadding = document.body.style.paddingRight;
     document.body.style.overflow = "hidden";
+    if (sb > 0) document.body.style.paddingRight = `${sb}px`;
+    document.documentElement.style.setProperty(
+      "--scroll-lock-pad",
+      sb > 0 ? `${sb}px` : "0px",
+    );
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPadding;
+      document.documentElement.style.setProperty("--scroll-lock-pad", "0px");
     };
   }, [open]);
 
@@ -89,6 +99,7 @@ export function Header() {
             )
           : "absolute border-transparent bg-transparent shadow-none",
       )}
+      style={{ paddingRight: "var(--scroll-lock-pad, 0px)" }}
     >
       <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
         <Link href="/" className="min-w-0">
@@ -123,12 +134,21 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/cart"
-            className="ripple-rect type-nav inline-flex items-center border border-[color:var(--ink)] bg-white px-4 py-2.5 text-[color:var(--ink)]"
+            aria-label={count > 0 ? `Корзина (${count})` : "Корзина"}
+            className="ripple-rect ripple-rect--on-dark type-nav inline-flex items-center border border-[color:var(--accent)] bg-[color:var(--accent)] p-2.5 text-white md:px-4 md:py-2.5"
           >
-            <span className="relative z-[1]">
-              Корзина
+            <span className="relative z-[1] inline-flex items-center">
+              <ShoppingBag className="h-5 w-5 md:hidden" strokeWidth={1.75} aria-hidden />
+              <span className="hidden md:inline">
+                Корзина
+                {count > 0 && (
+                  <span className="ml-1 opacity-70">({count})</span>
+                )}
+              </span>
               {count > 0 && (
-                <span className="ml-1 opacity-70">({count})</span>
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] leading-none text-[color:var(--accent)] md:hidden">
+                  {count}
+                </span>
               )}
             </span>
           </Link>
@@ -159,7 +179,7 @@ export function Header() {
 
       <div
         className={cn(
-          "fixed inset-0 z-[1] flex flex-col bg-white px-5 pb-10 pt-24 transition-[opacity,visibility] duration-300 lg:hidden",
+          "fixed inset-0 z-[1] flex flex-col bg-white px-5 pb-10 pt-24 transition-[opacity,visibility] duration-300 md:px-10 lg:hidden",
           open
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0",
@@ -172,7 +192,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)]"
+              className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)] transition-[border-color] duration-300 hover:border-[color:var(--ink)]"
             >
               {item.label}
             </Link>
@@ -180,7 +200,7 @@ export function Header() {
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)]"
+            className="type-title border-b border-[color:var(--line)] py-4 text-[clamp(1.75rem,6vw,2.5rem)] text-[color:var(--ink)] transition-[border-color] duration-300 hover:border-[color:var(--ink)]"
           >
             Личный кабинет
           </Link>

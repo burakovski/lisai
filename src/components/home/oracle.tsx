@@ -55,15 +55,15 @@ export function HomeOracle() {
             </Link>
           </div>
 
-          <div className="relative z-[2] mx-auto w-full max-w-none lg:mx-0 lg:max-w-none">
-            <div className="flex flex-col gap-5 md:gap-6 lg:pl-4">
+          <div className="relative z-[2] w-full min-w-0">
+            <div className="flex w-full flex-col gap-5 md:gap-6 lg:pl-4">
               {oracle.items.map((item, i) => (
                 <div
                   key={item.label}
                   className={[
                     "relative isolate min-h-[200px] w-full overflow-hidden border border-white/20 bg-[#A77479] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
-                    i === 1 && "md:translate-x-[8%]",
-                    i === 2 && "md:translate-x-[4%]",
+                    i === 1 && "lg:translate-x-[8%]",
+                    i === 2 && "lg:translate-x-[4%]",
                   ]
                     .filter(Boolean)
                     .join(" ")}

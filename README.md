@@ -22,6 +22,20 @@ npm run dev
 - Локально: [http://localhost:3012](http://localhost:3012) — закладка **«Лисай Маргарита local (макет)»**
 - Публично: Vercel (`*.vercel.app`) по отдельной команде на деплой
 
+## Брейкпоинты
+
+Tailwind v4 defaults (кастомных `--breakpoint-*` нет). Mobile-first.
+
+| Префикс | Мин. ширина | Ориентир |
+|---------|-------------|----------|
+| `sm:` | 640px | mobile → tablet |
+| `md:` | 768px | tablet |
+| `lg:` | 1024px | laptop (nav desktop, oracle 2 col) |
+| `xl:` | 1280px | desktop |
+| `2xl:` | 1536px | wide desktop |
+
+Дополнительно по высоте: `@media (max-height: 820px)` в hero — цитата в потоке со скроллом страницы.
+
 | Путь | Раздел |
 |------|--------|
 | `/` | Главная |
@@ -33,6 +47,7 @@ npm run dev
 | `/contacts` | Контакты |
 | `/cart` | Корзина (мок) |
 | `/account` | Заглушка кабинета |
+| `/cookies` | Положение о cookie |
 
 ## Фаза B — WordPress (локально)
 

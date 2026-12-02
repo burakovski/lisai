@@ -8,7 +8,7 @@ const LOVE_WORD = /ЛЮБОВЬ|ЛЮБВИ|Любовь|Любви|любовь|
  */
 export function loveAccent(
   text: string,
-  className = "font-semibold tracking-[-0.02em] text-[color:var(--accent)]",
+  className = "uppercase italic font-semibold tracking-[-0.02em] text-[color:var(--accent)]",
 ) {
   const nodes: ReactNode[] = [];
   let last = 0;

@@ -21,6 +21,12 @@ const navInfo = [
   { href: "/#faq", label: "Частые вопросы" },
 ] as const;
 
+const navDocs = [
+  { href: "/privacy", label: "Политика конфиденциальности" },
+  { href: "/offer", label: "Публичная оферта" },
+  { href: "/cookies", label: "Положение о cookie" },
+] as const;
+
 export function Footer() {
   const rootRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
@@ -92,7 +98,7 @@ export function Footer() {
         <nav
           aria-label="Подвал"
           className={cn(
-            "grid gap-12 border-t border-[color:var(--ink)]/15 pt-12 transition-[opacity,transform] duration-1000 delay-150 ease-out sm:grid-cols-2 lg:grid-cols-3 lg:gap-16",
+            "grid gap-12 border-t border-[color:var(--ink)]/15 pt-12 transition-[opacity,transform] duration-1000 delay-150 ease-out sm:grid-cols-2 lg:grid-cols-4 lg:gap-16",
             inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
           )}
         >
@@ -174,6 +180,16 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${site.email}`}
                   className="transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
                 >
@@ -190,46 +206,44 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          <div>
+            <p className="type-eyebrow text-[color:var(--ink)]">Документы</p>
+            <div className="mt-3 h-px w-full bg-[color:var(--ink)]" aria-hidden />
+            <ul className="mt-5 space-y-3">
+              {navDocs.map((item, i) => (
+                <li
+                  key={item.href}
+                  className={cn(
+                    "transition-[opacity,transform] duration-700 ease-out",
+                    inView
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-3 opacity-0",
+                  )}
+                  style={{ transitionDelay: inView ? `${340 + i * 50}ms` : "0ms" }}
+                >
+                  <Link
+                    href={item.href}
+                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
 
-        {/* Низ — юридическое */}
+        {/* Низ */}
         <div
           className={cn(
-            "flex flex-col gap-4 border-t border-[color:var(--line)] pt-6 transition-opacity duration-1000 delay-300 md:flex-row md:items-end md:justify-between",
+            "flex flex-col gap-8 border-t border-[color:var(--line)] pt-6 transition-opacity duration-1000 delay-300 lg:flex-row lg:items-end lg:justify-between lg:gap-4",
             inView ? "opacity-100" : "opacity-0",
           )}
         >
-          <div>
-            <p className="type-eyebrow text-[color:var(--muted)]">
-              © {new Date().getFullYear()} {site.name}
-            </p>
-            <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <li>
-                <Link
-                  href="/privacy"
-                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
-                >
-                  Политика конфиденциальности
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/offer"
-                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
-                >
-                  Публичная оферта
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/consent"
-                  className="type-eyebrow text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
-                >
-                  Согласие на обработку данных
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <p className="type-eyebrow text-[color:var(--muted)]">
+            © {new Date().getFullYear()} {site.name}
+          </p>
           <p className="type-eyebrow text-[color:var(--muted)]">
             Тишина · Присутствие · Любовь
           </p>

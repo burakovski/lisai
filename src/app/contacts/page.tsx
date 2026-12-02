@@ -53,6 +53,14 @@ export default function ContactsPage() {
             >
               Telegram
             </a>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-[color:var(--line)] px-5 py-3 text-sm text-[color:var(--ink)] hover:border-[color:var(--bordeaux)]"
+            >
+              Instagram
+            </a>
           </div>
         </div>
 

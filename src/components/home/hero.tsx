@@ -10,7 +10,7 @@ export function HomeHero() {
   return (
     <section
       id="hero"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-white"
+      className="relative isolate min-h-[100svh] overflow-x-hidden bg-white md:[@media(max-height:820px)]:min-h-0"
     >
       {/* Desktop photo plane */}
       <div
@@ -51,18 +51,18 @@ export function HomeHero() {
         <Smoke className="opacity-20" intensity="soft" tone="light" />
       </div>
 
-      <div className="relative z-[2] mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-end px-5 pb-10 pt-24 md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14">
-        <div className="reveal max-w-[40rem] md:max-w-[44rem] md:pt-16">
-          <p className="max-w-[32rem] text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
-            {loveAccent(hero.lead)}
-          </p>
+      <div className="relative z-[2] mx-auto flex min-h-[100svh] max-w-[1680px] flex-col justify-end px-5 pb-10 pt-[120px] md:justify-between md:px-10 md:pb-16 md:pt-28 lg:px-14 md:[@media(max-height:820px)]:min-h-0 md:[@media(max-height:820px)]:justify-start md:[@media(max-height:820px)]:pb-16">
+        <div className="reveal w-full max-w-[40rem] shrink-0 md:max-w-[min(36rem,38vw)] md:pt-16">
           <h1
-            className="type-display mt-5 text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:mt-7 md:text-[clamp(4.25rem,11vw,9.5rem)]"
+            className="type-display text-[clamp(3.25rem,14vw,9.5rem)] text-[color:var(--ink)] md:text-[clamp(3.5rem,7.5vw,8rem)]"
             style={{ lineHeight: 0.98 }}
           >
             Маргарита Лисай
           </h1>
-          <div className="mt-5 max-w-[32rem] md:mt-7">
+          <p className="mt-5 hidden max-w-[32rem] text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:mt-7 md:block md:text-[1.05rem]">
+            {loveAccent(hero.lead)}
+          </p>
+          <div className="mt-2.5 max-w-[32rem] md:mt-3">
             <p className="type-body-caps text-[color:var(--ink-soft)]">
               {hero.leadExtra}
             </p>
@@ -83,8 +83,8 @@ export function HomeHero() {
           </div>
         </div>
 
-        <blockquote className="reveal-delay mt-8 max-w-[28rem] border-l border-[color:var(--ink)]/25 pl-5 md:mt-0 md:mb-6 md:max-w-[30rem] md:self-start">
-          <p className="type-lead text-[clamp(1.05rem,2vw,1.55rem)] text-[color:var(--ink-soft)]">
+        <blockquote className="reveal-delay mt-[4.5rem] hidden max-w-[28rem] shrink-0 border-l border-[color:var(--ink)]/25 pl-5 md:mt-24 md:mb-6 md:block md:max-w-[30rem] md:self-start">
+          <p className="type-lead text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
             «{hero.quote}»
           </p>
         </blockquote>
