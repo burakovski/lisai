@@ -277,6 +277,22 @@ html[data-cookie-banner="open"] .chrome-dock {
   }
 }
 
+/* Mobile product CTA bar: lift above cookie banner */
+.product-buy-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  transition: bottom 300ms ease-out;
+}
+
+html[data-cookie-banner="open"] .product-buy-bar {
+  bottom: 14rem;
+}
+
+@media (max-width: 767px) {
+  html[data-cookie-banner="open"] .product-buy-bar {
+    bottom: 22rem;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

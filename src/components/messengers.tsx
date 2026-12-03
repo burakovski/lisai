@@ -1,11 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import { useChromeVisible } from "@/hooks/use-chrome-visible";
 import { cn } from "@/lib/utils";
 
 export function Messengers() {
+  const pathname = usePathname();
   const { pastHero, visible, animateEnter, animKey } = useChromeVisible();
+  const isProductPage = /^\/catalog\/[^/]+$/.test(pathname);
+
+  if (isProductPage) return null;
 
   if (!pastHero) {
     return (

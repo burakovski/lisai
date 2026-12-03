@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { BuyButton } from "@/components/buy-button";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { ProductBuyActions } from "@/components/product-buy-actions";
 import { ProductGallery } from "@/components/product-gallery";
+import { ProductMobileHero } from "@/components/product-mobile-hero";
 import { ProductScrollGallery } from "@/components/product-scroll-gallery";
 import { ProductSpecs } from "@/components/product-specs";
 import { formatPrice, getProduct, products } from "@/data/products";
@@ -50,8 +52,47 @@ export default async function ProductPage({ params }: Props) {
 
   if (isOracle) {
     return (
-      <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
-        <div className="relative z-0 grid gap-10 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
+      <div className="mx-auto w-full max-w-[1680px] pb-16 sm:px-10 sm:pb-24 sm:pt-32 lg:px-14">
+        {/* Mobile ≤639 */}
+        <div className="sm:hidden pt-[5.25rem] pb-24">
+          {gallery.length > 0 && (
+            <ProductMobileHero
+              images={gallery}
+              alt={product.title}
+              title={product.title}
+              priceLabel={formatPrice(product.price, product.currency)}
+            />
+          )}
+
+          <div className="px-5 pt-6">
+            <p className="text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.02em] text-[color:var(--ink)]">
+              {formatPrice(product.price, product.currency)}
+            </p>
+            <h1 className="mt-2 text-base font-medium leading-6 text-[color:var(--ink)]">
+              {product.title}
+            </h1>
+            <p className="mt-0.5 text-base font-normal leading-[1.625] text-[color:var(--ink-soft)]">
+              {product.short}
+            </p>
+
+            <ProductBuyActions slug={product.slug} variant="sticky" />
+
+            {product.specs && <ProductSpecs specs={product.specs} />}
+
+            {gallery.length > 1 && (
+              <div className="mt-10">
+                <ProductScrollGallery
+                  images={gallery}
+                  alt={product.title}
+                  omitFirst
+                />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Tablet / desktop ≥640 */}
+        <div className="relative z-0 hidden px-5 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 sm:px-0 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
           <aside className="flex flex-col sm:sticky sm:top-28 sm:self-start">
             <div className="shrink-0">
               <Link
@@ -72,19 +113,7 @@ export default async function ProductPage({ params }: Props) {
                 {formatPrice(product.price, product.currency)}
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:inline-grid sm:grid-cols-2">
-                <BuyButton
-                  slug={product.slug}
-                  label="Купить"
-                  className="w-full px-7 py-3.5"
-                />
-                <AddToCartButton
-                  slug={product.slug}
-                  label="В корзину"
-                  variant="outline"
-                  className="w-full"
-                />
-              </div>
+              <ProductBuyActions slug={product.slug} variant="inline" />
             </div>
 
             {product.specs && <ProductSpecs specs={product.specs} />}
@@ -93,7 +122,7 @@ export default async function ProductPage({ params }: Props) {
           <ProductScrollGallery images={gallery} alt={product.title} />
         </div>
 
-        <div className="relative z-10 mt-24 w-full bg-[color:var(--paper)]">
+        <div className="relative z-10 mt-16 px-5 sm:mt-24 sm:px-0">
           <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
             Вопросы о продукте
           </h2>

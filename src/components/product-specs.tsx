@@ -1,5 +1,6 @@
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -97,12 +98,19 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
                 <span className="type-eyebrow !leading-[1.25] text-[color:var(--muted)]">
                   {spec.label}
                 </span>
-                <span
-                  className="type-nav shrink-0 text-[color:var(--ink)]"
-                  aria-hidden
-                >
-                  {isOpen ? "−" : "+"}
-                </span>
+                {isOpen ? (
+                  <Minus
+                    className="size-5 shrink-0 text-[color:var(--ink)]"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  />
+                ) : (
+                  <Plus
+                    className="size-5 shrink-0 text-[color:var(--ink)]"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  />
+                )}
               </button>
             </dt>
             <dd>
