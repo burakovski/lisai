@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/data/site";
+import { useChromeVisible } from "@/hooks/use-chrome-visible";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
 
@@ -12,61 +13,15 @@ export function Header() {
   const pathname = usePathname();
   const { count } = useCart();
   const [open, setOpen] = useState(false);
-  const isHome = pathname === "/";
-  /** After hero leaves — fixed white bar appears */
-  const [pinned, setPinned] = useState(!isHome);
-  const [pinVisible, setPinVisible] = useState(!isHome);
+  const { pastHero, visible, animateEnter, animKey } = useChromeVisible();
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHome) {
-      setPinned(true);
-      setPinVisible(true);
-      return;
-    }
-
-    const hero = document.getElementById("hero");
-    if (!hero) {
-      setPinned(false);
-      setPinVisible(false);
-      return;
-    }
-
-    const sync = () => {
-      setPinned(hero.getBoundingClientRect().bottom <= 0);
-    };
-    sync();
-
-    const io = new IntersectionObserver(
-      ([entry]) => setPinned(!entry.isIntersecting),
-      { threshold: 0 },
-    );
-    io.observe(hero);
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", sync);
-    };
-  }, [isHome]);
-
-  useEffect(() => {
-    if (!isHome) {
-      setPinVisible(true);
-      return;
-    }
-    if (!pinned) {
-      setPinVisible(false);
-      return;
-    }
-    setPinVisible(false);
-    const id = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setPinVisible(true));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [pinned, isHome]);
+    if (!visible) setOpen(false);
+  }, [visible]);
 
   useEffect(() => {
     if (!open) return;
@@ -89,17 +44,20 @@ export function Header() {
   return (
     <header
       className={cn(
-        "inset-x-0 top-0 z-50 border-b transition-[transform,opacity,border-color,box-shadow,background-color] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        pinned
+        "inset-x-0 top-0 z-50 border-b",
+        pastHero
           ? cn(
               "fixed border-[color:var(--line)] bg-white",
-              pinVisible
-                ? "translate-y-0 opacity-100"
-                : "pointer-events-none -translate-y-6 opacity-0",
+              visible
+                ? animateEnter
+                  ? "chrome-header-in"
+                  : "opacity-100"
+                : "chrome-header-out",
             )
-          : "absolute border-transparent bg-transparent shadow-none",
+          : "header-hero-fade absolute border-transparent bg-transparent shadow-none",
       )}
       style={{ paddingRight: "var(--scroll-lock-pad, 0px)" }}
+      key={pastHero ? `hdr-${visible}-${animKey}` : "hdr-hero"}
     >
       <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
         <Link href="/" className="min-w-0">
@@ -159,7 +117,12 @@ export function Header() {
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="flex flex-col gap-1.5">
+            <span
+              className={cn(
+                "flex flex-col gap-1.5 will-change-transform",
+                open && "menu-icon-spin",
+              )}
+            >
               <span
                 className={cn(
                   "block h-px w-5 bg-[color:var(--ink)] transition-transform duration-300",

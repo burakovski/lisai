@@ -16,7 +16,6 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Главная" },
-  { href: "/catalog/orakul-lyubvi", label: "Оракул" },
   { href: "/catalog", label: "Каталог" },
   { href: "/delivery", label: "Доставка" },
   { href: "/contacts", label: "Контакты" },

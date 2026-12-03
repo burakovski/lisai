@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
+import { CookieConsent } from "@/components/cookie-consent";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Messengers } from "@/components/messengers";
+import { PageTransition } from "@/components/page-transition";
 import { site } from "@/data/site";
 import { CartProvider } from "@/lib/cart";
 import "./globals.css";
@@ -50,9 +52,12 @@ export default function RootLayout({
       <body className="relative flex min-h-full flex-col antialiased">
         <CartProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <PageTransition>
+            <main className="flex-1">{children}</main>
+          </PageTransition>
           <Footer />
           <Messengers />
+          <CookieConsent />
         </CartProvider>
       </body>
     </html>

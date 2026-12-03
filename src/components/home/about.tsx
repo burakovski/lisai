@@ -1,5 +1,6 @@
 import { ExpandImage } from "@/components/expand-image";
 import { MissionHover } from "@/components/home/mission-hover";
+import { SectionEyebrow } from "@/components/section-eyebrow";
 import { homeContent } from "@/data/home";
 import { loveAccent } from "@/lib/love-accent";
 
@@ -43,9 +44,9 @@ export function HomeAbout() {
             </div>
 
             <div className="min-w-0 max-w-[42rem] md:pt-2">
-              <p className="type-eyebrow mb-4 text-[color:var(--ink)] md:hidden">
+              <SectionEyebrow className="mb-6 md:hidden">
                 {about.verticalLabel}
-              </p>
+              </SectionEyebrow>
               <h2 className="type-title text-[clamp(3rem,6vw,5rem)] text-[color:var(--accent)]">
                 {about.title}
               </h2>

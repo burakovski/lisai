@@ -6,6 +6,9 @@ import { SectionEyebrow } from "@/components/section-eyebrow";
 import { loveAccent } from "@/lib/love-accent";
 
 const CYCLE_MS = 300;
+/** Auto-cycle on mobile/tablet when ≥5% of the photo is in view */
+const VIEW_THRESHOLD = 0.05;
+const TOUCH_MQ = "(max-width: 1023px)";
 
 /** First = default idle photo */
 const MISSION_PHOTOS = [
@@ -26,6 +29,8 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   const [index, setIndex] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mobilePhotoRef = useRef<HTMLDivElement>(null);
+  const desktopPhotoRef = useRef<HTMLDivElement>(null);
 
   const stop = useCallback(() => {
     if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
@@ -59,6 +64,38 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
     [],
   );
 
+  useEffect(() => {
+    const mq = window.matchMedia(TOUCH_MQ);
+    const targets = [mobilePhotoRef.current, desktopPhotoRef.current].filter(
+      (el): el is HTMLDivElement => Boolean(el),
+    );
+    if (targets.length === 0) return;
+
+    const sync = (entry: IntersectionObserverEntry) => {
+      if (!mq.matches) return;
+      if (entry.isIntersecting) start();
+      else stop();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) sync(entry);
+      },
+      { threshold: VIEW_THRESHOLD },
+    );
+    targets.forEach((el) => io.observe(el));
+
+    const onMq = () => {
+      if (!mq.matches) stop();
+    };
+    mq.addEventListener("change", onMq);
+
+    return () => {
+      io.disconnect();
+      mq.removeEventListener("change", onMq);
+    };
+  }, [start, stop]);
+
   return (
     <div className="relative">
       <div className="mb-10 md:absolute md:right-0 md:top-0 md:z-[2] md:mb-0">
@@ -81,10 +118,35 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
         </span>
       </h3>
 
+      {/* Mobile: photo directly under title, same width as about image */}
+      <div
+        ref={mobilePhotoRef}
+        className="relative z-0 mt-8 aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-[color:var(--ink)] md:hidden"
+        onPointerEnter={start}
+        onPointerLeave={stop}
+      >
+        {MISSION_PHOTOS.map((photo, i) => (
+          <Image
+            key={photo}
+            src={photo}
+            alt=""
+            fill
+            unoptimized
+            className={[
+              "object-cover object-center grayscale transition-opacity duration-150",
+              index === i ? "opacity-100" : "opacity-0",
+            ].join(" ")}
+            sizes="100vw"
+            priority={i === 0}
+          />
+        ))}
+      </div>
+
       <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:gap-14">
-        <div className="relative z-0 md:-mt-[2.25rem] lg:-mt-[2.75rem]">
+        <div className="relative z-0 hidden md:block md:-mt-[2.25rem] lg:-mt-[2.75rem]">
           <div
-            className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden bg-[color:var(--ink)] md:max-w-[340px]"
+            ref={desktopPhotoRef}
+            className="relative aspect-[3/4] w-full max-w-[340px] overflow-hidden bg-[color:var(--ink)]"
             onPointerEnter={start}
             onPointerLeave={stop}
           >
@@ -99,7 +161,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
                   "object-cover object-center grayscale transition-opacity duration-150",
                   index === i ? "opacity-100" : "opacity-0",
                 ].join(" ")}
-                sizes="(max-width: 768px) 70vw, 340px"
+                sizes="340px"
                 priority={i === 0}
               />
             ))}
