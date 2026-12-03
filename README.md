@@ -30,6 +30,7 @@ Tailwind v4 defaults (кастомных `--breakpoint-*` нет). Mobile-first.
 |---------|-------------|----------|
 | `sm:` | 640px | mobile → tablet; oracle: инфо слева, галерея справа в 1 колонку |
 | ≤639 | — | oracle: hero под хедером, цена → название → кнопки в ряд |
+| ≤340 | — | sticky buy bar: «Купить» hug по лейблу, корзина/степпер — остаток |
 | `md:` | 768px | tablet |
 | `lg:` | 1024px | laptop (nav desktop, oracle галерея 2 col) |
 | `xl:` | 1280px | desktop |
