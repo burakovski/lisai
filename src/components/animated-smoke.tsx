@@ -29,6 +29,9 @@ type AnimatedSmokeProps = {
   tone?: "dark" | "light" | "rose";
   scrollLinked?: boolean;
   sideBias?: number;
+  /** Smoke blob center in UV (0–1). Defaults to right-side oracle focus. */
+  focusX?: number;
+  focusY?: number;
   interactive?: boolean;
   intensity?: number;
   speed?: number;
@@ -68,6 +71,7 @@ uniform float u_scroll;
 uniform float u_mobile;
 uniform float u_tone;
 uniform float u_sideBias;
+uniform vec2 u_focus;
 
 // Cursor impulse field
 uniform vec2 u_impPos;   // uv
@@ -174,8 +178,8 @@ void main() {
 
   vec2 sampleP = p - displace;
 
-  // --- Calm base smoke on the right ---
-  vec2 pivot = vec2(0.34 * aspect, 0.02);
+  // --- Calm base smoke around focus ---
+  vec2 pivot = vec2((u_focus.x - 0.5) * 0.68 * aspect, (u_focus.y - 0.5) * 0.35);
   float ang = t * 0.048;
   mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
   vec2 local = rot * (sampleP - pivot) * swell;
@@ -189,11 +193,12 @@ void main() {
 
   float smoke = clamp(s1 * 0.55 + s2 * 0.4 + s3 * 0.32, 0.0, 1.0);
 
-  vec2 blobC = vec2(0.72, 0.48);
-  vec2 blobD = (uv - blobC) / vec2(0.38, 0.42);
+  vec2 blobC = u_focus;
+  vec2 blobD = (uv - blobC) / vec2(0.42, 0.48);
   float blob = 1.0 - smoothstep(0.35, 1.05, length(blobD));
-  float rightGate = smoothstep(0.45, 0.62, uv.x);
-  float spatial = blob * rightGate;
+  float xGate = smoothstep(u_focus.x - 0.42, u_focus.x - 0.14, uv.x)
+              * smoothstep(u_focus.x + 0.42, u_focus.x + 0.14, uv.x);
+  float spatial = blob * mix(blob, xGate, 0.45);
   spatial = mix(1.0, spatial, clamp(u_sideBias, 0.0, 1.0));
 
   float body = pow(smoke, 1.25) * spatial;
@@ -291,6 +296,8 @@ export function AnimatedSmoke({
   tone = "dark",
   scrollLinked = true,
   sideBias = 1,
+  focusX = 0.72,
+  focusY = 0.48,
   interactive = true,
   intensity,
   speed,
@@ -351,6 +358,7 @@ export function AnimatedSmoke({
       mobile: gl.getUniformLocation(prog, "u_mobile"),
       tone: gl.getUniformLocation(prog, "u_tone"),
       sideBias: gl.getUniformLocation(prog, "u_sideBias"),
+      focus: gl.getUniformLocation(prog, "u_focus"),
       impPos: gl.getUniformLocation(prog, "u_impPos"),
       impDir: gl.getUniformLocation(prog, "u_impDir"),
       impAmt: gl.getUniformLocation(prog, "u_impAmt"),
@@ -519,6 +527,7 @@ export function AnimatedSmoke({
         tone === "rose" ? 2 : tone === "light" ? 1 : 0,
       );
       gl.uniform1f(locs.sideBias, sideBias);
+      gl.uniform2f(locs.focus, focusX, focusY);
       gl.uniform2f(locs.impPos, impulse.x, impulse.y);
       gl.uniform2f(locs.impDir, impulse.dirX, impulse.dirY);
       gl.uniform1f(locs.impAmt, enableImp ? impulse.amt : 0);
@@ -594,6 +603,8 @@ export function AnimatedSmoke({
     tone,
     scrollLinked,
     sideBias,
+    focusX,
+    focusY,
     interactive,
   ]);
 

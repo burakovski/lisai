@@ -52,17 +52,17 @@ export function ProductBuyActions({
         paddingRight: "calc(0.75rem + var(--scroll-lock-pad, 0px))",
       }}
     >
-      <div className="mx-auto grid max-w-[1680px] grid-cols-2 gap-3 max-[340px]:flex">
+      <div className="mx-auto flex max-w-[1680px] gap-3 xs:grid xs:grid-cols-2">
         <BuyButton
           slug={slug}
           label="Купить"
-          className="min-w-0 w-full px-3 py-3.5 max-[340px]:w-auto max-[340px]:shrink-0"
+          className="w-auto shrink-0 px-3 py-3.5 xs:min-w-0 xs:w-full"
         />
         <AddToCartButton
           slug={slug}
           label="В корзину"
           variant="outline"
-          className="min-w-0 w-full max-[340px]:flex-1"
+          className="min-w-0 flex-1 xs:w-full"
         />
       </div>
     </div>,

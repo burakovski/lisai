@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, Share } from "lucide-react";
+import { Share } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ProductBackLink } from "@/components/product-back-link";
 import { ProductLightbox } from "@/components/product-lightbox";
 import { cn } from "@/lib/utils";
 
@@ -79,13 +79,7 @@ export function ProductMobileHero({
   if (!src) return null;
 
   const backBtn = (
-    <Link
-      href="/catalog"
-      aria-label="Назад в каталог"
-      className={chromeBtnClass}
-    >
-      <ArrowLeft className="size-5" strokeWidth={1.5} aria-hidden />
-    </Link>
+    <ProductBackLink variant="icon" className={chromeBtnClass} />
   );
 
   const shareBtn = (

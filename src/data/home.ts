@@ -47,7 +47,7 @@ export const homeContent = {
         text: "Всё необходимое для личной практики и вдумчивой работы с Оракулом дома.",
       },
     ],
-    cta: { label: "Познакомиться с Оракулом", href: "/catalog/orakul-lyubvi" },
+    cta: { label: "Познакомиться с Оракулом", href: "/catalog" },
   },
   how: {
     title: "Как работает Оракул",

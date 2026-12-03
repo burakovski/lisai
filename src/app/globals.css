@@ -31,6 +31,8 @@
 }
 
 @theme inline {
+  --breakpoint-xxs: 0px;
+  --breakpoint-xs: 360px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
@@ -55,55 +57,57 @@ body {
   overflow-x: hidden;
 }
 
-/* Human Interest type scale */
-.type-display {
-  font-family: var(--font-display), Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.0225em;
-  line-height: 0.8;
-  text-transform: uppercase;
-}
+/* Human Interest type scale — @layer so Tailwind leading-* utilities can override */
+@layer components {
+  .type-display {
+    font-family: var(--font-display), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.0225em;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
 
-.type-title {
-  font-family: var(--font-display), Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 0.85;
-  text-transform: uppercase;
-}
+  .type-title {
+    font-family: var(--font-display), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
 
-.type-eyebrow {
-  font-family: var(--font-body), Arial, sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 0.8;
-  text-transform: uppercase;
-}
+  .type-eyebrow {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
 
-.type-body-caps {
-  font-family: var(--font-body), Arial, sans-serif;
-  font-size: clamp(0.95rem, 1.15vw, 1.3rem);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
+  .type-body-caps {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.3rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
 
-.type-lead {
-  font-family: var(--font-body), Arial, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
+  .type-lead {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
 
-.type-nav {
-  font-family: var(--font-body), Arial, sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.25;
-  text-transform: uppercase;
+  .type-nav {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
 }
 
 img {
