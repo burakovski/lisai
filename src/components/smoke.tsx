@@ -19,10 +19,10 @@ export function Smoke({
     intensity === "soft" ? 0.5 : intensity === "strong" ? 1 : 0.75;
 
   const a =
-    tone === "dark" ? "/images/smoke-dark-a.png" : "/images/smoke-light-a.png";
+    tone === "dark" ? "/images/smoke-dark-a.avif" : "/images/smoke-light-a.avif";
   const b =
-    tone === "dark" ? "/images/smoke-dark-b.png" : "/images/smoke-light-b.png";
-  const c = tone === "dark" ? "/images/smoke-dark-c.png" : "/images/smoke-1.png";
+    tone === "dark" ? "/images/smoke-dark-b.avif" : "/images/smoke-light-b.avif";
+  const c = tone === "dark" ? "/images/smoke-dark-c.avif" : "/images/smoke-1.avif";
 
   return (
     <div

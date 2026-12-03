@@ -23,7 +23,7 @@ export function HomeHero() {
         }}
       >
         <Image
-          src="/images/margarita-v2.webp"
+          src="/images/margarita-v2.avif"
           alt="Маргарита Лисай"
           fill
           priority
@@ -39,7 +39,7 @@ export function HomeHero() {
       {/* Mobile: photo fills first viewport only; quote scrolls below */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] md:hidden">
         <Image
-          src="/images/margarita-v2.webp"
+          src="/images/margarita-v2.avif"
           alt="Маргарита Лисай"
           fill
           priority

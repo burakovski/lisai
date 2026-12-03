@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { BuyButton } from "@/components/buy-button";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { ProductGallery } from "@/components/product-gallery";
+import { ProductScrollGallery } from "@/components/product-scroll-gallery";
+import { ProductSpecs } from "@/components/product-specs";
 import { formatPrice, getProduct, products } from "@/data/products";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const oracleFaq = [
   {
     q: "Что входит в комплект?",
-    a: "Колода из 54 карт и книга формата А5 с инструкцией.",
+    a: "Колода карт, проводник по оракулу и упаковка.",
   },
   {
     q: "Это предсказания?",
@@ -33,27 +37,73 @@ const oracleFaq = [
   },
 ] as const;
 
-const mistByCategory: Record<
-  NonNullable<ReturnType<typeof getProduct>>["category"],
-  string
-> = {
-  oracle:
-    "radial-gradient(ellipse 80% 70% at 55% 45%, rgba(234,207,214,0.85) 0%, rgba(167,116,121,0.45) 48%, rgba(246,246,245,0.2) 100%)",
-  session:
-    "radial-gradient(ellipse 80% 70% at 55% 45%, rgba(201,168,168,0.8) 0%, rgba(135,75,74,0.35) 50%, rgba(246,246,245,0.2) 100%)",
-  practice:
-    "radial-gradient(ellipse 80% 70% at 55% 45%, rgba(246,246,245,0.9) 0%, rgba(184,90,90,0.22) 48%, rgba(246,246,245,0.15) 100%)",
-  gift:
-    "radial-gradient(ellipse 80% 70% at 55% 45%, rgba(235,228,228,0.9) 0%, rgba(167,116,121,0.32) 50%, rgba(246,246,245,0.15) 100%)",
-  goods:
-    "radial-gradient(ellipse 80% 70% at 55% 45%, rgba(246,246,245,0.85) 0%, rgba(61,40,36,0.14) 50%, rgba(246,246,245,0.15) 100%)",
-};
-
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
   const isOracle = product.category === "oracle";
+  const gallery = product.gallery?.length
+    ? product.gallery
+    : product.image
+      ? [product.image]
+      : [];
+
+  if (isOracle) {
+    return (
+      <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
+        <div className="relative z-0 grid gap-10 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
+          <aside className="flex flex-col sm:sticky sm:top-28 sm:self-start">
+            <div className="shrink-0">
+              <Link
+                href="/catalog"
+                className="type-eyebrow !leading-[1.25] text-[color:var(--muted)] transition hover:text-[color:var(--ink)]"
+              >
+                ← Каталог
+              </Link>
+
+              <h1 className="type-title mt-8 text-[clamp(2.4rem,4.5vw,3.5rem)] text-[color:var(--ink)]">
+                {product.title}
+              </h1>
+              <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+                {product.short}
+              </p>
+
+              <p className="mt-8 type-title text-[clamp(1.75rem,3vw,2.35rem)] text-[color:var(--ink)]">
+                {formatPrice(product.price, product.currency)}
+              </p>
+
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:inline-grid sm:grid-cols-2">
+                <BuyButton
+                  slug={product.slug}
+                  label="Купить"
+                  className="w-full px-7 py-3.5"
+                />
+                <AddToCartButton
+                  slug={product.slug}
+                  label="В корзину"
+                  variant="outline"
+                  className="w-full"
+                />
+              </div>
+            </div>
+
+            {product.specs && <ProductSpecs specs={product.specs} />}
+          </aside>
+
+          <ProductScrollGallery images={gallery} alt={product.title} />
+        </div>
+
+        <div className="relative z-10 mt-24 w-full bg-[color:var(--paper)]">
+          <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
+            Вопросы о продукте
+          </h2>
+          <div className="mt-8">
+            <FaqAccordion items={oracleFaq} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
@@ -64,22 +114,18 @@ export default async function ProductPage({ params }: Props) {
         ← Каталог
       </Link>
 
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div
-          className="relative min-h-[360px] overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper-soft)] md:min-h-[560px]"
-          style={{ backgroundImage: mistByCategory[product.category] }}
-        >
-          <div className="absolute inset-0 flex items-center justify-center p-8">
-            <p className="font-[family-name:var(--font-serif)] text-[clamp(5rem,14vw,9rem)] italic leading-none text-[color:var(--ink)]/20">
-              {product.title.slice(0, 1)}
-            </p>
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-16">
+        {gallery.length > 0 ? (
+          <ProductGallery images={gallery} alt={product.title} />
+        ) : (
+          <div className="relative aspect-[3/4] min-h-[min(72svh,40rem)] overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper-soft)] md:min-h-[min(78svh,48rem)]">
+            <div className="absolute inset-0 flex items-center justify-center p-8">
+              <p className="font-[family-name:var(--font-serif)] text-[clamp(5rem,14vw,9rem)] italic leading-none text-[color:var(--ink)]/20">
+                {product.title.slice(0, 1)}
+              </p>
+            </div>
           </div>
-          {isOracle && (
-            <p className="absolute left-6 top-6 max-w-xs type-eyebrow !leading-[1.25] text-[color:var(--muted)] md:left-8 md:top-8">
-              Галерея фото появится после загрузки материалов
-            </p>
-          )}
-        </div>
+        )}
 
         <div>
           <h1 className="type-title text-[clamp(2.4rem,5vw,3.75rem)] text-[color:var(--ink)]">
@@ -89,36 +135,12 @@ export default async function ProductPage({ params }: Props) {
             {product.short}
           </p>
 
-          {product.kit && (
-            <ul className="mt-8 space-y-2 border-y border-[color:var(--line)] py-6 text-[0.95rem] text-[color:var(--ink-soft)]">
-              {product.kit.map((item) => (
-                <li key={item}>— {item}</li>
-              ))}
-            </ul>
-          )}
-
           <dl className="mt-8 grid grid-cols-2 gap-4 text-[0.95rem]">
-            {!isOracle && (
-              <div>
-                <dt className="type-eyebrow !leading-[1.25] text-[color:var(--muted)]">
-                  Длительность
-                </dt>
-                <dd className="mt-2 text-[color:var(--ink)]">{product.duration}</dd>
-              </div>
-            )}
             <div>
               <dt className="type-eyebrow !leading-[1.25] text-[color:var(--muted)]">
-                Формат
+                Длительность
               </dt>
-              <dd className="mt-2 text-[color:var(--ink)]">{product.format}</dd>
-            </div>
-            <div>
-              <dt className="type-eyebrow !leading-[1.25] text-[color:var(--muted)]">
-                Доставка
-              </dt>
-              <dd className="mt-2 text-[color:var(--ink)]">
-                {product.needsShipping ? "Белпочта / мир" : "Не требуется"}
-              </dd>
+              <dd className="mt-2 text-[color:var(--ink)]">{product.duration}</dd>
             </div>
           </dl>
 
@@ -126,20 +148,18 @@ export default async function ProductPage({ params }: Props) {
             {formatPrice(product.price, product.currency)}
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <AddToCartButton
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:inline-grid sm:grid-cols-2">
+            <BuyButton
               slug={product.slug}
               label="Купить"
-              className="px-7 py-3.5"
+              className="w-full px-7 py-3.5"
             />
-            <Link
-              href="/contacts"
-              className="ripple-rect type-nav inline-flex items-center justify-center border border-[color:var(--accent)] bg-transparent px-7 py-3.5 text-[color:var(--ink)]"
-            >
-              <span className="relative z-[1] whitespace-nowrap">
-                Спросить перед покупкой
-              </span>
-            </Link>
+            <AddToCartButton
+              slug={product.slug}
+              label="В корзину"
+              variant="outline"
+              className="w-full"
+            />
           </div>
 
           <div className="mt-10 space-y-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
@@ -147,27 +167,6 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </div>
-
-      {isOracle && (
-        <div className="mt-24 max-w-[800px]">
-          <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
-            Вопросы о продукте
-          </h2>
-          <div className="mt-8">
-            <FaqAccordion items={oracleFaq} />
-          </div>
-          <p className="mt-10 text-[0.95rem] text-[color:var(--muted)]">
-            Условия доставки и оплаты — на странице{" "}
-            <Link
-              href="/delivery"
-              className="text-[color:var(--accent)] underline underline-offset-2"
-            >
-              Доставка
-            </Link>
-            .
-          </p>
-        </div>
-      )}
     </div>
   );
 }

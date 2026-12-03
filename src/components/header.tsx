@@ -13,15 +13,15 @@ export function Header() {
   const pathname = usePathname();
   const { count } = useCart();
   const [open, setOpen] = useState(false);
-  const { pastHero, visible, animateEnter, animKey } = useChromeVisible();
+  const { isHome, pastHero, visible, animateEnter, animKey } = useChromeVisible();
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!visible) setOpen(false);
-  }, [visible]);
+    if (isHome && !visible) setOpen(false);
+  }, [isHome, visible]);
 
   useEffect(() => {
     if (!open) return;
@@ -45,25 +45,33 @@ export function Header() {
     <header
       className={cn(
         "inset-x-0 top-0 z-50 border-b",
-        pastHero
-          ? cn(
-              "fixed border-[color:var(--line)] bg-white",
-              visible
-                ? animateEnter
-                  ? "chrome-header-in"
-                  : "opacity-100"
-                : "chrome-header-out",
-            )
-          : "header-hero-fade absolute border-transparent bg-transparent shadow-none",
+        isHome
+          ? pastHero
+            ? cn(
+                "fixed border-[color:var(--line)] bg-white",
+                visible
+                  ? animateEnter
+                    ? "chrome-header-in"
+                    : "opacity-100"
+                  : "chrome-header-out",
+              )
+            : "header-hero-fade absolute border-transparent bg-transparent shadow-none"
+          : "fixed border-[color:var(--line)] bg-white",
       )}
       style={{ paddingRight: "var(--scroll-lock-pad, 0px)" }}
-      key={pastHero ? `hdr-${visible}-${animKey}` : "hdr-hero"}
+      key={isHome ? (pastHero ? `hdr-${visible}-${animKey}` : "hdr-hero") : "hdr-static"}
     >
       <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
-        <Link href="/" className="min-w-0">
-          <span className="type-nav text-[color:var(--ink)] md:text-[17px]">
-            {site.name}
-          </span>
+        <Link href="/" className="min-w-0 shrink-0" aria-label={site.name}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/logo.svg"
+            alt={site.name}
+            width={684}
+            height={231}
+            className="h-11 w-auto"
+            decoding="async"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
@@ -90,26 +98,39 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/cart"
-            aria-label={count > 0 ? `Корзина (${count})` : "Корзина"}
-            className="ripple-rect ripple-rect--on-dark type-nav inline-flex items-center border border-[color:var(--accent)] bg-[color:var(--accent)] p-2.5 text-white md:px-4 md:py-2.5"
-          >
-            <span className="relative z-[1] inline-flex items-center">
-              <ShoppingBag className="h-5 w-5 md:hidden" strokeWidth={1.75} aria-hidden />
-              <span className="hidden md:inline">
-                Корзина
-                {count > 0 && (
-                  <span className="ml-1 opacity-70">({count})</span>
-                )}
+          <div className="grid justify-items-end">
+            <div
+              className="type-nav col-start-1 row-start-1 inline-flex items-stretch border border-transparent p-0"
+              aria-hidden
+            >
+              <span className="invisible inline-flex items-center p-2.5 md:px-4 md:py-2.5">
+                <ShoppingBag className="h-5 w-5 md:hidden" strokeWidth={1.75} />
+                <span className="hidden md:inline">Корзина</span>
               </span>
-              {count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] leading-none text-[color:var(--accent)] md:hidden">
-                  {count}
-                </span>
-              )}
-            </span>
-          </Link>
+              <span className="invisible size-[calc(1.25em+1.25rem)] flex-none" />
+            </div>
+            <Link
+              href="/cart"
+              aria-label={count > 0 ? `Корзина (${count})` : "Корзина"}
+              className="ripple-rect ripple-rect--on-dark type-nav col-start-1 row-start-1 inline-flex items-stretch justify-self-end border border-[color:var(--accent)] bg-[color:var(--accent)] p-0 text-white"
+            >
+              <span className="relative z-[1] inline-flex items-center p-2.5 md:px-4 md:py-2.5">
+                <ShoppingBag className="h-5 w-5 md:hidden" strokeWidth={1.75} aria-hidden />
+                <span className="hidden md:inline">Корзина</span>
+              </span>
+              <span
+                className={cn(
+                  "relative z-[1] grid h-[calc(1.25em+1.25rem)] flex-none place-items-center overflow-hidden bg-[color:var(--ink)] type-nav leading-none text-white transition-[width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  count > 0
+                    ? "w-[calc(1.25em+1.25rem)] opacity-100"
+                    : "w-0 opacity-0",
+                )}
+                aria-hidden={count === 0}
+              >
+                {count > 0 ? count : "\u00a0"}
+              </span>
+            </Link>
+          </div>
           <button
             type="button"
             className="relative z-[3] inline-flex h-10 w-10 items-center justify-center lg:hidden"

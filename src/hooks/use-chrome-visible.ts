@@ -12,9 +12,9 @@ function heroIsPast() {
 }
 
 /**
- * Fixed chrome (header / messengers):
- * - Home: after hero; hide when footer panel enters
- * - Other pages: static on open (no enter anim); hide when footer panel enters
+ * Fixed chrome (header on home / messengers):
+ * - Home: after hero; hide when footer panel enters (header + messengers)
+ * - Other pages: header always fixed/visible; messengers hide near footer
  */
 export function useChromeVisible() {
   const pathname = usePathname();

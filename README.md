@@ -28,9 +28,9 @@ Tailwind v4 defaults (кастомных `--breakpoint-*` нет). Mobile-first.
 
 | Префикс | Мин. ширина | Ориентир |
 |---------|-------------|----------|
-| `sm:` | 640px | mobile → tablet |
+| `sm:` | 640px | mobile → tablet; oracle: инфо слева, галерея справа в 1 колонку |
 | `md:` | 768px | tablet |
-| `lg:` | 1024px | laptop (nav desktop, oracle 2 col) |
+| `lg:` | 1024px | laptop (nav desktop, oracle галерея 2 col) |
 | `xl:` | 1280px | desktop |
 | `2xl:` | 1536px | wide desktop |
 

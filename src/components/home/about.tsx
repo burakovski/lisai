@@ -68,7 +68,7 @@ export function HomeAbout() {
           <div className="relative min-w-0 self-start">
             <div className="md:sticky md:top-28">
               <ExpandImage
-                src="/images/margarita-v2.webp"
+                src="/images/margarita-v2.avif"
                 alt="Маргарита Лисай"
                 className="w-full max-w-[440px] md:ml-auto"
                 sizes="(max-width: 768px) 100vw, 34vw"

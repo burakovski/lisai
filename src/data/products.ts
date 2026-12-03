@@ -20,16 +20,22 @@ export type Product = {
   /** Hint for Woo shipping method / class. */
   shippingHint?: "belpost" | "digital" | "none";
   kit?: string[];
+  /** Catalog card image in /public. */
+  image?: string;
+  /** Product page gallery images. */
+  gallery?: string[];
+  /** Structured product facts for the detail page. */
+  specs?: Array<{ label: string; text: string }>;
 };
 
 export const products: Product[] = [
   {
     slug: "orakul-lyubvi",
-    title: "Оракул любви",
-    short: "Авторская колода из 54 карт и книга формата А5.",
+    title: "Оракул",
+    short: "Авторская колода из 54 карт с проводником по оракулу",
     description:
-      "Физический комплект: колода из 54 карт и книга-инструкция формата А5. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
-    price: 0,
+      "В комплекте — проводник по оракулу: как использовать карты и описание каждой карты. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
+    price: 120,
     currency: "BYN",
     duration: "—",
     format: "Физический комплект",
@@ -38,7 +44,36 @@ export const products: Product[] = [
     virtual: false,
     needsShipping: true,
     shippingHint: "belpost",
-    kit: ["Колода из 54 карт", "Книга формата А5 с инструкцией"],
+    kit: ["Колода карт", "Проводник по оракулу", "Упаковка"],
+    image: "/products/orakul/01-lisay.avif",
+    gallery: [
+      "/products/orakul/01-lisay.avif",
+      "/products/orakul/09-lisay.avif",
+      "/products/orakul/08-lisay.avif",
+      "/products/orakul/07-lisay.avif",
+      "/products/orakul/12-cover.avif",
+      "/products/orakul/02.avif",
+      "/products/orakul/03.avif",
+      "/products/orakul/04.avif",
+      "/products/orakul/05.avif",
+      "/products/orakul/06-oborot.avif",
+      "/products/orakul/10-image8.avif",
+      "/products/orakul/11-image9.avif",
+    ],
+    specs: [
+      {
+        label: "Колода карт",
+        text: "В набор входит колода из 54 карт размером 120 × 80 мм. Карты изготовлены из плотной бумаги (350 г/м²) и покрыты глянцевой ламинацией для дополнительной защиты и приятной гладкой поверхности.",
+      },
+      {
+        label: "Проводник по оракулу",
+        text: "Печатное руководство, которое поможет познакомиться с колодой и разобраться, как с ней работать. Содержит 80 листов с чёрно-белой печатью. Размер: 130 × 200 мм (А5). Плотность бумаги: 80 г/м². Мягкая обложка с глянцевой ламинацией. Страницы собраны в прошитый книжный блок.",
+      },
+      {
+        label: "Упаковка",
+        text: "Комплект упакован в индивидуальную коробку.",
+      },
+    ],
   },
   {
     slug: "lichnaya-sessiya",
@@ -102,6 +137,7 @@ export const products: Product[] = [
     downloadable: true,
     needsShipping: false,
     shippingHint: "digital",
+    image: "/products/podarochnyy-sertifikat.avif",
   },
   {
     slug: "pechatnyy-sertifikat",
@@ -117,6 +153,7 @@ export const products: Product[] = [
     virtual: false,
     needsShipping: true,
     shippingHint: "belpost",
+    image: "/products/pechatnyy-sertifikat.avif",
   },
   {
     slug: "gruppovaya-praktika",
@@ -141,6 +178,11 @@ export function getProduct(slug: string) {
 
 export function formatPrice(price: number, currency: Product["currency"]) {
   if (price <= 0) return "Цена уточняется";
+  if (currency === "BYN") {
+    return `${new Intl.NumberFormat("ru-BY", {
+      maximumFractionDigits: 0,
+    }).format(price)} BYN`;
+  }
   return new Intl.NumberFormat("ru-BY", {
     style: "currency",
     currency,

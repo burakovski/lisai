@@ -4,14 +4,19 @@ export const site = {
   description:
     "Помощь людям ощутить состояние любви и возвращение к источнику — без ума, с настоящей глубиной.",
   url: "https://marharytalisai.org",
-  phone: "+375445465350",
-  phoneDisplay: "+375 44 546-53-50",
   contactName: "Ирина",
-  whatsapp: "https://wa.me/375445465350",
-  telegram: "https://t.me/",
+  telegram: "https://t.me/lisai_marharyta",
   instagram: "https://www.instagram.com/marharyta_lisai/",
   regions: "Беларусь, Россия, Европа, Америка",
   email: "hello@marharytalisai.org",
+  legal: {
+    status: "ИП",
+    unp: "591447680",
+    address:
+      "Гродненская область, г. Волковыск, ул. Горбатова, д. 7, кв. 4",
+    registeredBy:
+      "Волковысским районным исполнительным комитетом 27 июля 2026 года",
+  },
 } as const;
 
 export const nav = [

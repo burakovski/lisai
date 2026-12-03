@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DeliveryPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-20">
+    <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-32">
       <h1 className="type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
         Доставка и оплата
       </h1>

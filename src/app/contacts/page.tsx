@@ -29,7 +29,7 @@ const cards: {
   {
     title: "Продукты и заказы",
     text: "Вопросы об авторских продуктах Маргариты, заказах, доставке и приобретении.",
-    cta: { label: "Задать вопрос →", href: site.whatsapp, external: true },
+    cta: { label: "Задать вопрос →", href: site.telegram, external: true },
   },
 ];
 
@@ -107,8 +107,6 @@ export default function ContactsPage() {
         </div>
 
         <p className="mt-10 text-center text-[0.95rem] text-white/55 md:mt-12">
-          {site.phoneDisplay}
-          {" · "}
           <a
             href={`mailto:${site.email}`}
             className="underline-offset-2 transition hover:text-white hover:underline"
