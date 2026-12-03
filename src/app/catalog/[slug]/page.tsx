@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: Props) {
                 ← Каталог
               </Link>
 
-              <h1 className="type-title mt-8 text-[clamp(2.4rem,4.5vw,3.5rem)] text-[color:var(--ink)]">
+              <h1 className="type-title mt-8 text-[clamp(1.75rem,3vw,2.35rem)] text-[color:var(--ink)]">
                 {product.title}
               </h1>
               <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">

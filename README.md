@@ -41,7 +41,7 @@ Tailwind v4 defaults (кастомных `--breakpoint-*` нет). Mobile-first.
 | Путь | Раздел |
 |------|--------|
 | `/` | Главная |
-| `/catalog` | Каталог |
+| `/catalog` | Оракул |
 | `/catalog/[slug]` | Карточка |
 | `/prices` | Цены |
 | `/blog` | Блог |

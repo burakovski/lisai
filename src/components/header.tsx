@@ -170,7 +170,7 @@ export function Header() {
         )}
         aria-hidden={!open}
       >
-        <nav className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center gap-2">
+        <nav className="mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-end gap-2">
           {nav.map((item) => (
             <Link
               key={item.href}

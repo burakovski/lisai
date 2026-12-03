@@ -3,7 +3,7 @@ import { ProductCard } from "@/components/product-card";
 import { getProduct } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Каталог",
+  title: "Оракул",
   description: "Оракул и подарочные сертификаты Лисай Маргариты.",
 };
 
@@ -21,7 +21,7 @@ export default function CatalogPage() {
   return (
     <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
       <h1 className="type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
-        Каталог
+        Оракул
       </h1>
       <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
         {catalogProducts.map((product) => (

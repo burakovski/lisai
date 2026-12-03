@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const navPrimary = [
   { href: "/", label: "Главная" },
   { href: "/#margarita", label: "О Маргарите" },
-  { href: "/catalog", label: "Каталог" },
+  { href: "/catalog", label: "Оракул" },
   { href: "/blog", label: "Новости" },
 ] as const;
 

@@ -36,7 +36,9 @@ export function ProductCard({
           {formatPrice(product.price, product.currency)}
         </p>
         <div className="flex flex-col gap-0.5">
-          <p className="text-base font-medium leading-6">{product.title}</p>
+          <p className="text-base font-medium leading-6">
+            {product.listTitle ?? product.title}
+          </p>
           <p className="text-base font-normal leading-[1.625] text-[color:var(--ink-soft)]">
             {product.short}
           </p>

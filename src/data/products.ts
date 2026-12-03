@@ -3,6 +3,8 @@
 export type Product = {
   slug: string;
   title: string;
+  /** Optional catalog-card title; falls back to `title`. */
+  listTitle?: string;
   short: string;
   description: string;
   price: number;
@@ -31,7 +33,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "orakul-lyubvi",
-    title: "Оракул",
+    title: "Оракул. Истории, что уже написаны.",
     short: "Авторская колода из 54 карт с проводником по оракулу",
     description:
       "В комплекте — проводник по оракулу: как использовать карты и описание каждой карты. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
