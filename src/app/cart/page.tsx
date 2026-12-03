@@ -333,14 +333,14 @@ export default function CartPage() {
             </dl>
 
             <div className="mt-8 flex flex-col gap-3">
-              <button
-                type="button"
+              <Link
+                href="/checkout"
                 className="ripple-rect ripple-rect--on-dark type-nav inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-7 py-3.5 text-white"
               >
                 <span className="relative z-[1] whitespace-nowrap">
                   К оформлению
                 </span>
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={clear}
@@ -382,14 +382,14 @@ export default function CartPage() {
                     Очистить
                   </span>
                 </button>
-                <button
-                  type="button"
+                <Link
+                  href="/checkout"
                   className="ripple-rect ripple-rect--on-dark type-nav inline-flex min-w-0 flex-1 items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-4 py-3.5 text-white xs:w-full"
                 >
                   <span className="relative z-[1] whitespace-nowrap">
                     К оформлению
                   </span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>,

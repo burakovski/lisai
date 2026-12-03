@@ -23,6 +23,8 @@ type CartContextValue = {
   add: (slug: string, qty?: number) => void;
   remove: (slug: string) => void;
   setQty: (slug: string, qty: number) => void;
+  /** Replace cart with a single line (express buy → checkout). */
+  buyNow: (slug: string, qty?: number) => void;
   clear: () => void;
   lines: Array<CartItem & { product: Product }>;
 };
@@ -77,6 +79,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => setItems([]), []);
 
+  const buyNow = useCallback((slug: string, qty = 1) => {
+    const next = [{ slug, qty: Math.max(1, qty) }];
+    setItems(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const lines = useMemo(
     () =>
       items
@@ -100,8 +112,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ items, count, total, add, remove, setQty, clear, lines }),
-    [items, count, total, add, remove, setQty, clear, lines],
+    () => ({ items, count, total, add, remove, setQty, buyNow, clear, lines }),
+    [items, count, total, add, remove, setQty, buyNow, clear, lines],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

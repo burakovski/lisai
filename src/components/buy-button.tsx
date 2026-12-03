@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { flushSync } from "react-dom";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,7 @@ export function BuyButton({
   className?: string;
   label?: string;
 }) {
-  const { add } = useCart();
+  const { items, buyNow } = useCart();
   const router = useRouter();
 
   return (
@@ -24,8 +25,11 @@ export function BuyButton({
         className,
       )}
       onClick={() => {
-        add(slug);
-        router.push("/cart");
+        const qty = items.find((i) => i.slug === slug)?.qty ?? 1;
+        flushSync(() => {
+          buyNow(slug, qty);
+        });
+        router.push("/checkout");
       }}
     >
       <span className="relative z-[1] whitespace-nowrap">{label}</span>
