@@ -27,8 +27,9 @@ export function HomeHero() {
           alt="Маргарита Лисай"
           fill
           priority
+          quality={70}
           className="reveal-soft object-cover object-[48%_16%]"
-          sizes="75vw"
+          sizes="(min-width: 768px) 72vw, 1px"
           style={{ imageOrientation: "none" }}
         />
         <div className="absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-white/80 to-transparent" />
@@ -43,8 +44,9 @@ export function HomeHero() {
           alt="Маргарита Лисай"
           fill
           priority
+          quality={70}
           className="object-cover object-[50%_18%]"
-          sizes="100vw"
+          sizes="(max-width: 767px) 100vw, 1px"
           style={{ imageOrientation: "none" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-white/40 to-white" />

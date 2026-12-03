@@ -125,7 +125,7 @@ export function Footer() {
                 >
                   <Link
                     href={item.href}
-                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)]"
                   >
                     {item.label}
                   </Link>
@@ -151,7 +151,7 @@ export function Footer() {
                 >
                   <Link
                     href={item.href}
-                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)]"
                   >
                     {item.label}
                   </Link>
@@ -167,7 +167,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${site.email}`}
-                  className="transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                  className="transition hover:text-[color:var(--ink)]"
                 >
                   {site.email}
                 </a>
@@ -179,7 +179,7 @@ export function Footer() {
                 href={site.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="grid h-11 w-11 place-items-center border border-[color:var(--ink)] transition hover:bg-[color:var(--ink)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                className="grid h-11 w-11 place-items-center border border-[color:var(--ink)] transition hover:bg-[color:var(--ink)] hover:text-white"
                 aria-label="Instagram"
                 title="Instagram"
               >
@@ -191,7 +191,7 @@ export function Footer() {
                 href={site.telegram}
                 target="_blank"
                 rel="noreferrer"
-                className="grid h-11 w-11 place-items-center border border-[color:var(--ink)] transition hover:bg-[color:var(--ink)] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                className="grid h-11 w-11 place-items-center border border-[color:var(--ink)] transition hover:bg-[color:var(--ink)] hover:text-white"
                 aria-label="Telegram"
                 title="Telegram"
               >
@@ -219,7 +219,7 @@ export function Footer() {
                 >
                   <Link
                     href={item.href}
-                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+                    className="type-nav text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)]"
                   >
                     {item.label}
                   </Link>

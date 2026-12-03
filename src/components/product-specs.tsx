@@ -10,7 +10,7 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
   const rootRef = useRef<HTMLDListElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [collapse, setCollapse] = useState(false);
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
   const baseId = useId();
 
   useEffect(() => {
@@ -19,24 +19,39 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
     if (!root || !measure) return;
 
     const check = () => {
-      // Sticky top-28 ≈ 7rem; leftover viewport for specs while pinned.
-      const stickyOffset = 7 * 16;
       const aside = root.closest("aside");
-      const headerH = aside
-        ? Math.max(0, root.offsetTop - (aside as HTMLElement).offsetTop)
-        : 0;
-      const available = window.innerHeight - stickyOffset - headerH - 16;
+      const slot = root.parentElement;
+      const desktop = window.matchMedia("(min-width: 640px)").matches;
+
+      // Accordion only in sticky desktop column when full copy won't fit.
+      if (!aside || !slot || !desktop) {
+        setCollapse(false);
+        return;
+      }
+
+      const available = slot.clientHeight;
       if (available <= 0) {
         setCollapse(false);
         return;
       }
-      setCollapse(measure.scrollHeight > available + 1);
+
+      const next = measure.scrollHeight > available + 1;
+      setCollapse((prev) => {
+        if (next && !prev) setOpen(-1);
+        return next;
+      });
     };
 
     check();
     const ro = new ResizeObserver(check);
     ro.observe(measure);
-    if (root.closest("aside")) ro.observe(root.closest("aside")!);
+    if (root.parentElement) ro.observe(root.parentElement);
+    const aside = root.closest("aside");
+    if (aside) {
+      ro.observe(aside);
+      const header = aside.querySelector(":scope > .shrink-0");
+      if (header) ro.observe(header);
+    }
     window.addEventListener("resize", check);
     return () => {
       ro.disconnect();
@@ -48,13 +63,15 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
     <dl
       ref={rootRef}
       className={cn(
-        "relative mt-8 border-y border-[color:var(--line)] text-[0.95rem] leading-relaxed md:text-[1.05rem]",
-        collapse ? "py-1" : "space-y-5 pt-6 pb-6",
+        "relative mt-8 border-y border-[color:var(--line)] text-[0.95rem] leading-relaxed md:text-[1.05rem] sm:mt-0",
+        collapse
+          ? "max-h-full min-h-0 w-full overflow-hidden py-1"
+          : "space-y-5 pt-6 pb-10 sm:mt-auto sm:pb-12",
       )}
     >
       <div
         ref={measureRef}
-        className="pointer-events-none invisible absolute top-0 left-0 -z-10 w-full space-y-5 pt-6 pb-6"
+        className="pointer-events-none invisible absolute top-0 left-0 -z-10 w-full space-y-5 pt-6 pb-10 sm:pb-12"
         aria-hidden
       >
         {specs.map((spec) => (

@@ -90,6 +90,7 @@ export function ExpandImage({ src, alt, className, sizes }: ExpandImageProps) {
               src={src}
               alt={alt}
               fill
+              quality={70}
               className="object-cover object-[50%_22%]"
               sizes={sizes}
               style={{ imageOrientation: "none" }}

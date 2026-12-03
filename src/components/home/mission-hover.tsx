@@ -27,6 +27,8 @@ type MissionHoverProps = {
 
 export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   const [index, setIndex] = useState(0);
+  /** Defer loading cycle frames until first hover / in-view cycle */
+  const [armed, setArmed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const mobilePhotoRef = useRef<HTMLDivElement>(null);
@@ -49,6 +51,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
       clearTimeout(leaveTimerRef.current);
       leaveTimerRef.current = null;
     }
+    setArmed(true);
     if (timerRef.current) return;
     setIndex(0);
     timerRef.current = setInterval(() => {
@@ -125,21 +128,23 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
         onPointerEnter={start}
         onPointerLeave={stop}
       >
-        {MISSION_PHOTOS.map((photo, i) => (
-          <Image
-            key={photo}
-            src={photo}
-            alt=""
-            fill
-            unoptimized
-            className={[
-              "object-cover object-center grayscale transition-opacity duration-150",
-              index === i ? "opacity-100" : "opacity-0",
-            ].join(" ")}
-            sizes="100vw"
-            priority={i === 0}
-          />
-        ))}
+        {MISSION_PHOTOS.map((photo, i) => {
+          if (!armed && i !== 0) return null;
+          return (
+            <Image
+              key={photo}
+              src={photo}
+              alt=""
+              fill
+              className={[
+                "object-cover object-center grayscale transition-opacity duration-150",
+                index === i ? "opacity-100" : "opacity-0",
+              ].join(" ")}
+              sizes="(max-width: 767px) 440px, 340px"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          );
+        })}
       </div>
 
       <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:gap-14">
@@ -150,21 +155,23 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
             onPointerEnter={start}
             onPointerLeave={stop}
           >
-            {MISSION_PHOTOS.map((photo, i) => (
-              <Image
-                key={photo}
-                src={photo}
-                alt=""
-                fill
-                unoptimized
-                className={[
-                  "object-cover object-center grayscale transition-opacity duration-150",
-                  index === i ? "opacity-100" : "opacity-0",
-                ].join(" ")}
-                sizes="340px"
-                priority={i === 0}
-              />
-            ))}
+            {MISSION_PHOTOS.map((photo, i) => {
+              if (!armed && i !== 0) return null;
+              return (
+                <Image
+                  key={photo}
+                  src={photo}
+                  alt=""
+                  fill
+                  className={[
+                    "object-cover object-center grayscale transition-opacity duration-150",
+                    index === i ? "opacity-100" : "opacity-0",
+                  ].join(" ")}
+                  sizes="340px"
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              );
+            })}
           </div>
         </div>
 

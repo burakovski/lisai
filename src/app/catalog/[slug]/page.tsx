@@ -93,7 +93,7 @@ export default async function ProductPage({ params }: Props) {
 
         {/* Tablet / desktop ≥640 */}
         <div className="relative z-0 hidden px-5 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 sm:px-0 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
-          <aside className="flex flex-col sm:sticky sm:top-28 sm:self-start">
+          <aside className="flex flex-col overflow-hidden sm:sticky sm:top-28 sm:h-[calc(100svh-7rem)] sm:max-h-[calc(100svh-7rem)] sm:self-start">
             <div className="shrink-0">
               <Link
                 href="/catalog"
@@ -116,7 +116,11 @@ export default async function ProductPage({ params }: Props) {
               <ProductBuyActions slug={product.slug} variant="inline" />
             </div>
 
-            {product.specs && <ProductSpecs specs={product.specs} />}
+            {product.specs && (
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden pt-8">
+                <ProductSpecs specs={product.specs} />
+              </div>
+            )}
           </aside>
 
           <ProductScrollGallery images={gallery} alt={product.title} />

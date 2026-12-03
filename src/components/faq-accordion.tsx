@@ -40,7 +40,7 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[38rem] pb-6 text-base leading-relaxed text-[color:var(--muted)]">
+                <p className="w-full pb-6 text-base leading-relaxed text-[color:var(--muted)]">
                   {loveAccent(item.a)}
                 </p>
               </div>
