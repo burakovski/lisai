@@ -24,11 +24,29 @@ add_action(
 		);
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'align-wide' );
+		add_theme_support( 'wp-block-styles' );
 
 		register_nav_menus(
 			array(
 				'primary' => __( 'Основное меню', 'lisay-margarita' ),
 				'footer'  => __( 'Меню в подвале', 'lisay-margarita' ),
+			)
+		);
+	}
+);
+
+add_action(
+	'widgets_init',
+	static function (): void {
+		register_sidebar(
+			array(
+				'name'          => __( 'Валюта в шапке (CURCY)', 'lisay-margarita' ),
+				'id'            => 'header-currency',
+				'description'   => __( 'Слот под виджет CURCY WooCommerce Multi Currency.', 'lisay-margarita' ),
+				'before_widget' => '<div class="lisay-currency-widget">',
+				'after_widget'  => '</div>',
+				'before_title'  => '<span class="sr-only">',
+				'after_title'   => '</span>',
 			)
 		);
 	}

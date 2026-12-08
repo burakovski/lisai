@@ -11,17 +11,6 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<body <?php body_class( 'pt-[5.25rem]' ); ?>>
 <?php wp_body_open(); ?>
-<header class="lisay-wrap">
-	<p><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></p>
-	<?php
-	wp_nav_menu(
-		array(
-			'theme_location' => 'primary',
-			'container'      => 'nav',
-			'fallback_cb'    => false,
-		)
-	);
-	?>
-</header>
+<?php get_template_part( 'template-parts/site', 'header' ); ?>

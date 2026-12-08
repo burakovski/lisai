@@ -1,15 +1,13 @@
 :root {
-  --paper: #faf6f2;
-  --wash: #f3ebe4;
-  --line: #e4d5cb;
-  --ink: #2b211c;
-  --ink-soft: #4a3b34;
-  --muted: #7a655a;
-  --rose: #d9a5a5;
-  --rose-soft: #ecd4d0;
-  --bordeaux: #7a2f3b;
-  --scarlet: #9b3a3a;
-  --brown: #5c4033;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Source Serif 4", Georgia, serif;
+  --paper: #ffffff;
+  --paper-soft: #f6f6f5;
+  --ink: #1a0f12;
+  --ink-soft: #3d282e;
+  --muted: #6b6b6b;
+  --line: #e6e6e4;
+  --accent: #874b4a;
+  --bordeaux: #874b4a;
+  --wash: var(--paper-soft);
+  --font-display: "Inter Tight", Arial, sans-serif;
+  --font-body: "Inter Tight", Arial, sans-serif;
 }

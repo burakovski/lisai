@@ -1,0 +1,84 @@
+@import "../assets/css/tokens.css";
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@source "../**/*.php";
+@source "../assets/js/**/*.js";
+
+@theme inline {
+  --breakpoint-xxs: 0px;
+  --breakpoint-xs: 360px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+html {
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .type-display {
+    font-family: var(--font-display), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.0225em;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
+
+  .type-title {
+    font-family: var(--font-display), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
+
+  .type-eyebrow {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
+
+  .type-nav {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .type-lead {
+    font-family: var(--font-body), Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .lisay-prose {
+    @apply prose prose-lg max-w-none prose-headings:font-[family-name:var(--font-display)] prose-headings:uppercase prose-headings:tracking-tight prose-a:text-[color:var(--accent)];
+  }
+}
+
+::selection {
+  background: #eacfd6;
+  color: var(--ink);
+}

@@ -10,7 +10,9 @@
     "wp:up": "docker compose up -d",
     "wp:down": "docker compose down",
     "wp:bootstrap": "bash scripts/wp-b0-bootstrap.sh",
-    "wp:export-catalog": "npx tsx scripts/wp/export-catalog.mjs"
+    "wp:export-catalog": "npx tsx scripts/wp/export-catalog.mjs",
+    "theme:css": "npm run build --prefix wp-content/themes/lisay-margarita",
+    "theme:css:watch": "npm run watch --prefix wp-content/themes/lisay-margarita"
   },
   "dependencies": {
     "clsx": "^2.1.1",

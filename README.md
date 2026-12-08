@@ -60,7 +60,7 @@ cp .env.wp.example .env
 npm run wp:bootstrap
 ```
 
-Подробно: [`docs/B0.md`](./docs/B0.md).
+Подробно: [`docs/B0.md`](./docs/B0.md). **B1:** после `npm run theme:css` обновите http://localhost:3013 — см. [`docs/B1.md`](./docs/B1.md).
 
 - WP: [http://localhost:3013](http://localhost:3013) — закладка **«Лисай Маргарита local (WP)»**
 - Админка: `/wp-admin/` (логин в `.env`)
