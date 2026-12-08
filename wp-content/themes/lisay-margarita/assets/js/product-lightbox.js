@@ -7,8 +7,14 @@
   let images = [];
   let alt = "";
 
+  let onKey = null;
+
   const close = () => {
     if (!overlay) return;
+    if (onKey) {
+      window.removeEventListener("keydown", onKey);
+      onKey = null;
+    }
     overlay.remove();
     overlay = null;
     document.body.style.overflow = "";
@@ -58,7 +64,7 @@
       index = (index + 1) % images.length;
       render();
     });
-    const onKey = (e) => {
+    onKey = (e) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") {
         index = (index + 1) % images.length;
@@ -70,7 +76,6 @@
       }
     };
     window.addEventListener("keydown", onKey, { once: false });
-    overlay.addEventListener("remove", () => window.removeEventListener("keydown", onKey));
     render();
   };
 

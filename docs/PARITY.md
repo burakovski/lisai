@@ -18,4 +18,6 @@
 
 **Добавлено после 12ca9fb:** dock мессенджеров, cookie-баннер, lightbox галереи, specs + FAQ на товаре оракула (`_lisay_specs` через `npm run wp:bootstrap`).
 
-**Опционально:** mobile hero scroll на товаре, полная галерея оракула (все фото из Next) в seed.
+**Доп.:** mobile hero compact bar + share/lightbox; specs/FAQ на мобиле.
+
+**Опционально:** полная галерея оракула (все фото из Next) в seed; overlay-меню в шапке как в Next.

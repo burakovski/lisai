@@ -79,6 +79,13 @@ add_action(
 
 		if ( function_exists( 'is_product' ) && is_product() ) {
 			wp_enqueue_script(
+				'lisay-product-mobile-hero',
+				LISAY_THEME_URI . '/assets/js/product-mobile-hero.js',
+				array(),
+				lisay_asset_version( 'assets/js/product-mobile-hero.js' ),
+				true
+			);
+			wp_enqueue_script(
 				'lisay-product-lightbox',
 				LISAY_THEME_URI . '/assets/js/product-lightbox.js',
 				array(),

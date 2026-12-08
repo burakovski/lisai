@@ -357,6 +357,46 @@ body {
   }
 }
 
+@keyframes chrome-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes chrome-header-move-in {
+  from {
+    transform: translateY(-2.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes chrome-header-move-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
+.chrome-header-in {
+  animation:
+    chrome-fade-in 300ms ease-out forwards,
+    chrome-header-move-in 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.chrome-header-out {
+  animation:
+    chrome-fade-out 300ms ease-out forwards,
+    chrome-header-move-out 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
 .chrome-dock {
   bottom: 1.25rem;
   transition: bottom 300ms ease-out;
