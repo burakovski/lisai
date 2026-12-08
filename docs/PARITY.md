@@ -1,0 +1,19 @@
+# Next ↔ WP parity checklist
+
+Сверка макета Next (фаза A) с темой `lisay-margarita`.
+
+| Маршрут Next | WP | Статус |
+|--------------|-----|--------|
+| `/` | `front-page.php` + home sections | hero, about, oracle (WebGL smoke), mission hover, expand image, FAQ |
+| `/catalog` | `/shop/` `archive-product.php` | сетка карточек |
+| `/catalog/[slug]` | product permalink | layout Next (mobile bar, sticky aside, gallery) |
+| `/blog` | `/blog/` | B2 |
+| `/contacts` | `page-contacts.php` | rose gradient + AnimatedSmoke + cards |
+| `/delivery`, legal | `page.php` + prose | контент из WP / seed |
+| `/cart`, `/checkout` | Woo cart/checkout | B3 layout; mock flow differs on Next |
+
+**Шапка:** корзина — бордовая кнопка «Корзина» + счётчик; контакты — прозрачная над тёмным фоном.
+
+**Дым:** `assets/js/animated-smoke.js` (порт с `animated-smoke.tsx`); пересборка: `node scripts/build-animated-smoke.mjs`.
+
+**Остаётся за рамками:** Messengers dock, cookie banner, ProductSpecs accordion, lightbox, pixel-perfect product mobile hero scroll — по запросу.

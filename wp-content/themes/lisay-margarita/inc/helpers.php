@@ -90,6 +90,105 @@ function lisay_post_primary_category( ?WP_Post $post = null ): ?WP_Term {
  *
  * @return list<WP_Post>
  */
+/**
+ * Public assets mounted at /lisay-public/ in Docker (repo `public/`).
+ */
+/**
+ * @param array{intensity?: string, tone?: string, class?: string} $args
+ */
+function lisay_smoke( array $args = array() ): void {
+	get_template_part( 'template-parts/components/smoke', null, $args );
+}
+
+/**
+ * @param array<string, mixed> $args
+ */
+function lisay_animated_smoke( array $args = array() ): void {
+	get_template_part( 'template-parts/components/animated-smoke', null, $args );
+}
+
+function lisay_public_url( string $path ): string {
+	$path = ltrim( $path, '/' );
+	return home_url( '/lisay-public/' . $path );
+}
+
+/**
+ * Highlight love-word forms (parity with Next loveAccent).
+ */
+function lisay_love_accent( string $text ): string {
+	$pattern = '/(ЛЮБОВЬ|ЛЮБВИ|Любовь|Любви|любовь|любви)/u';
+	$chunks  = preg_split( $pattern, $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! is_array( $chunks ) ) {
+		return esc_html( $text );
+	}
+
+	$out = '';
+	foreach ( $chunks as $chunk ) {
+		if ( $chunk === '' ) {
+			continue;
+		}
+		if ( preg_match( $pattern, $chunk ) ) {
+			$out .= '<span class="uppercase italic font-semibold tracking-[-0.02em] text-[color:var(--accent)]">' . esc_html( $chunk ) . '</span>';
+		} else {
+			$out .= esc_html( $chunk );
+		}
+	}
+	return $out;
+}
+
+/**
+ * @param array{tone?: string, class?: string} $args
+ */
+function lisay_section_eyebrow( string $label, array $args = array() ): void {
+	$tone  = $args['tone'] ?? 'ink';
+	$class = $args['class'] ?? '';
+
+	$text_class = match ( $tone ) {
+		'on-dark' => 'text-white/55',
+		'muted'   => 'text-[color:var(--muted)]',
+		default   => 'text-[color:var(--ink)]',
+	};
+	$line_class = match ( $tone ) {
+		'on-dark' => 'bg-white/35',
+		'muted'   => 'bg-[color:var(--line)]',
+		default   => 'bg-[color:var(--ink)]',
+	};
+
+	printf(
+		'<div class="lisay-eyebrow shrink-0 %s" style="width:min(var(--eyebrow-rule), calc(100vw - 2.5rem))"><p class="type-eyebrow %s">%s</p><div class="mt-3 h-px w-full %s" aria-hidden="true"></div></div>',
+		esc_attr( $class ),
+		esc_attr( $text_class ),
+		esc_html( $label ),
+		esc_attr( $line_class )
+	);
+}
+
+/**
+ * Product image URLs (featured + gallery).
+ *
+ * @return list<string>
+ */
+function lisay_product_image_urls( $product ): array {
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_image_id' ) ) {
+		return array();
+	}
+	$urls  = array();
+	$thumb = (int) $product->get_image_id();
+	if ( $thumb > 0 ) {
+		$url = wp_get_attachment_image_url( $thumb, 'large' );
+		if ( is_string( $url ) && $url !== '' ) {
+			$urls[] = $url;
+		}
+	}
+	foreach ( $product->get_gallery_image_ids() as $image_id ) {
+		$url = wp_get_attachment_image_url( (int) $image_id, 'large' );
+		if ( is_string( $url ) && $url !== '' ) {
+			$urls[] = $url;
+		}
+	}
+	return $urls;
+}
+
 function lisay_related_posts( int $post_id, int $limit = 3 ): array {
 	$category_ids = wp_get_post_categories( $post_id );
 	if ( $category_ids === array() ) {
@@ -137,9 +236,22 @@ add_filter(
 	'nav_menu_link_attributes',
 	static function ( array $atts ): array {
 		$existing = $atts['class'] ?? '';
-		$atts['class'] = trim( $existing . ' type-nav block px-3 py-2 text-[color:var(--ink-soft)] transition hover:text-[color:var(--ink)]' );
+		$atts['class'] = trim( $existing . ' lisay-nav-link type-nav relative block px-3 py-2 text-[color:var(--ink-soft)] transition-opacity hover:opacity-80' );
 		return $atts;
 	},
 	10,
 	1
+);
+
+add_filter(
+	'nav_menu_css_class',
+	static function ( array $classes, $item, $args, $depth ): array {
+		unset( $item, $args, $depth );
+		if ( in_array( 'current-menu-item', $classes, true ) || in_array( 'current-menu-ancestor', $classes, true ) ) {
+			$classes[] = 'is-active';
+		}
+		return $classes;
+	},
+	10,
+	4
 );

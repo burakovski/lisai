@@ -27,7 +27,7 @@ add_action(
 	static function (): void {
 		wp_enqueue_style(
 			'lisay-fonts',
-			'https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+			'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
 			array(),
 			null
 		);
@@ -52,5 +52,44 @@ add_action(
 			lisay_asset_version( 'assets/js/header.js' ),
 			true
 		);
+
+		wp_enqueue_script(
+			'lisay-animated-smoke',
+			LISAY_THEME_URI . '/assets/js/animated-smoke.js',
+			array(),
+			lisay_asset_version( 'assets/js/animated-smoke.js' ),
+			true
+		);
+
+		if ( is_front_page() ) {
+			wp_enqueue_script(
+				'lisay-home-chrome',
+				LISAY_THEME_URI . '/assets/js/home-chrome.js',
+				array(),
+				lisay_asset_version( 'assets/js/home-chrome.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-faq',
+				LISAY_THEME_URI . '/assets/js/faq.js',
+				array(),
+				lisay_asset_version( 'assets/js/faq.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-mission-hover',
+				LISAY_THEME_URI . '/assets/js/mission-hover.js',
+				array(),
+				lisay_asset_version( 'assets/js/mission-hover.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-expand-image',
+				LISAY_THEME_URI . '/assets/js/expand-image.js',
+				array(),
+				lisay_asset_version( 'assets/js/expand-image.js' ),
+				true
+			);
+		}
 	}
 );

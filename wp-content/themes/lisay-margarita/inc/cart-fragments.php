@@ -18,14 +18,20 @@ add_filter(
 			return $fragments;
 		}
 
-		$count = (int) WC()->cart->get_cart_contents_count();
 		ob_start();
-		?>
-		<span class="lisay-cart-count absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-[color:var(--accent)] px-1 text-[11px] font-medium leading-none text-white<?php echo $count > 0 ? '' : ' hidden'; ?>" aria-hidden="true">
-			<?php echo esc_html( (string) $count ); ?>
-		</span>
-		<?php
-		$fragments['span.lisay-cart-count'] = (string) ob_get_clean();
+		get_template_part( 'template-parts/header', 'cart' );
+		$fragments['div.lisay-header-cart'] = (string) ob_get_clean();
+
 		return $fragments;
+	}
+);
+
+add_filter(
+	'woocommerce_add_to_cart_redirect',
+	static function ( string $url ): string {
+		if ( isset( $_REQUEST['lisay_buy_now'] ) && function_exists( 'wc_get_checkout_url' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return (string) wc_get_checkout_url();
+		}
+		return $url;
 	}
 );

@@ -5,14 +5,19 @@
  * @package Lisay_Margarita
  */
 
-$cart_count = 0;
-$cart_url   = lisay_shop_url();
-if ( function_exists( 'WC' ) && WC()->cart ) {
-	$cart_count = (int) WC()->cart->get_cart_contents_count();
-	$cart_url   = (string) wc_get_cart_url();
+$is_front   = is_front_page();
+$over_dark  = is_page( 'contacts' );
+$hdr_class  = 'site-header inset-x-0 top-0 z-50 border-b';
+if ( $over_dark ) {
+	$hdr_class .= ' fixed border-transparent bg-transparent shadow-none';
+} elseif ( $is_front ) {
+	$hdr_class .= ' header-hero-fade absolute border-transparent bg-transparent shadow-none';
+} else {
+	$hdr_class .= ' fixed border-[color:var(--line)] bg-white';
 }
+
 ?>
-<header class="site-header fixed inset-x-0 top-0 z-50 border-b border-[color:var(--line)] bg-white">
+<header class="<?php echo esc_attr( $hdr_class ); ?>" data-lisay-header>
 	<div class="mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="min-w-0 shrink-0" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			<img
@@ -20,7 +25,7 @@ if ( function_exists( 'WC' ) && WC()->cart ) {
 				alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
 				width="684"
 				height="231"
-				class="h-11 w-auto"
+				class="h-11 w-auto<?php echo $over_dark ? ' brightness-0 invert' : ''; ?>"
 				decoding="async"
 			/>
 		</a>
@@ -47,34 +52,20 @@ if ( function_exists( 'WC' ) && WC()->cart ) {
 			<?php endif; ?>
 
 			<?php if ( function_exists( 'WC' ) ) : ?>
-				<a
-					href="<?php echo esc_url( $cart_url ); ?>"
-					class="relative grid h-11 w-11 place-items-center border border-[color:var(--line)] text-[color:var(--ink)] transition hover:border-[color:var(--accent)]"
-					aria-label="<?php esc_attr_e( 'Корзина', 'lisay-margarita' ); ?>"
-				>
-					<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-						<path d="M6 6h15l-1.5 9h-12L6 6Z" />
-						<path d="M6 6 5 3H2" />
-						<circle cx="9" cy="20" r="1.25" />
-						<circle cx="17" cy="20" r="1.25" />
-					</svg>
-					<span class="lisay-cart-count absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-[color:var(--accent)] px-1 text-[11px] font-medium leading-none text-white<?php echo $cart_count > 0 ? '' : ' hidden'; ?>" aria-hidden="true">
-						<?php echo esc_html( (string) $cart_count ); ?>
-					</span>
-				</a>
+				<?php get_template_part( 'template-parts/header', 'cart' ); ?>
 			<?php endif; ?>
 
 			<button
 				type="button"
-				class="grid h-11 w-11 place-items-center border border-[color:var(--line)] lg:hidden"
+				class="relative z-[3] inline-flex h-10 w-10 items-center justify-center lg:hidden"
 				aria-expanded="false"
 				aria-controls="site-mobile-nav"
 				data-lisay-nav-toggle
 			>
 				<span class="sr-only"><?php esc_html_e( 'Меню', 'lisay-margarita' ); ?></span>
-				<span class="flex flex-col gap-1.5" aria-hidden="true">
-					<span class="block h-px w-5 bg-[color:var(--ink)]"></span>
-					<span class="block h-px w-5 bg-[color:var(--ink)]"></span>
+				<span class="flex flex-col gap-1.5" aria-hidden="true" data-lisay-nav-icon>
+					<span class="block h-px w-5 transition-transform duration-300 <?php echo $over_dark ? 'bg-white' : 'bg-[color:var(--ink)]'; ?>"></span>
+					<span class="block h-px w-5 transition-transform duration-300 <?php echo $over_dark ? 'bg-white' : 'bg-[color:var(--ink)]'; ?>"></span>
 				</span>
 			</button>
 		</div>

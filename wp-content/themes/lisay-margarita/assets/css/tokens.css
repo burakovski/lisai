@@ -3,11 +3,27 @@
   --paper-soft: #f6f6f5;
   --ink: #1a0f12;
   --ink-soft: #3d282e;
+  --ink-mid: #2a171c;
+  --ink-lift: #5c3a42;
+  --eyebrow-rule: 32rem;
   --muted: #6b6b6b;
   --line: #e6e6e4;
+  --fog: rgba(120, 120, 125, 0.18);
+  --fog-strong: rgba(90, 90, 95, 0.28);
+  --rose-dust: #c9a8a8;
   --accent: #874b4a;
   --bordeaux: #874b4a;
+  --bordeaux-soft: #a77479;
+  --brown-deep: #3d2c24;
+  --scarlet-wash: #b85a5a;
   --wash: var(--paper-soft);
+  --rose: var(--rose-dust);
+  --rose-soft: #ebe4e4;
+  --scarlet: var(--ink-soft);
+  --brown: var(--brown-deep);
+  --background: var(--paper);
+  --foreground: var(--ink);
   --font-display: "Inter Tight", Arial, sans-serif;
   --font-body: "Inter Tight", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }

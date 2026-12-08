@@ -35,6 +35,19 @@ add_action(
 	}
 );
 
+add_filter(
+	'body_class',
+	static function ( array $classes ): array {
+		if ( ! is_front_page() && ! is_page( 'contacts' ) ) {
+			$classes[] = 'pt-[5.25rem]';
+		}
+		if ( is_page( 'contacts' ) ) {
+			$classes[] = 'lisay-page-contacts';
+		}
+		return $classes;
+	}
+);
+
 add_action(
 	'widgets_init',
 	static function (): void {

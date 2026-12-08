@@ -11,11 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LISAY_THEME_VERSION', '0.2.0' );
+define( 'LISAY_THEME_VERSION', '0.4.0' );
 define( 'LISAY_THEME_DIR', get_template_directory() );
 define( 'LISAY_THEME_URI', get_template_directory_uri() );
 
 require_once LISAY_THEME_DIR . '/inc/helpers.php';
+require_once LISAY_THEME_DIR . '/inc/home-content.php';
+require_once LISAY_THEME_DIR . '/inc/contacts-content.php';
+require_once LISAY_THEME_DIR . '/inc/icons.php';
 require_once LISAY_THEME_DIR . '/inc/setup.php';
 require_once LISAY_THEME_DIR . '/inc/assets.php';
 require_once LISAY_THEME_DIR . '/inc/customizer.php';
