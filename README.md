@@ -60,7 +60,7 @@ cp .env.wp.example .env
 npm run wp:bootstrap
 ```
 
-Подробно: [`docs/B0.md`](./docs/B0.md). Тема: [`docs/B1.md`](./docs/B1.md), блог: [`docs/B2.md`](./docs/B2.md). После правок — `npm run theme:css`; после B2 — `npm run wp:bootstrap` для демо-постов.
+Подробно: [`docs/B0.md`](./docs/B0.md). Тема: [`docs/B1.md`](./docs/B1.md), блог [`docs/B2.md`](./docs/B2.md), магазин [`docs/B3.md`](./docs/B3.md). После правок — `npm run theme:css`; демо-посты — `npm run wp:bootstrap`.
 
 - WP: [http://localhost:3013](http://localhost:3013) — закладка **«Лисай Маргарита local (WP)»**
 - Админка: `/wp-admin/` (логин в `.env`)
