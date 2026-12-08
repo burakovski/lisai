@@ -51,7 +51,64 @@ function lisay_blog_url(): string {
 	if ( $posts_page > 0 ) {
 		return (string) get_permalink( $posts_page );
 	}
-	return home_url( '/' );
+	return home_url( '/blog/' );
+}
+
+/**
+ * Post date in site locale (e.g. 10 ноября 2026).
+ */
+function lisay_format_post_date( ?WP_Post $post = null ): string {
+	$post = $post ?? get_post();
+	if ( ! $post instanceof WP_Post ) {
+		return '';
+	}
+	$timestamp = get_post_timestamp( $post );
+	if ( $timestamp === false ) {
+		return '';
+	}
+	return wp_date( 'j F Y', $timestamp );
+}
+
+/**
+ * First category on a post.
+ */
+function lisay_post_primary_category( ?WP_Post $post = null ): ?WP_Term {
+	$post = $post ?? get_post();
+	if ( ! $post instanceof WP_Post ) {
+		return null;
+	}
+	$categories = get_the_category( $post->ID );
+	if ( ! is_array( $categories ) || $categories === array() ) {
+		return null;
+	}
+	$term = $categories[0];
+	return $term instanceof WP_Term ? $term : null;
+}
+
+/**
+ * Related posts in the same categories.
+ *
+ * @return list<WP_Post>
+ */
+function lisay_related_posts( int $post_id, int $limit = 3 ): array {
+	$category_ids = wp_get_post_categories( $post_id );
+	if ( $category_ids === array() ) {
+		return array();
+	}
+
+	$query = new WP_Query(
+		array(
+			'post_type'           => 'post',
+			'posts_per_page'      => $limit,
+			'post__not_in'        => array( $post_id ),
+			'category__in'        => $category_ids,
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+
+	$posts = $query->posts;
+	return is_array( $posts ) ? $posts : array();
 }
 
 /**

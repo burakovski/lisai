@@ -1,23 +1,27 @@
 <?php
 /**
- * Fallback index.
+ * Fallback index (same layout as blog home).
  *
  * @package Lisay_Margarita
  */
 
 get_header();
 ?>
-<main class="lisay-wrap">
+<main class="mx-auto max-w-4xl px-5 py-14 md:px-8 md:py-20">
+	<?php get_template_part( 'template-parts/blog/archive', 'intro' ); ?>
+
 	<?php if ( have_posts() ) : ?>
-		<?php while ( have_posts() ) : ?>
-			<?php the_post(); ?>
-			<article <?php post_class(); ?>>
-				<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-				<?php the_excerpt(); ?>
-			</article>
-		<?php endwhile; ?>
+		<div class="space-y-10">
+			<?php
+			while ( have_posts() ) :
+				the_post();
+				get_template_part( 'template-parts/content', 'post-preview' );
+			endwhile;
+			?>
+		</div>
+		<?php get_template_part( 'template-parts/blog/pagination' ); ?>
 	<?php else : ?>
-		<p><?php esc_html_e( 'Записей пока нет.', 'lisay-margarita' ); ?></p>
+		<p class="text-[color:var(--ink-soft)]"><?php esc_html_e( 'Записей пока нет.', 'lisay-margarita' ); ?></p>
 	<?php endif; ?>
 </main>
 <?php

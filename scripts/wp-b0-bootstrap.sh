@@ -87,12 +87,19 @@ wpcli eval-file /var/www/html/lisay-scripts/seed-pages.php
 echo "→ Catalog from catalog-seed.json…"
 wpcli eval-file /var/www/html/lisay-scripts/seed-products.php
 
+echo "→ Demo blog posts & reading settings…"
+wpcli eval-file /var/www/html/lisay-scripts/seed-posts.php
+
 MENU_NAME="Primary"
 if ! wpcli menu list --format=csv 2>/dev/null | grep -qi "^[0-9]*,${MENU_NAME},"; then
   wpcli menu create "$MENU_NAME" >/dev/null
   SHOP_ID="$(wpcli option get woocommerce_shop_page_id 2>/dev/null || echo 0)"
   if [[ "$SHOP_ID" != "0" && -n "$SHOP_ID" ]]; then
     wpcli menu item add-post "$MENU_NAME" "$SHOP_ID" --title="Оракул" 2>/dev/null || true
+  fi
+  BLOG_ID="$(wpcli post list --post_type=page --name=blog --field=ID --format=csv 2>/dev/null | head -1)"
+  if [[ -n "$BLOG_ID" ]]; then
+    wpcli menu item add-post "$MENU_NAME" "$BLOG_ID" --title="Блог" 2>/dev/null || true
   fi
   for pair in "delivery:Доставка и оплата" "contacts:Контакты"; do
     SLUG="${pair%%:*}"
