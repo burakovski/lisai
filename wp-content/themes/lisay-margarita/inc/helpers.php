@@ -168,6 +168,36 @@ function lisay_section_eyebrow( string $label, array $args = array() ): void {
  *
  * @return list<string>
  */
+/**
+ * Product specs from `_lisay_specs` meta (JSON array of label/text).
+ *
+ * @return list<array{label: string, text: string}>
+ */
+function lisay_product_specs( $product ): array {
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+		return array();
+	}
+	$raw = get_post_meta( (int) $product->get_id(), '_lisay_specs', true );
+	if ( ! is_string( $raw ) || $raw === '' ) {
+		return array();
+	}
+	$decoded = json_decode( $raw, true );
+	if ( ! is_array( $decoded ) ) {
+		return array();
+	}
+	$specs = array();
+	foreach ( $decoded as $row ) {
+		if ( ! is_array( $row ) || ! isset( $row['label'], $row['text'] ) ) {
+			continue;
+		}
+		$specs[] = array(
+			'label' => (string) $row['label'],
+			'text'  => (string) $row['text'],
+		);
+	}
+	return $specs;
+}
+
 function lisay_product_image_urls( $product ): array {
 	if ( ! is_object( $product ) || ! method_exists( $product, 'get_image_id' ) ) {
 		return array();

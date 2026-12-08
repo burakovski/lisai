@@ -61,6 +61,46 @@ add_action(
 			true
 		);
 
+		wp_enqueue_script(
+			'lisay-messengers',
+			LISAY_THEME_URI . '/assets/js/messengers.js',
+			array(),
+			lisay_asset_version( 'assets/js/messengers.js' ),
+			true
+		);
+
+		wp_enqueue_script(
+			'lisay-cookie-consent',
+			LISAY_THEME_URI . '/assets/js/cookie-consent.js',
+			array(),
+			lisay_asset_version( 'assets/js/cookie-consent.js' ),
+			true
+		);
+
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			wp_enqueue_script(
+				'lisay-product-lightbox',
+				LISAY_THEME_URI . '/assets/js/product-lightbox.js',
+				array(),
+				lisay_asset_version( 'assets/js/product-lightbox.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-product-specs',
+				LISAY_THEME_URI . '/assets/js/product-specs.js',
+				array(),
+				lisay_asset_version( 'assets/js/product-specs.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-faq',
+				LISAY_THEME_URI . '/assets/js/faq.js',
+				array(),
+				lisay_asset_version( 'assets/js/faq.js' ),
+				true
+			);
+		}
+
 		if ( is_front_page() ) {
 			wp_enqueue_script(
 				'lisay-home-chrome',

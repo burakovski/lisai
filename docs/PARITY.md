@@ -16,4 +16,6 @@
 
 **Дым:** `assets/js/animated-smoke.js` (порт с `animated-smoke.tsx`); пересборка: `node scripts/build-animated-smoke.mjs`.
 
-**Остаётся за рамками:** Messengers dock, cookie banner, ProductSpecs accordion, lightbox, pixel-perfect product mobile hero scroll — по запросу.
+**Добавлено после 12ca9fb:** dock мессенджеров, cookie-баннер, lightbox галереи, specs + FAQ на товаре оракула (`_lisay_specs` через `npm run wp:bootstrap`).
+
+**Опционально:** mobile hero scroll на товаре, полная галерея оракула (все фото из Next) в seed.

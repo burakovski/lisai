@@ -20,6 +20,8 @@ $description  = $product->get_description();
 $product_id   = $product->get_id();
 $is_purchasable = $product->is_purchasable() && $product->is_in_stock();
 $shop_url     = lisay_shop_url();
+$specs        = lisay_product_specs( $product );
+$is_oracle    = str_contains( $product->get_slug(), 'orakul' ) || str_contains( $product->get_slug(), 'sertifikat' );
 ?>
 <div id="product-<?php the_ID(); ?>" <?php wc_product_class( 'lisay-product-next', $product ); ?>>
 
@@ -94,7 +96,23 @@ $shop_url     = lisay_shop_url();
 						</div>
 					<?php endif; ?>
 				</div>
-				<?php if ( $description ) : ?>
+				<?php if ( $specs !== array() ) : ?>
+					<div class="min-h-0 flex-1 overflow-y-auto pt-8">
+						<dl class="lisay-product-specs space-y-0 border-t border-[color:var(--line)]">
+							<?php foreach ( $specs as $i => $spec ) : ?>
+								<div class="border-b border-[color:var(--line)]">
+									<button type="button" class="lisay-spec-trigger flex w-full items-center justify-between gap-4 py-4 text-left" aria-expanded="<?php echo $i === 0 ? 'true' : 'false'; ?>" data-lisay-spec-trigger>
+										<span class="type-eyebrow text-[color:var(--ink)]"><?php echo esc_html( $spec['label'] ); ?></span>
+										<span class="text-[color:var(--muted)]" aria-hidden="true">+</span>
+									</button>
+									<div class="lisay-spec-panel overflow-hidden pb-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] <?php echo $i === 0 ? '' : 'hidden'; ?>" data-lisay-spec-panel>
+										<?php echo esc_html( $spec['text'] ); ?>
+									</div>
+								</div>
+							<?php endforeach; ?>
+						</dl>
+					</div>
+				<?php elseif ( $description ) : ?>
 					<div class="min-h-0 flex-1 overflow-y-auto pt-8 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
 						<?php echo wp_kses_post( wpautop( $description ) ); ?>
 					</div>
@@ -102,11 +120,21 @@ $shop_url     = lisay_shop_url();
 			</aside>
 
 			<?php if ( $gallery !== array() ) : ?>
-				<div class="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4 xl:gap-5">
+				<div
+					class="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4 xl:gap-5"
+					data-lisay-product-gallery
+					data-images="<?php echo esc_attr( wp_json_encode( $gallery ) ); ?>"
+					data-alt="<?php echo esc_attr( $product->get_name() ); ?>"
+				>
 					<?php foreach ( $gallery as $i => $src ) : ?>
-						<div class="relative aspect-[3/4] w-full overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper)]">
+						<button
+							type="button"
+							class="relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper)] text-left"
+							data-lisay-gallery-index="<?php echo esc_attr( (string) $i ); ?>"
+							aria-label="<?php echo esc_attr( sprintf( __( 'Открыть фото %d', 'lisay-margarita' ), $i + 1 ) ); ?>"
+						>
 							<img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $i === 0 ? $product->get_name() : '' ); ?>" class="h-full w-full object-cover" loading="<?php echo $i < 2 ? 'eager' : 'lazy'; ?>" decoding="async" />
-						</div>
+						</button>
 					<?php endforeach; ?>
 				</div>
 			<?php else : ?>
@@ -119,6 +147,43 @@ $shop_url     = lisay_shop_url();
 				</div>
 			<?php endif; ?>
 		</div>
+
+		<?php if ( $is_oracle ) : ?>
+			<div class="relative z-10 mt-16 hidden px-5 sm:mt-24 sm:block sm:px-0">
+				<h2 class="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]"><?php esc_html_e( 'Вопросы о продукте', 'lisay-margarita' ); ?></h2>
+				<div class="lisay-faq mt-8 divide-y divide-[color:var(--line)] border-y border-[color:var(--line)]" data-lisay-faq>
+					<?php
+					$oracle_faq = array(
+						array(
+							'q' => 'Что входит в комплект?',
+							'a' => 'Колода карт, проводник по оракулу и упаковка.',
+						),
+						array(
+							'q' => 'Это предсказания?',
+							'a' => 'Нет. Оракул направляет внимание к присутствию и к выбору Любви — без приговора.',
+						),
+						array(
+							'q' => 'Как доставка и оплата?',
+							'a' => 'Физический комплект отправляется почтой. Подробности — на странице доставки.',
+						),
+					);
+					foreach ( $oracle_faq as $i => $item ) :
+						?>
+						<div class="lisay-faq-item">
+							<button type="button" class="flex w-full items-center justify-between gap-6 py-6 text-left transition hover:opacity-70" aria-expanded="false" data-lisay-faq-trigger>
+								<span class="type-lead max-w-[40rem] text-[clamp(1.1rem,1.6vw,1.35rem)] text-[color:var(--ink)]"><?php echo esc_html( $item['q'] ); ?></span>
+								<?php echo lisay_icon_guidance_heart(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</button>
+							<div class="lisay-faq-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out" role="region">
+								<div class="overflow-hidden">
+									<p class="w-full pb-6 text-base leading-relaxed text-[color:var(--muted)]"><?php echo esc_html( $item['a'] ); ?></p>
+								</div>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		<?php endif; ?>
 	</div>
 </div>
 

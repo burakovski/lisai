@@ -330,6 +330,69 @@ body {
   box-shadow: none;
 }
 
+@keyframes chrome-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chrome-dock-move-in {
+  from {
+    transform: translateY(1.25rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes chrome-dock-move-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(1.25rem);
+  }
+}
+
+.chrome-dock {
+  bottom: 1.25rem;
+  transition: bottom 300ms ease-out;
+}
+
+.chrome-dock-in {
+  animation:
+    chrome-fade-in 300ms ease-out forwards,
+    chrome-dock-move-in 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: auto;
+}
+
+.chrome-dock-out {
+  animation: chrome-fade-in 300ms ease-out reverse forwards,
+    chrome-dock-move-out 4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+html[data-cookie-banner="open"] .chrome-dock {
+  bottom: calc(1.25rem + 14rem);
+}
+
+@media (max-width: 767px) {
+  html[data-cookie-banner="open"] .chrome-dock {
+    bottom: calc(1.25rem + 22rem);
+  }
+
+  html[data-cookie-banner="open"] .product-buy-bar {
+    bottom: 22rem;
+  }
+}
+
+html[data-cookie-banner="open"] .product-buy-bar {
+  bottom: 14rem;
+}
+
 .lisay-faq-panel.is-open {
   grid-template-rows: 1fr;
 }
