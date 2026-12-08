@@ -6,7 +6,11 @@
     "dev": "next dev -p 3012",
     "build": "next build",
     "start": "next start -p 3012",
-    "lint": "eslint"
+    "lint": "eslint",
+    "wp:up": "docker compose up -d",
+    "wp:down": "docker compose down",
+    "wp:bootstrap": "bash scripts/wp-b0-bootstrap.sh",
+    "wp:export-catalog": "npx tsx scripts/wp/export-catalog.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

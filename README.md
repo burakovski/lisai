@@ -53,15 +53,20 @@ Tailwind v4 defaults + кастомные `xxs` / `xs` в `@theme`. Колонк
 
 ## Фаза B — WordPress (локально)
 
+**Этап B0** (стенд + Woo + каталог):
+
 ```bash
 cp .env.wp.example .env
-docker compose up -d
+npm run wp:bootstrap
 ```
 
+Подробно: [`docs/B0.md`](./docs/B0.md).
+
 - WP: [http://localhost:3013](http://localhost:3013) — закладка **«Лисай Маргарита local (WP)»**
+- Админка: `/wp-admin/` (логин в `.env`)
 - Тема в git: `wp-content/themes/lisay-margarita`
 - Плагин доставки (этап B4): `wp-content/plugins/lisay-belpost-world`
-- WooCommerce, WebPay, CURCY — из админки, **не в git**
+- WooCommerce ставится bootstrap-скриптом; WebPay, CURCY — позже, **не в git**
 
 ## Бриф
 

@@ -23,6 +23,7 @@ const navInfo = [
 const navDocs = [
   { href: "/privacy", label: "Политика конфиденциальности" },
   { href: "/offer", label: "Публичная оферта" },
+  { href: "/returns", label: "Возврат и обмен" },
   { href: "/cookies", label: "Положение о cookie" },
 ] as const;
 

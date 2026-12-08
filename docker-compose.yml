@@ -35,6 +35,8 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/lisay-margarita:/var/www/html/wp-content/themes/lisay-margarita
+      - ./public:/var/www/html/lisay-public:ro
+      - ./scripts/wp:/var/www/html/lisay-scripts:ro
 
   # Optional: docker compose --profile tools up -d
   phpmyadmin:
@@ -64,6 +66,8 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/lisay-margarita:/var/www/html/wp-content/themes/lisay-margarita
+      - ./public:/var/www/html/lisay-public:ro
+      - ./scripts/wp:/var/www/html/lisay-scripts:ro
     entrypoint: ["wp"]
     command: ["--info"]
     profiles: ["cli"]
