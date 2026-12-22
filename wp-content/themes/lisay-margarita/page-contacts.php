@@ -48,16 +48,18 @@ $cards = lisay_contacts_cards();
 					<p class="type-body-caps mt-7 max-w-[22rem] flex-1 text-white/55">
 						<?php echo esc_html( $card['text'] ); ?>
 					</p>
-					<a
-						href="<?php echo esc_url( $card['cta']['href'] ); ?>"
+					<button
+						type="button"
 						class="ripple-rect ripple-rect--outline-paper type-nav mt-8 inline-flex w-full items-center justify-center border border-white bg-white px-6 py-3.5 text-[color:var(--ink)] sm:w-auto"
+						data-lisay-contact-open="<?php echo esc_attr( $card['variant'] ); ?>"
 					>
 						<span class="relative z-[1] whitespace-nowrap"><?php echo esc_html( $card['cta']['label'] ); ?></span>
-					</a>
+					</button>
 				</article>
 			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
 <?php
+get_template_part( 'template-parts/contact', 'feedback-modal' );
 get_footer();

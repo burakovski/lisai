@@ -10,7 +10,7 @@
 | `/blog` | `/blog/` | B2 |
 | `/contacts` | `page-contacts.php` | rose gradient + AnimatedSmoke + cards |
 | `/delivery`, legal | `page.php` + prose | контент из WP / seed |
-| `/cart`, `/checkout` | Woo cart/checkout | B3 layout; mock flow differs on Next |
+| `/cart`, `/checkout` | Woo cart/checkout | кастомные `cart.php`, `form-checkout.php`, thank you |
 
 **Шапка:** корзина — бордовая кнопка «Корзина» + счётчик; контакты — прозрачная над тёмным фоном.
 

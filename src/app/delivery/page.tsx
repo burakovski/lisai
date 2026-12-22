@@ -14,7 +14,10 @@ export default function DeliveryPage() {
         Доставка и оплата
       </h1>
 
-      <div className="mt-12 space-y-14 text-[color:var(--ink-soft)] leading-relaxed">
+      <div
+        data-lisay-wp-export
+        className="mt-12 space-y-14 text-[color:var(--ink-soft)] leading-relaxed"
+      >
         <section>
           <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
             Доставка

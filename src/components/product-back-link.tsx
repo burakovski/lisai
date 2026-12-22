@@ -21,7 +21,7 @@ export function ProductBackLink({
       router.back();
       return;
     }
-    router.push("/catalog");
+    router.push("/");
   }
 
   if (variant === "icon") {

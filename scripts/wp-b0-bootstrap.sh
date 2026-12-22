@@ -58,13 +58,36 @@ wpcli option update blogname "$WP_TITLE"
 wpcli option update blogdescription "Возвращение к источнику любви"
 wpcli rewrite structure '/%postname%/' --hard
 
-echo "→ WooCommerce…"
-WOOCOMMERCE_VERSION="${WOOCOMMERCE_VERSION:-9.8.5}"
-if ! wpcli plugin is-active woocommerce 2>/dev/null; then
-  wpcli plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
-else
-  echo "   WooCommerce already active."
+if wpcli core is-installed 2>/dev/null; then
+  echo "→ WordPress core (wordpress.org)…"
+  wpcli core update 2>/dev/null || true
+  wpcli core update-db 2>/dev/null || true
 fi
+
+echo "→ WooCommerce…"
+WOOCOMMERCE_VERSION="${WOOCOMMERCE_VERSION:-11.3.2}"
+if wpcli plugin is-installed woocommerce 2>/dev/null; then
+  wpcli plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --force --activate
+else
+  wpcli plugin install woocommerce --version="$WOOCOMMERCE_VERSION" --activate
+fi
+
+echo "→ Remove default plugins (Akismet, Hello Dolly)…"
+wpcli plugin delete akismet 2>/dev/null || true
+wpcli plugin delete hello 2>/dev/null || true
+
+echo "→ Lisay Belpost World…"
+if ! wpcli plugin is-active lisay-belpost-world 2>/dev/null; then
+  wpcli plugin activate lisay-belpost-world
+else
+  echo "   Already active."
+fi
+
+wpcli option update woocommerce_force_ssl_checkout no 2>/dev/null || true
+wpcli option update woocommerce_queue_flush_rewrite_rules no 2>/dev/null || true
+
+echo "→ Action Scheduler (clear past-due backlog)…"
+wpcli action-scheduler run --hooks= --batch-size=50 2>/dev/null || true
 
 echo "→ Theme lisay-margarita…"
 wpcli theme activate lisay-margarita
@@ -76,6 +99,8 @@ wpcli option update woocommerce_price_decimal_sep ','
 wpcli option update woocommerce_store_address "${WP_STORE_ADDRESS:-Гродненская область, г. Волковыск}"
 wpcli option update woocommerce_store_city "Волковыск"
 wpcli option update woocommerce_default_country "BY"
+wpcli option update woocommerce_weight_unit "kg"
+wpcli option update woocommerce_coming_soon "no"
 
 if wpcli wc --help >/dev/null 2>&1; then
   wpcli wc tool run install_pages 2>/dev/null || true
@@ -84,8 +109,16 @@ fi
 echo "→ Legal & info pages…"
 wpcli eval-file /var/www/html/lisay-scripts/seed-pages.php
 
+if [[ -x "$(command -v npx)" ]] && [[ -f package.json ]]; then
+  echo "→ Export content from Next (catalog + pages + blog)…"
+  npm run wp:export-content
+fi
+
 echo "→ Catalog from catalog-seed.json…"
 wpcli eval-file /var/www/html/lisay-scripts/seed-products.php
+
+echo "→ Shipping zones (Belpost)…"
+wpcli eval-file /var/www/html/lisay-scripts/seed-shipping.php
 
 echo "→ Demo blog posts & reading settings…"
 wpcli eval-file /var/www/html/lisay-scripts/seed-posts.php

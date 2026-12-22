@@ -95,16 +95,3 @@ add_action(
 	}
 );
 
-/**
- * Thank-you: payment gateway + Belpost tracking come from Woo plugins / API keys.
- */
-add_action(
-	'woocommerce_thankyou',
-	static function (): void {
-		echo '<p class="lisay-order-note">' . esc_html__(
-			'Оплата обрабатывается платёжным шлюзом WooCommerce (API). Физические отправления — Белпочта; трек появится в заказе после передачи в службу доставки. Виртуальные услуги доставки не требуют.',
-			'lisay-margarita'
-		) . '</p>';
-	},
-	5
-);

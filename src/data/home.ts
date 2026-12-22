@@ -1,3 +1,5 @@
+import { oracleCatalogHref } from "@/lib/catalog-url";
+
 export const homeContent = {
   hero: {
     brand: "Маргарита Лисай",
@@ -6,7 +8,7 @@ export const homeContent = {
     leadExtra:
       "Я создаю пространство и авторские продукты, которые помогают услышать себя, глубже почувствовать жизнь и вспомнить о том, что действительно важно.",
     quote: "Ты можешь не быть собой, но ты не можешь избежать этого навсегда.",
-    cta: { label: "Мои творения", href: "/catalog" },
+    cta: { label: "Мои творения", href: oracleCatalogHref },
     secondary: { label: "Обо мне", href: "#margarita" },
   },
   philosophy: {
@@ -47,7 +49,7 @@ export const homeContent = {
         text: "Всё необходимое для личной практики и вдумчивой работы с Оракулом дома.",
       },
     ],
-    cta: { label: "Познакомиться с Оракулом", href: "/catalog" },
+    cta: { label: "Познакомиться с Оракулом", href: oracleCatalogHref },
   },
   how: {
     title: "Как работает Оракул",

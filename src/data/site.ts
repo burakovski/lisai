@@ -1,3 +1,5 @@
+import { oracleCatalogHref } from "@/lib/catalog-url";
+
 export const site = {
   name: "Маргарита Лисай",
   tagline: "Возвращение к источнику любви",
@@ -21,7 +23,7 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Главная" },
-  { href: "/catalog", label: "Оракул" },
+  { href: oracleCatalogHref, label: "Оракул" },
   { href: "/delivery", label: "Доставка" },
   { href: "/contacts", label: "Контакты" },
 ] as const;

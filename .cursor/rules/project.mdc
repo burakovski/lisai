@@ -9,9 +9,15 @@ alwaysApply: true
 
 ## Фазы
 
-- **A (сейчас):** Next.js порт `3012` + Vercel preview для согласования с клиентом. Корзина/оплата — мок. Без живого WebPay/Belpost/SMTP на Next.
-- **B (после согласования):** WordPress + WooCommerce на Docker `3013`; тема `lisay-margarita`; плагин `lisay-belpost-world`; WebPay; CURCY free.
-- Текущий UI Next — черновик. Motion — после дизайна. Не пилить Этапы B1–B4 без явного запроса, пока идёт фаза A.
+- **A:** Next.js порт `3012` + Vercel preview — согласование IA/дизайна; корзина/оплата мок. Без живого WebPay/Belpost/SMTP на Next.
+- **B (приоритет сейчас):** доделать WordPress + Woo на Docker `3013`; тема `lisay-margarita`; плагин `lisay-belpost-world` (уже в репо); дальше WebPay, Mailpit, CURCY, стейдж/прод.
+- Прод — **монолитный WP + Woo**, не headless Next. Next не раздувать, если нет явного запроса вернуться к фазе A.
+- Канон статуса: `docs/CURRENT_IMPLEMENTATION.md` и §10 `docs/PROJECT_SPEC.md`.
+
+## Сиды и bootstrap
+
+- `npm run wp:bootstrap` — только **локальный** стенд и первичная заливка. **На стейдже/проде после передачи клиенту не запускать** без согласования: перезаписывает товары и страницы по slug из seed.
+- Правки контента на проде — в админке WP или осознанный миграционный сценарий (БД + uploads), не bootstrap.
 
 ## Git / секреты
 

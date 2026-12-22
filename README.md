@@ -1,16 +1,17 @@
 # Лисай Маргарита
 
 Витрина и блог бренда Лисай Маргарита.  
-**Полное ТЗ:** [`docs/PROJECT_SPEC.md`](./docs/PROJECT_SPEC.md) · плагины: [`docs/DEPENDENCIES.md`](./docs/DEPENDENCIES.md).
+**ТЗ:** [`docs/PROJECT_SPEC.md`](./docs/PROJECT_SPEC.md) · [на GitHub](https://github.com/burakovski/lisai/blob/main/docs/PROJECT_SPEC.md)  
+**Реализация сейчас:** [`docs/CURRENT_IMPLEMENTATION.md`](./docs/CURRENT_IMPLEMENTATION.md) · плагины: [`docs/DEPENDENCIES.md`](./docs/DEPENDENCIES.md).
 
 ## Две фазы
 
 | Фаза | Что | Зачем |
 |------|-----|--------|
-| **A (сейчас)** | Next.js → демо на **Vercel free** | Согласовать структуру и дизайн с клиентом до домена |
-| **B (после «ок»)** | WordPress + WooCommerce + тема + Belpost-плагин | Прод: WebPay, Белпочта, блог, кабинет |
+| **A** | Next.js → демо на **Vercel free** | Согласование IA/дизайна (опционально) |
+| **B (приоритет)** | WordPress + WooCommerce + тема + Belpost | **Прод:** WebPay, доставка, блог, кабинет |
 
-Текущий Next UI — **черновик**. Motion — после правок дизайна. Живая оплата только на WP.
+Прод — **WP + Woo**, не headless Next. Next — черновик; motion — по запросу. **`wp:bootstrap` только локально**, не на проде после сдачи клиенту (см. `docs/B0.md`).
 
 ## Фаза A — макет
 

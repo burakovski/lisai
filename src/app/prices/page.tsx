@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPrice, products } from "@/data/products";
+import { oracleCatalogHref } from "@/lib/catalog-url";
 
 export const metadata: Metadata = {
   title: "Цены",
@@ -47,8 +48,8 @@ export default function PricesPage() {
 
       <p className="mt-8 text-sm text-[color:var(--muted)]">
         Готовы выбрать? Перейдите в{" "}
-        <Link href="/catalog" className="text-[color:var(--bordeaux)] underline">
-          каталог
+        <Link href={oracleCatalogHref} className="text-[color:var(--bordeaux)] underline">
+          оракул
         </Link>{" "}
         или{" "}
         <Link href="/cart" className="text-[color:var(--bordeaux)] underline">

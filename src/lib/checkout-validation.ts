@@ -102,6 +102,30 @@ const RU_LAYOUT_TO_EN: Record<string, string> = {
 };
 
 const EMAIL_CHAR = /[a-z0-9@._+\-%]/;
+const CONTACT_KEYSTROKE_CHAR = /[a-z0-9@._+\-%\d()\- ]/;
+
+/** RU ЙЦУКЕН → Latin lowercase; keeps digits and phone/email punctuation. */
+export function formatContactKeystrokes(input: string): string {
+  let out = "";
+  for (const ch of input) {
+    if (ch >= "\u0400" && ch <= "\u04FF") {
+      const lower = ch.toLocaleLowerCase("ru-RU");
+      const mapped = RU_LAYOUT_TO_EN[lower];
+      if (mapped && CONTACT_KEYSTROKE_CHAR.test(mapped)) out += mapped.toLowerCase();
+      continue;
+    }
+
+    const mapped = RU_LAYOUT_TO_EN[ch];
+    if (mapped !== undefined) {
+      if (CONTACT_KEYSTROKE_CHAR.test(mapped)) out += mapped.toLowerCase();
+      continue;
+    }
+
+    const lower = ch.toLowerCase();
+    if (CONTACT_KEYSTROKE_CHAR.test(lower)) out += lower;
+  }
+  return out;
+}
 
 /** Remap RU keyboard → Latin; emit only email-safe chars (always lowercase). */
 export function formatEmail(input: string): string {

@@ -10,7 +10,7 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
   const rootRef = useRef<HTMLDListElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [collapse, setCollapse] = useState(false);
-  const [open, setOpen] = useState(-1);
+  const [open, setOpen] = useState(0);
   const baseId = useId();
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
 
       const next = measure.scrollHeight > available + 1;
       setCollapse((prev) => {
-        if (next && !prev) setOpen(-1);
+        if (next && !prev) setOpen(0);
         return next;
       });
     };

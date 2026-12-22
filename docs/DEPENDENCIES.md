@@ -16,7 +16,7 @@
 
 | Пакет | Зачем | Этап |
 | --- | --- | --- |
-| WordPress `6.7-php8.2` | CMS | B0 |
+| WordPress `7.2.0-php8.2-apache` (Docker) | CMS | B0 |
 | MariaDB 11 | БД | B0 |
 | WooCommerce | Магазин | B0 |
 | WP-CLI (compose profile `cli`) | Установка / сиды | B0 |

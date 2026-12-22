@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { oracleCatalogHref } from "@/lib/catalog-url";
 
 export const metadata: Metadata = {
   title: "Личный кабинет",
@@ -37,7 +38,7 @@ export default function AccountPage() {
             Войти (на WP)
           </button>
           <Link
-            href="/catalog"
+            href={oracleCatalogHref}
             className="rounded-full border border-[color:var(--line)] px-5 py-3 text-sm text-[color:var(--ink)]"
           >
             К каталогу

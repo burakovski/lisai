@@ -108,31 +108,117 @@ body {
     @apply mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-[color:var(--accent)] px-8 text-sm font-medium uppercase tracking-wide text-white transition hover:opacity-90;
   }
 
-  .woocommerce-checkout .col2-set {
-    @apply grid gap-8 lg:grid-cols-2;
+  .lisay-contact-modal {
+    @apply fixed inset-0 z-[110] flex items-end justify-center p-0 sm:items-center sm:p-6;
   }
 
-  .woocommerce-checkout #order_review_heading,
-  .woocommerce-checkout #order_review {
-    @apply mt-10 lg:mt-0;
+  .lisay-contact-backdrop {
+    @apply absolute inset-0 bg-[color:var(--ink)]/55;
   }
 
-  form.woocommerce-checkout {
-    @apply grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] lg:items-start lg:gap-14;
+  .lisay-contact-sheet {
+    @apply relative z-[1] max-h-[92svh] w-full max-w-lg overflow-y-auto border border-[color:var(--line)] bg-white px-6 py-8 sm:rounded-md sm:px-8 sm:py-10;
   }
 
-  form.woocommerce-checkout #customer_details {
-    @apply lg:col-span-1;
+  .lisay-contact-close {
+    @apply absolute right-3 top-3 z-[2] grid h-11 w-11 place-items-center text-2xl leading-none text-[color:var(--ink)];
   }
 
-  form.woocommerce-checkout #order_review_heading,
-  form.woocommerce-checkout #order_review {
-    @apply lg:col-start-2 lg:row-start-1;
+  .lisay-contact-modal-title {
+    @apply text-[clamp(1.5rem,3vw,1.85rem)] text-[color:var(--ink)];
+    font-family: var(--font-display), Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 0.85;
+    text-transform: uppercase;
   }
 
-  form.woocommerce-checkout .woocommerce-additional-fields,
-  form.woocommerce-checkout #order_review_heading {
-    @apply lg:col-start-2;
+  .lisay-contact-modal-desc {
+    @apply mt-3 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem];
+  }
+
+  .lisay-contact-fields {
+    @apply mt-6 flex flex-col gap-5;
+  }
+
+  .lisay-contact-label {
+    @apply mb-2 block text-sm font-medium text-[color:var(--ink)];
+  }
+
+  .lisay-contact-input {
+    @apply w-full border border-[color:var(--line)] bg-white px-4 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] md:text-[1.05rem];
+  }
+
+  .lisay-contact-input.lisay-contact-input--invalid {
+    @apply border-[color:var(--accent)];
+  }
+
+  .lisay-contact-field-error {
+    @apply mt-1.5 text-sm text-[color:var(--accent)];
+  }
+
+  .lisay-contact-form-error {
+    @apply mt-4 text-sm text-[color:var(--accent)];
+  }
+
+  .lisay-contact-consent {
+    @apply mt-6;
+  }
+
+  .lisay-contact-consent-label {
+    @apply flex gap-3 text-sm leading-relaxed text-[color:var(--ink-soft)];
+  }
+
+  .lisay-contact-consent-label a {
+    @apply text-[color:var(--ink)] underline-offset-2 hover:underline;
+  }
+
+  .lisay-contact-checkbox {
+    @apply mt-1 h-4 w-4 shrink-0 accent-[color:var(--accent)];
+  }
+
+  .lisay-contact-consent.is-invalid .lisay-contact-checkbox {
+    @apply outline outline-2 outline-offset-2 outline-[color:var(--accent)];
+    accent-color: var(--accent);
+  }
+
+  .lisay-contact-honeypot {
+    @apply sr-only;
+  }
+
+  .lisay-checkout .lisay-field-label {
+    @apply mb-2 block text-sm font-medium text-[color:var(--ink)];
+  }
+
+  .lisay-checkout .lisay-field-input,
+  .lisay-checkout input.input-text,
+  .lisay-checkout select,
+  .lisay-checkout textarea {
+    @apply w-full border border-[color:var(--line)] bg-white px-4 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] md:text-[1.05rem];
+  }
+
+  .lisay-checkout .woocommerce-invalid .lisay-field-input {
+    @apply border-[color:var(--accent)];
+  }
+
+  .lisay-checkout .form-row {
+    @apply m-0 w-full p-0;
+  }
+
+  .lisay-checkout #payment {
+    @apply bg-transparent p-0;
+  }
+
+  .lisay-checkout #payment .payment_methods {
+    @apply hidden;
+  }
+
+  .lisay-checkout #place_order {
+    @apply mt-0 w-full;
+  }
+
+  .lisay-checkout-review-order .shop_table {
+    @apply hidden;
   }
 }
 

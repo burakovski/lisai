@@ -108,6 +108,55 @@ add_action(
 			);
 		}
 
+		if ( function_exists( 'is_cart' ) && is_cart() && WC()->cart && ! WC()->cart->is_empty() ) {
+			wp_enqueue_script(
+				'lisay-cart-page',
+				LISAY_THEME_URI . '/assets/js/cart-page.js',
+				array(),
+				lisay_asset_version( 'assets/js/cart-page.js' ),
+				true
+			);
+		}
+
+		if ( function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url( 'order-received' ) ) {
+			wp_enqueue_script(
+				'lisay-checkout-draft',
+				LISAY_THEME_URI . '/assets/js/checkout-draft.js',
+				array(),
+				lisay_asset_version( 'assets/js/checkout-draft.js' ),
+				true
+			);
+		}
+
+		if ( is_page( 'contacts' ) ) {
+			wp_enqueue_script(
+				'lisay-contact-email-or-phone',
+				LISAY_THEME_URI . '/assets/js/contact-email-or-phone.js',
+				array(),
+				lisay_asset_version( 'assets/js/contact-email-or-phone.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-contact-text-validate',
+				LISAY_THEME_URI . '/assets/js/contact-text-validate.js',
+				array(),
+				lisay_asset_version( 'assets/js/contact-text-validate.js' ),
+				true
+			);
+			wp_enqueue_script(
+				'lisay-contact-feedback',
+				LISAY_THEME_URI . '/assets/js/contact-feedback.js',
+				array( 'lisay-contact-email-or-phone', 'lisay-contact-text-validate' ),
+				lisay_asset_version( 'assets/js/contact-feedback.js' ),
+				true
+			);
+			wp_add_inline_script(
+				'lisay-contact-feedback',
+				'window.lisayContactForm = ' . wp_json_encode( lisay_contact_form_client_config() ) . ';',
+				'before'
+			);
+		}
+
 		if ( is_front_page() ) {
 			wp_enqueue_script(
 				'lisay-home-chrome',

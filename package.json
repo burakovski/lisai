@@ -10,7 +10,9 @@
     "wp:up": "docker compose up -d",
     "wp:down": "docker compose down",
     "wp:bootstrap": "bash scripts/wp-b0-bootstrap.sh",
-    "wp:export-catalog": "npx tsx scripts/wp/export-catalog.mjs",
+    "wp:admin-tidy": "bash scripts/wp-admin-tidy.sh",
+    "wp:export-catalog": "npm run wp:export-content",
+    "wp:export-content": "npx tsx scripts/wp/export-content.mjs",
     "theme:css": "npm run build --prefix wp-content/themes/lisay-margarita",
     "theme:css:watch": "npm run watch --prefix wp-content/themes/lisay-margarita"
   },
@@ -28,6 +30,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cheerio": "^1.2.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
     "tailwindcss": "^4",

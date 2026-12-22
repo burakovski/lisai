@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { ProductCard } from "@/components/product-card";
 import { formatPrice, getProduct, type Product } from "@/data/products";
 import { useCart } from "@/lib/cart";
+import { oracleCatalogHref } from "@/lib/catalog-url";
 
 const catalogSlugs = [
   "orakul-lyubvi",
@@ -128,7 +129,7 @@ export default function CartPage() {
                 вашему сердцу.
               </p>
               <Link
-                href="/catalog"
+                href={oracleCatalogHref}
                 className="ripple-rect ripple-rect--on-dark type-nav mt-8 inline-flex items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-7 py-3.5 text-white"
               >
                 <span className="relative z-[1] whitespace-nowrap">

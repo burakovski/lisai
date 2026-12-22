@@ -31,16 +31,13 @@ function lisay_page_url( string $slug, string $fallback_path ): string {
 }
 
 /**
- * Shop catalog URL (Woo or fallback).
+ * «Оракул» entry URL (primary product; shop grid hidden until more decks ship).
  */
 function lisay_shop_url(): string {
-	if ( function_exists( 'wc_get_page_permalink' ) ) {
-		$url = wc_get_page_permalink( 'shop' );
-		if ( is_string( $url ) && $url !== '' ) {
-			return $url;
-		}
+	if ( function_exists( 'lisay_oracle_product_url' ) ) {
+		return lisay_oracle_product_url();
 	}
-	return home_url( '/shop/' );
+	return home_url( '/product/orakul-lyubvi/' );
 }
 
 /**
@@ -164,10 +161,50 @@ function lisay_section_eyebrow( string $label, array $args = array() ): void {
 }
 
 /**
- * Product image URLs (featured + gallery).
- *
- * @return list<string>
+ * Price label like Next formatPrice (BYN).
  */
+function lisay_format_price( float $price, string $currency = 'BYN' ): string {
+	if ( $price <= 0 ) {
+		return __( 'Цена уточняется', 'lisay-margarita' );
+	}
+	if ( $currency === 'BYN' ) {
+		return number_format( $price, 0, ',', ' ' ) . ' BYN';
+	}
+	return wp_strip_all_tags( wc_price( $price, array( 'currency' => $currency ) ) );
+}
+
+/**
+ * Card / cart line title.
+ */
+function lisay_product_list_title( $product ): string {
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+		return '';
+	}
+	$list = get_post_meta( (int) $product->get_id(), '_lisay_list_title', true );
+	if ( is_string( $list ) && $list !== '' ) {
+		return $list;
+	}
+	return (string) $product->get_name();
+}
+
+/**
+ * Primary card image URL (attachment or public fallback).
+ */
+function lisay_product_card_image_url( $product ): string {
+	$urls = lisay_product_image_urls( $product );
+	if ( $urls !== array() ) {
+		return $urls[0];
+	}
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_id' ) ) {
+		return '';
+	}
+	$rel = get_post_meta( (int) $product->get_id(), '_lisay_public_image', true );
+	if ( is_string( $rel ) && $rel !== '' ) {
+		return lisay_public_url( $rel );
+	}
+	return '';
+}
+
 /**
  * Product specs from `_lisay_specs` meta (JSON array of label/text).
  *
@@ -182,6 +219,9 @@ function lisay_product_specs( $product ): array {
 		return array();
 	}
 	$decoded = json_decode( $raw, true );
+	if ( ! is_array( $decoded ) && str_starts_with( $raw, '"' ) ) {
+		$decoded = json_decode( json_decode( $raw, true ), true );
+	}
 	if ( ! is_array( $decoded ) ) {
 		return array();
 	}
@@ -198,6 +238,11 @@ function lisay_product_specs( $product ): array {
 	return $specs;
 }
 
+/**
+ * Product image URLs (featured + gallery).
+ *
+ * @return list<string>
+ */
 function lisay_product_image_urls( $product ): array {
 	if ( ! is_object( $product ) || ! method_exists( $product, 'get_image_id' ) ) {
 		return array();

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:44:01.792Z",
+  "generatedAt": "2026-12-13T09:46:37.105Z",
   "items": [
     {
       "slug": "orakul-lyubvi",
@@ -9,8 +9,40 @@
       "description": "В комплекте — проводник по оракулу: как использовать карты и описание каждой карты. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
       "price": 120,
       "virtual": false,
+      "downloadable": false,
       "weightKg": 0.5,
-      "image": "products/orakul/01-lisay.avif"
+      "duration": "—",
+      "format": "Физический комплект",
+      "category": "oracle",
+      "image": "products/orakul/01-lisay.avif",
+      "gallery": [
+        "products/orakul/01-lisay.avif",
+        "products/orakul/09-lisay.avif",
+        "products/orakul/08-lisay.avif",
+        "products/orakul/07-lisay.avif",
+        "products/orakul/12-cover.avif",
+        "products/orakul/02.avif",
+        "products/orakul/03.avif",
+        "products/orakul/04.avif",
+        "products/orakul/05.avif",
+        "products/orakul/06-oborot.avif",
+        "products/orakul/10-image8.avif",
+        "products/orakul/11-image9.avif"
+      ],
+      "specs": [
+        {
+          "label": "Колода карт",
+          "text": "В набор входит колода из 54 карт размером 120 × 80 мм. Карты изготовлены из плотной бумаги (350 г/м²) и покрыты глянцевой ламинацией для дополнительной защиты и приятной гладкой поверхности."
+        },
+        {
+          "label": "Проводник по оракулу",
+          "text": "Печатное руководство, которое поможет познакомиться с колодой и разобраться, как с ней работать. Содержит 80 листов с чёрно-белой печатью. Размер: 130 × 200 мм (А5). Плотность бумаги: 80 г/м². Мягкая обложка с глянцевой ламинацией. Страницы собраны в прошитый книжный блок."
+        },
+        {
+          "label": "Упаковка",
+          "text": "Комплект упакован в индивидуальную коробку."
+        }
+      ]
     },
     {
       "slug": "lichnaya-sessiya",
@@ -20,8 +52,14 @@
       "description": "Глубокая личная работа: мягко снимаем умственный шум и помогаем ощутить источник любви. Подходит предпринимателям и всем, кто ищет настоящесть без сложных систем и обещаний «чуда».",
       "price": 180,
       "virtual": true,
+      "downloadable": false,
       "weightKg": 0,
-      "image": null
+      "duration": "60–90 минут",
+      "format": "Онлайн / лично",
+      "category": "session",
+      "image": null,
+      "gallery": [],
+      "specs": []
     },
     {
       "slug": "vozvrashchenie-k-istochniku",
@@ -31,8 +69,14 @@
       "description": "Курс из нескольких сессий: практика присутствия, работа с телом и вниманием, поддержка между встречами. Для тех, кто готов идти глубже и закрепить результат.",
       "price": 480,
       "virtual": true,
+      "downloadable": false,
       "weightKg": 0,
-      "image": null
+      "duration": "4 встречи",
+      "format": "Онлайн",
+      "category": "practice",
+      "image": null,
+      "gallery": [],
+      "specs": []
     },
     {
       "slug": "ekspress-konsultatsiya",
@@ -42,8 +86,14 @@
       "description": "Компактный формат: один ясный вопрос, честный взгляд и понятные следующие шаги. Удобно, если нужно быстро сориентироваться.",
       "price": 70,
       "virtual": true,
+      "downloadable": false,
       "weightKg": 0,
-      "image": null
+      "duration": "25 минут",
+      "format": "Онлайн",
+      "category": "session",
+      "image": null,
+      "gallery": [],
+      "specs": []
     },
     {
       "slug": "podarochnyy-sertifikat",
@@ -53,8 +103,40 @@
       "description": "В комплекте — проводник по оракулу: как использовать карты и описание каждой карты. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
       "price": 120,
       "virtual": false,
+      "downloadable": false,
       "weightKg": 0.5,
-      "image": "products/orakul/01-lisay.avif"
+      "duration": "—",
+      "format": "Физический комплект",
+      "category": "oracle",
+      "image": "products/orakul/01-lisay.avif",
+      "gallery": [
+        "products/orakul/01-lisay.avif",
+        "products/orakul/09-lisay.avif",
+        "products/orakul/08-lisay.avif",
+        "products/orakul/07-lisay.avif",
+        "products/orakul/12-cover.avif",
+        "products/orakul/02.avif",
+        "products/orakul/03.avif",
+        "products/orakul/04.avif",
+        "products/orakul/05.avif",
+        "products/orakul/06-oborot.avif",
+        "products/orakul/10-image8.avif",
+        "products/orakul/11-image9.avif"
+      ],
+      "specs": [
+        {
+          "label": "Колода карт",
+          "text": "В набор входит колода из 54 карт размером 120 × 80 мм. Карты изготовлены из плотной бумаги (350 г/м²) и покрыты глянцевой ламинацией для дополнительной защиты и приятной гладкой поверхности."
+        },
+        {
+          "label": "Проводник по оракулу",
+          "text": "Печатное руководство, которое поможет познакомиться с колодой и разобраться, как с ней работать. Содержит 80 листов с чёрно-белой печатью. Размер: 130 × 200 мм (А5). Плотность бумаги: 80 г/м². Мягкая обложка с глянцевой ламинацией. Страницы собраны в прошитый книжный блок."
+        },
+        {
+          "label": "Упаковка",
+          "text": "Комплект упакован в индивидуальную коробку."
+        }
+      ]
     },
     {
       "slug": "pechatnyy-sertifikat",
@@ -64,8 +146,40 @@
       "description": "В комплекте — проводник по оракулу: как использовать карты и описание каждой карты. Карты направляют внимание к тишине в сердце и к выбору Любви — без предсказаний как приговора.",
       "price": 120,
       "virtual": false,
+      "downloadable": false,
       "weightKg": 0.5,
-      "image": "products/orakul/01-lisay.avif"
+      "duration": "—",
+      "format": "Физический комплект",
+      "category": "oracle",
+      "image": "products/orakul/01-lisay.avif",
+      "gallery": [
+        "products/orakul/01-lisay.avif",
+        "products/orakul/09-lisay.avif",
+        "products/orakul/08-lisay.avif",
+        "products/orakul/07-lisay.avif",
+        "products/orakul/12-cover.avif",
+        "products/orakul/02.avif",
+        "products/orakul/03.avif",
+        "products/orakul/04.avif",
+        "products/orakul/05.avif",
+        "products/orakul/06-oborot.avif",
+        "products/orakul/10-image8.avif",
+        "products/orakul/11-image9.avif"
+      ],
+      "specs": [
+        {
+          "label": "Колода карт",
+          "text": "В набор входит колода из 54 карт размером 120 × 80 мм. Карты изготовлены из плотной бумаги (350 г/м²) и покрыты глянцевой ламинацией для дополнительной защиты и приятной гладкой поверхности."
+        },
+        {
+          "label": "Проводник по оракулу",
+          "text": "Печатное руководство, которое поможет познакомиться с колодой и разобраться, как с ней работать. Содержит 80 листов с чёрно-белой печатью. Размер: 130 × 200 мм (А5). Плотность бумаги: 80 г/м². Мягкая обложка с глянцевой ламинацией. Страницы собраны в прошитый книжный блок."
+        },
+        {
+          "label": "Упаковка",
+          "text": "Комплект упакован в индивидуальную коробку."
+        }
+      ]
     },
     {
       "slug": "gruppovaya-praktika",
@@ -75,8 +189,14 @@
       "description": "Небольшой круг: дыхание, внимание к телу, возвращение к источнику в безопасной атмосфере. Без давления и сложных техник.",
       "price": 45,
       "virtual": true,
+      "downloadable": false,
       "weightKg": 0,
-      "image": null
+      "duration": "75 минут",
+      "format": "Онлайн",
+      "category": "practice",
+      "image": null,
+      "gallery": [],
+      "specs": []
     }
   ]
 }

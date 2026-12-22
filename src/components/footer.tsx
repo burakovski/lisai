@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Smoke } from "@/components/smoke";
 import { site } from "@/data/site";
+import { oracleCatalogHref } from "@/lib/catalog-url";
 import { loveAccent } from "@/lib/love-accent";
 import { cn } from "@/lib/utils";
 
 const navPrimary = [
   { href: "/", label: "Главная" },
   { href: "/#margarita", label: "О Маргарите" },
-  { href: "/catalog", label: "Оракул" },
+  { href: oracleCatalogHref, label: "Оракул" },
   { href: "/blog", label: "Новости" },
 ] as const;
 
@@ -91,7 +92,7 @@ export function Footer() {
             )}
           </p>
           <Link
-            href="/catalog"
+            href={oracleCatalogHref}
             className="ripple-rect ripple-rect--on-dark type-nav mt-10 inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-8 py-4 text-white md:w-auto"
           >
             <span className="relative z-[1] whitespace-nowrap">

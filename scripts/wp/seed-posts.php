@@ -1,6 +1,6 @@
 <?php
 /**
- * Demo blog posts + reading settings (idempotent).
+ * Blog posts from posts-seed.json + reading settings (idempotent).
  *
  * @package Lisay_Margarita
  */
@@ -9,6 +9,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	echo "Run inside WordPress (wp eval-file).\n";
 	exit( 1 );
 }
+
+$json_path = '/var/www/html/lisay-scripts/posts-seed.json';
+if ( ! is_readable( $json_path ) ) {
+	echo "Missing posts seed: {$json_path}\n";
+	exit( 1 );
+}
+
+/** @var array{items: list<array{slug: string, title: string, excerpt: string, date: string, body: list<string>}>} $data */
+$data = json_decode( (string) file_get_contents( $json_path ), true, 512, JSON_THROW_ON_ERROR );
 
 $ensure_page = static function ( string $slug, string $title, string $content = '' ): int {
 	$existing = get_page_by_path( $slug, OBJECT, 'page' );
@@ -36,7 +45,7 @@ $ensure_page = static function ( string $slug, string $title, string $content = 
 	return is_wp_error( $inserted ) ? 0 : (int) $inserted;
 };
 
-$home_id = $ensure_page( 'home', 'Главная', '<!-- wp:paragraph --><p>Главная страница. Контент с макета Next появится в следующих этапах.</p><!-- /wp:paragraph -->' );
+$home_id = $ensure_page( 'home', 'Главная', '' );
 $blog_id = $ensure_page( 'blog', 'Блог', '' );
 
 if ( $home_id > 0 && $blog_id > 0 ) {
@@ -50,7 +59,7 @@ $category      = get_category_by_slug( 'zametki' );
 if ( ! $category instanceof WP_Term ) {
 	$created = wp_insert_category(
 		array(
-			'cat_name' => $category_name,
+			'cat_name'          => $category_name,
 			'category_nicename' => 'zametki',
 		)
 	);
@@ -70,49 +79,20 @@ $paragraphs_to_content = static function ( array $paragraphs ): string {
 	return implode( "\n\n", $blocks );
 };
 
-/** @var list<array{slug: string, title: string, excerpt: string, date: string, body: list<string>}> $posts */
-$posts = array(
-	array(
-		'slug'    => 'chto-takoe-nastoyashchest',
-		'title'   => 'Что такое настоящесть',
-		'excerpt' => 'Не про идеальный образ и не про «правильные» ответы — про живое присутствие.',
-		'date'    => '2026-11-10 10:00:00',
-		'body'    => array(
-			'Настоящесть — это когда вы не играете роль даже для себя. Когда можно быть тихим, уставшим, радостным — и не объяснять это уму.',
-			'В работе мы не «чиним» жизнь. Мы возвращаем внимание к источнику, из которого уже есть любовь и ясность.',
-			'Если вы предприниматель или просто много держите на себе — эта мягкость часто оказывается самым сильным ресурсом.',
-		),
-	),
-	array(
-		'slug'    => 'lyubov-bez-uma',
-		'title'   => 'Любовь без ума',
-		'excerpt' => 'Как отличить живое чувство от сценария, который крутит голова.',
-		'date'    => '2026-11-03 10:00:00',
-		'body'    => array(
-			'Ум любит условия: «если… то…». Любовь как состояние не торгуется.',
-			'Практика проста и непроста одновременно: замечать, когда вы ушли в мысли, и мягко возвращаться в тело и дыхание.',
-			'Именно отсюда вырастает ощущение опоры — без давления «стать лучше».',
-		),
-	),
-	array(
-		'slug'    => 'kak-prohodit-sessiya',
-		'title'   => 'Как проходит сессия',
-		'excerpt' => 'Коротко о формате встречи: без мистики ради мистики.',
-		'date'    => '2026-10-22 10:00:00',
-		'body'    => array(
-			'Мы начинаем с вашего запроса — простыми словами, как есть.',
-			'Дальше — пространство внимания: разговор, тишина, практики присутствия. Без сценария «всё будет идеально».',
-			'В конце — ясность следующего шага и ощущение, что можно дышать свободнее.',
-		),
-	),
-);
-
 $created_posts = 0;
 $updated_posts = 0;
 
-foreach ( $posts as $item ) {
+foreach ( $data['items'] as $item ) {
 	$content   = $paragraphs_to_content( $item['body'] );
-	$existing  = get_page_by_path( $item['slug'], OBJECT, 'post' );
+	$existing_posts = get_posts(
+		array(
+			'name'        => $item['slug'],
+			'post_type'   => 'post',
+			'post_status' => 'any',
+			'numberposts' => 1,
+		)
+	);
+	$existing  = $existing_posts[0] ?? null;
 	$post_data = array(
 		'post_name'      => $item['slug'],
 		'post_title'     => $item['title'],

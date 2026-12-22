@@ -19,7 +19,7 @@ $short        = $product->get_short_description();
 $description  = $product->get_description();
 $product_id   = $product->get_id();
 $is_purchasable = $product->is_purchasable() && $product->is_in_stock();
-$shop_url     = lisay_shop_url();
+$back_url     = home_url( '/' );
 $specs        = lisay_product_specs( $product );
 $is_oracle    = str_contains( $product->get_slug(), 'orakul' ) || str_contains( $product->get_slug(), 'sertifikat' );
 $price_plain  = wp_strip_all_tags( $product->get_price_html() );
@@ -48,7 +48,7 @@ $oracle_faq   = array(
 			data-lisay-mobile-hero
 			data-title="<?php echo esc_attr( $product->get_name() ); ?>"
 			data-price="<?php echo esc_attr( $price_plain ); ?>"
-			data-shop-url="<?php echo esc_url( $shop_url ); ?>"
+			data-shop-url="<?php echo esc_url( $back_url ); ?>"
 		>
 			<?php if ( $gallery !== array() ) : ?>
 				<div
@@ -62,7 +62,7 @@ $oracle_faq   = array(
 						<img src="<?php echo esc_url( $gallery[0] ); ?>" alt="<?php echo esc_attr( $product->get_name() ); ?>" class="h-full w-full object-cover" />
 					</button>
 					<div class="absolute top-4 left-4 z-[1] transition-opacity duration-300 opacity-100" data-lisay-hero-chrome>
-						<a href="<?php echo esc_url( $shop_url ); ?>" class="<?php echo esc_attr( $chrome_btn ); ?>" aria-label="<?php esc_attr_e( 'Назад', 'lisay-margarita' ); ?>">←</a>
+						<a href="<?php echo esc_url( $back_url ); ?>" class="<?php echo esc_attr( $chrome_btn ); ?>" aria-label="<?php esc_attr_e( 'Назад', 'lisay-margarita' ); ?>">←</a>
 					</div>
 					<div class="absolute top-4 right-4 z-[1] transition-opacity duration-300 opacity-100" data-lisay-hero-chrome>
 						<button type="button" class="<?php echo esc_attr( $chrome_btn ); ?>" data-lisay-share aria-label="<?php esc_attr_e( 'Поделиться', 'lisay-margarita' ); ?>">↗</button>
@@ -116,6 +116,23 @@ $oracle_faq   = array(
 					</div>
 				</div>
 			<?php endif; ?>
+			<?php if ( count( $gallery ) > 1 ) : ?>
+				<div class="mt-10 px-5">
+					<div
+						class="grid grid-cols-1 gap-3"
+						data-lisay-product-gallery
+						data-images="<?php echo esc_attr( wp_json_encode( $gallery ) ); ?>"
+						data-alt="<?php echo esc_attr( $product->get_name() ); ?>"
+					>
+						<?php foreach ( array_slice( $gallery, 1 ) as $i => $src ) : ?>
+							<?php $full_index = $i + 1; ?>
+							<button type="button" class="relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper)]" data-lisay-gallery-index="<?php echo esc_attr( (string) $full_index ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Открыть фото %d', 'lisay-margarita' ), $full_index + 1 ) ); ?>">
+								<img src="<?php echo esc_url( $src ); ?>" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async" />
+							</button>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 			<?php if ( $is_purchasable ) : ?>
 				<div class="product-buy-bar fixed inset-x-0 bottom-0 z-[60] border-t border-[color:var(--line)] bg-white px-3 py-3 sm:hidden">
 					<div class="mx-auto flex max-w-[1680px] gap-3">
@@ -141,7 +158,7 @@ $oracle_faq   = array(
 		<div class="relative z-0 hidden px-5 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 sm:px-0 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
 			<aside class="flex flex-col overflow-hidden sm:sticky sm:top-28 sm:h-[calc(100svh-7rem)] sm:max-h-[calc(100svh-7rem)] sm:self-start">
 				<div class="shrink-0">
-					<a class="type-eyebrow inline-flex items-center gap-1.5 !leading-[1.25] text-[color:var(--muted)] transition hover:text-[color:var(--ink)]" href="<?php echo esc_url( $shop_url ); ?>">
+					<a class="type-eyebrow inline-flex items-center gap-1.5 !leading-[1.25] text-[color:var(--muted)] transition hover:text-[color:var(--ink)]" href="<?php echo esc_url( $back_url ); ?>">
 						<?php esc_html_e( '← Назад', 'lisay-margarita' ); ?>
 					</a>
 					<h1 class="type-title mt-8 text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.3] tracking-[-0.02em] text-[color:var(--ink)]"><?php the_title(); ?></h1>
@@ -220,7 +237,7 @@ $oracle_faq   = array(
 		</div>
 
 		<?php if ( $is_oracle ) : ?>
-			<div class="relative z-10 mt-16 hidden px-5 sm:mt-24 sm:block sm:px-0">
+			<div class="relative z-10 mt-16 hidden px-5 sm:mt-24 sm:block sm:px-0 max-sm:hidden">
 				<h2 class="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]"><?php esc_html_e( 'Вопросы о продукте', 'lisay-margarita' ); ?></h2>
 				<div class="lisay-faq mt-8 divide-y divide-[color:var(--line)] border-y border-[color:var(--line)]" data-lisay-faq>
 					<?php foreach ( $oracle_faq as $item ) : ?>
