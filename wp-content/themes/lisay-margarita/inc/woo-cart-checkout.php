@@ -150,3 +150,159 @@ add_filter(
 		return $defaults;
 	}
 );
+
+/**
+ * BY regions list (parity with Next BY_REGIONS).
+ *
+ * @return list<string>
+ */
+function lisay_by_regions(): array {
+	return array(
+		'г. Минск',
+		'Брестская область',
+		'Витебская область',
+		'Гомельская область',
+		'Гродненская область',
+		'Минская область',
+		'Могилёвская область',
+	);
+}
+
+/**
+ * @param string $value City.
+ * @param string $country ISO code.
+ */
+function lisay_validate_checkout_city( string $value, string $country ): ?string {
+	$value = trim( $value );
+	if ( $value === '' ) {
+		return 'Заполните поле';
+	}
+	if ( $country === 'BY' ) {
+		if ( mb_strlen( $value ) < 2 ) {
+			return 'Проверьте введенные данные';
+		}
+		if ( ! preg_match( '/^[\p{L}\d\s.\'\-]+$/u', $value ) ) {
+			return 'Проверьте введенные данные';
+		}
+		return null;
+	}
+	return lisay_validate_place_name( $value );
+}
+
+/**
+ * @param string $value Region / state.
+ * @param string $country ISO code.
+ */
+function lisay_validate_checkout_region( string $value, string $country ): ?string {
+	$value = trim( $value );
+	if ( $value === '' ) {
+		return 'Заполните поле';
+	}
+	if ( $country === 'BY' ) {
+		return in_array( $value, lisay_by_regions(), true )
+			? null
+			: 'Выберите область из списка';
+	}
+	return lisay_validate_place_name( $value );
+}
+
+/**
+ * Place name (intl city/region): letters, ≥2, two-letter rule.
+ *
+ * @param string $value Raw.
+ */
+function lisay_validate_place_name( string $value ): ?string {
+	$value = trim( $value );
+	if ( $value === '' ) {
+		return 'Заполните поле';
+	}
+	if ( mb_strlen( $value ) < 2 ) {
+		return 'Проверьте введенные данные';
+	}
+	if ( preg_match( '/[^\p{L}\s\-]/u', $value ) ) {
+		return 'Проверьте введенные данные';
+	}
+	preg_match_all( '/\p{L}/u', $value, $m );
+	$letters = $m[0] ?? array();
+	$count   = count( $letters );
+	if ( $count > 0 && $count < 2 ) {
+		return 'Проверьте введенные данные';
+	}
+	if ( $count === 2 ) {
+		$a     = mb_strtolower( $letters[0] );
+		$b     = mb_strtolower( $letters[1] );
+		$vowel = static function ( string $ch ): bool {
+			return (bool) preg_match( '/[аеёиоуыэюяaeiouy]/u', $ch );
+		};
+		$va    = $vowel( $a );
+		$vb    = $vowel( $b );
+		if ( $a === $b || ( $va && $vb ) || ( ! $va && ! $vb ) ) {
+			return 'Проверьте введенные данные';
+		}
+	}
+	return null;
+}
+
+/**
+ * @param string $value Street line.
+ */
+function lisay_validate_street_address( string $value ): ?string {
+	$value = trim( $value );
+	if ( $value === '' ) {
+		return 'Заполните поле';
+	}
+	if ( mb_strlen( $value ) < 3 ) {
+		return 'Проверьте введенные данные';
+	}
+	return null;
+}
+
+/**
+ * @param string $value Postcode.
+ * @param string $country ISO code.
+ */
+function lisay_validate_checkout_postcode( string $value, string $country ): ?string {
+	$value = trim( $value );
+	if ( $value === '' ) {
+		return 'Заполните поле';
+	}
+	if ( $country === 'BY' ) {
+		return preg_match( '/^2\d{5}$/', $value ) ? null : 'Проверьте введённый индекс';
+	}
+	return mb_strlen( $value ) < 3 ? 'Проверьте введённый индекс' : null;
+}
+
+add_action(
+	'woocommerce_after_checkout_validation',
+	static function ( $data, $errors ): void {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart || ! WC()->cart->needs_shipping() ) {
+			return;
+		}
+		if ( ! $errors instanceof WP_Error ) {
+			return;
+		}
+		$country = isset( $data['billing_country'] ) ? (string) $data['billing_country'] : '';
+		$city    = isset( $data['billing_city'] ) ? (string) $data['billing_city'] : '';
+		$hint    = lisay_validate_checkout_city( $city, $country );
+		if ( $hint !== null ) {
+			$errors->add( 'billing_city', $hint );
+		}
+		$postcode = isset( $data['billing_postcode'] ) ? (string) $data['billing_postcode'] : '';
+		$hint     = lisay_validate_checkout_postcode( $postcode, $country );
+		if ( $hint !== null ) {
+			$errors->add( 'billing_postcode', $hint );
+		}
+		$state = isset( $data['billing_state'] ) ? (string) $data['billing_state'] : '';
+		$hint  = lisay_validate_checkout_region( $state, $country );
+		if ( $hint !== null ) {
+			$errors->add( 'billing_state', $hint );
+		}
+		$street = isset( $data['billing_address_1'] ) ? (string) $data['billing_address_1'] : '';
+		$hint   = lisay_validate_street_address( $street );
+		if ( $hint !== null ) {
+			$errors->add( 'billing_address_1', $hint );
+		}
+	},
+	10,
+	2
+);

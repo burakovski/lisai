@@ -259,6 +259,69 @@ export function formatPostalCode(input: string, country: string): string {
   return digits.slice(0, 12);
 }
 
+/** Населённый пункт / регион (не улица): как контактное «город» — Title Case, ≥2, правило двух букв. */
+export function validatePlaceName(value: string): string | null {
+  const v = value.trim();
+  if (!v) return "Заполните поле";
+  if (v.length < 2) return "Проверьте введенные данные";
+  if (/[^\p{L}\s-]/u.test(v)) return "Проверьте введенные данные";
+
+  const letters = [...v].filter(isLetter);
+  if (letters.length > 0 && letters.length < 2) return "Проверьте введенные данные";
+  if (letters.length === 2) {
+    const a = letters[0].toLocaleLowerCase("ru-RU");
+    const b = letters[1].toLocaleLowerCase("ru-RU");
+    if (a === b) return "Проверьте введенные данные";
+    if (isVowel(a) && isVowel(b)) return "Проверьте введенные данные";
+    if (!isVowel(a) && !isVowel(b)) return "Проверьте введенные данные";
+  }
+  return null;
+}
+
+export function formatCheckoutCity(input: string, country: string): string {
+  if (country === "BY") return input;
+  return formatPersonName(input);
+}
+
+/** BY: подсказки Belpost (г., цифры в названии); иначе — validatePlaceName. */
+export function validateCheckoutCity(value: string, country: string): string | null {
+  const v = value.trim();
+  if (!v) return "Заполните поле";
+  if (country === "BY") {
+    if (v.length < 2) return "Проверьте введенные данные";
+    if (!/^[\p{L}\d\s.'\-]+$/u.test(v)) return "Проверьте введенные данные";
+    return null;
+  }
+  return validatePlaceName(v);
+}
+
+export function validateCheckoutRegion(
+  value: string,
+  country: string,
+): string | null {
+  const v = value.trim();
+  if (!v) return "Заполните поле";
+  if (country === "BY") {
+    return BY_REGIONS.includes(v as (typeof BY_REGIONS)[number])
+      ? null
+      : "Выберите область из списка";
+  }
+  return validatePlaceName(v);
+}
+
+export function formatCheckoutRegion(input: string, country: string): string {
+  if (country === "BY") return input;
+  return formatPersonName(input);
+}
+
+/** Улица, дом: цифры и знаки допустимы; без Title Case. */
+export function validateStreetAddress(value: string): string | null {
+  const v = value.trim();
+  if (!v) return "Заполните поле";
+  if (v.length < 3) return "Проверьте введенные данные";
+  return null;
+}
+
 export function validatePostalCode(
   value: string,
   country: string,

@@ -18,13 +18,18 @@ import { useCart } from "@/lib/cart";
 import {
   BY_REGIONS,
   COUNTRIES,
+  formatCheckoutCity,
+  formatCheckoutRegion,
   formatEmail,
   formatPersonName,
   formatPostalCode,
+  validateCheckoutCity,
+  validateCheckoutRegion,
   validateEmail,
   validatePersonName,
   validatePhone,
   validatePostalCode,
+  validateStreetAddress,
 } from "@/lib/checkout-validation";
 
 const fieldClass =
@@ -340,9 +345,12 @@ export default function CheckoutPage() {
       if (!next.country) nextErrors.country = "Заполните поле";
       const postal = validatePostalCode(next.postalCode, next.country);
       if (postal) nextErrors.postalCode = postal;
-      if (!next.region.trim()) nextErrors.region = "Заполните поле";
-      if (!next.city.trim()) nextErrors.city = "Заполните поле";
-      if (!next.address.trim()) nextErrors.address = "Заполните поле";
+      const region = validateCheckoutRegion(next.region, next.country);
+      if (region) nextErrors.region = region;
+      const city = validateCheckoutCity(next.city, next.country);
+      if (city) nextErrors.city = city;
+      const address = validateStreetAddress(next.address);
+      if (address) nextErrors.address = address;
     }
 
     return nextErrors;
@@ -765,12 +773,21 @@ export default function CheckoutPage() {
                       value={form.city}
                       onChange={(raw) => {
                         setField("city", raw);
-                        if (raw.trim()) {
-                          setErrors((prev) => ({ ...prev, city: undefined }));
-                        }
+                        setErrors((prev) => ({
+                          ...prev,
+                          city:
+                            validateCheckoutCity(raw, "BY") ?? undefined,
+                        }));
                       }}
                       onPick={applyPostalPick}
-                      onBlur={() => markTouched("city")}
+                      onBlur={() => {
+                        markTouched("city");
+                        setErrors((prev) => ({
+                          ...prev,
+                          city:
+                            validateCheckoutCity(form.city, "BY") ?? undefined,
+                        }));
+                      }}
                     />
                   ) : (
                     <input
@@ -781,10 +798,18 @@ export default function CheckoutPage() {
                         showError("city") ? fieldErrorClass : fieldClass
                       }
                       value={form.city}
-                      onChange={(e) => setField("city", e.target.value)}
-                      onInput={(e) =>
-                        setField("city", (e.target as HTMLInputElement).value)
-                      }
+                      onChange={(e) => {
+                        const v = formatCheckoutCity(
+                          e.target.value,
+                          form.country,
+                        );
+                        setField("city", v);
+                        setErrors((prev) => ({
+                          ...prev,
+                          city:
+                            validateCheckoutCity(v, form.country) ?? undefined,
+                        }));
+                      }}
                       onBlur={() => markTouched("city")}
                     />
                   )}
@@ -867,7 +892,11 @@ export default function CheckoutPage() {
                       placeholder="Выберите область"
                       onChange={(value) => {
                         setField("region", value);
-                        setErrors((prev) => ({ ...prev, region: undefined }));
+                        setErrors((prev) => ({
+                          ...prev,
+                          region:
+                            validateCheckoutRegion(value, "BY") ?? undefined,
+                        }));
                         markTouched("region");
                       }}
                     />
@@ -880,10 +909,18 @@ export default function CheckoutPage() {
                         showError("region") ? fieldErrorClass : fieldClass
                       }
                       value={form.region}
-                      onChange={(e) => setField("region", e.target.value)}
-                      onInput={(e) =>
-                        setField("region", (e.target as HTMLInputElement).value)
-                      }
+                      onChange={(e) => {
+                        const v = formatCheckoutRegion(
+                          e.target.value,
+                          form.country,
+                        );
+                        setField("region", v);
+                        setErrors((prev) => ({
+                          ...prev,
+                          region:
+                            validateCheckoutRegion(v, form.country) ?? undefined,
+                        }));
+                      }}
                       onBlur={() => markTouched("region")}
                     />
                   )}
@@ -904,13 +941,14 @@ export default function CheckoutPage() {
                         showError("address") ? fieldErrorClass : fieldClass
                       }
                       value={form.address}
-                      onChange={(e) => setField("address", e.target.value)}
-                      onInput={(e) =>
-                        setField(
-                          "address",
-                          (e.target as HTMLInputElement).value,
-                        )
-                      }
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setField("address", v);
+                        setErrors((prev) => ({
+                          ...prev,
+                          address: validateStreetAddress(v) ?? undefined,
+                        }));
+                      }}
                       onBlur={() => markTouched("address")}
                     />
                     {showError("address") && (

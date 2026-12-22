@@ -16,25 +16,6 @@
 
   const phoneDigits = (value) => value.replace(/\D/g, "");
 
-  const matchPhoneDial = (phone) => {
-    const digits = phoneDigits(phone);
-    const sorted = [...PHONE_DIALS].sort(
-      (a, b) => phoneDigits(b.code).length - phoneDigits(a.code).length,
-    );
-    return (
-      sorted.find((d) => digits.startsWith(phoneDigits(d.code))) ??
-      sorted.find((d) => phone.startsWith(d.code)) ??
-      PHONE_DIALS[0]
-    );
-  };
-
-  const getNationalDigits = (value, dialCode) => {
-    const all = phoneDigits(value);
-    const dial = phoneDigits(dialCode);
-    if (all.startsWith(dial)) return all.slice(dial.length);
-    return all;
-  };
-
   const formatInternationalPhone = (dialCode, nationalRaw) => {
     const dial = PHONE_DIALS.find((d) => d.code === dialCode) ?? PHONE_DIALS[0];
     const n = phoneDigits(nationalRaw).slice(0, dial.nationalLength);
@@ -70,10 +51,74 @@
     return n ? `${dial.code} ${n}` : dial.code;
   };
 
-  const normalizePhoneInput = (raw, dialCode) => {
-    const dial = PHONE_DIALS.find((d) => d.code === dialCode) ?? PHONE_DIALS[0];
-    const national = getNationalDigits(raw, dial.code).slice(0, dial.nationalLength);
-    return formatInternationalPhone(dial.code, national);
+  const formatContactPhoneFromDigits = (digits) => {
+    const d = phoneDigits(digits);
+    if (!d) return "+";
+
+    const sorted = [...PHONE_DIALS].sort(
+      (a, b) => phoneDigits(b.code).length - phoneDigits(a.code).length,
+    );
+    for (const dial of sorted) {
+      const dc = phoneDigits(dial.code);
+      if (d === dc || d.startsWith(dc)) {
+        return formatInternationalPhone(dial.code, d.slice(dc.length));
+      }
+      if (dc.startsWith(d) && d.length < dc.length) return `+${d}`;
+    }
+    return `+${d}`;
+  };
+
+  const contactPhoneResolvedDialDigitLength = (digits) => {
+    const d = phoneDigits(digits);
+    if (!d) return 0;
+    const sorted = [...PHONE_DIALS].sort(
+      (a, b) => phoneDigits(b.code).length - phoneDigits(a.code).length,
+    );
+    for (const dial of sorted) {
+      const dc = phoneDigits(dial.code);
+      if (d === dc || d.startsWith(dc)) return dc.length;
+      if (dc.startsWith(d)) return d.length;
+    }
+    return 1;
+  };
+
+  const maxContactPhoneDigitLength = (digits) => {
+    const d = phoneDigits(digits);
+    const sorted = [...PHONE_DIALS].sort(
+      (a, b) => phoneDigits(b.code).length - phoneDigits(a.code).length,
+    );
+    for (const dial of sorted) {
+      const dc = phoneDigits(dial.code);
+      if (d.startsWith(dc)) return dc.length + dial.nationalLength;
+    }
+    return 15;
+  };
+
+  const caretAfterContactPhoneDigits = (formatted, digitCount) => {
+    const s = String(formatted || "");
+    const total = phoneDigits(s).length;
+    if (digitCount >= total) return s.length;
+    if (digitCount <= 0) return s.startsWith("+") ? 1 : 0;
+    let seen = 0;
+    for (let i = 0; i < s.length; i += 1) {
+      if (/\d/.test(s[i])) {
+        seen += 1;
+        if (seen >= digitCount) return i + 1;
+      }
+    }
+    return s.length;
+  };
+
+  const matchPhoneDial = (phone) => {
+    const digits = phoneDigits(phone);
+    const sorted = [...PHONE_DIALS].sort(
+      (a, b) => phoneDigits(b.code).length - phoneDigits(a.code).length,
+    );
+    return (
+      sorted.find((d) => digits.startsWith(phoneDigits(d.code))) ??
+      sorted.find((d) => phone.startsWith(d.code)) ??
+      PHONE_DIALS[0]
+    );
   };
 
   const RU_LAYOUT_TO_EN = {
@@ -114,23 +159,10 @@
     return out;
   };
 
-  const detectMode = (raw) => {
-    const v = raw.trim();
-    if (!v) return "empty";
-    if (v.startsWith("+")) return "phone";
-    if (v.includes("@")) return "email";
-    if (/[a-z]/.test(v)) return "email";
-    return "ambiguous";
-  };
-
-  const formatInput = (raw) => {
+  const formatEmailInput = (raw) => {
     const mapped = formatContactKeystrokes(raw);
     const trimmed = mapped.trimStart();
     if (!trimmed) return "";
-    if (trimmed.startsWith("+") || detectMode(mapped) === "phone") {
-      const dial = matchPhoneDial(trimmed.startsWith("+") ? mapped : `+${phoneDigits(mapped)}`);
-      return normalizePhoneInput(mapped, dial.code);
-    }
     if (trimmed.includes("@") || /[a-z@]/.test(trimmed)) {
       return formatEmailLoose(mapped);
     }
@@ -139,6 +171,13 @@
 
   const isEmail = (value) =>
     /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(value.trim());
+
+  const getNationalDigits = (value, dialCode) => {
+    const all = phoneDigits(value);
+    const dial = phoneDigits(dialCode);
+    if (all.startsWith(dial)) return all.slice(dial.length);
+    return all;
+  };
 
   const validatePhoneValue = (value, allowIncomplete) => {
     const dial = matchPhoneDial(value);
@@ -162,7 +201,7 @@
 
   const validate = (value, { required = true, allowIncomplete = false } = {}) => {
     const v = value.trim();
-    if (!v) return required ? "Заполните поле" : null;
+    if (!v || v === "+") return required ? "Заполните поле" : null;
 
     if (v.startsWith("+")) {
       return validatePhoneValue(v, allowIncomplete) ? null : INPUT_ERROR;
@@ -194,26 +233,194 @@
     input.classList.toggle("lisay-contact-input--invalid", Boolean(message));
   };
 
-  const onInput = (event) => {
-    const input = event.target;
-    const start = input.selectionStart ?? input.value.length;
-    const before = input.value;
-    const next = formatInput(before);
-    if (next !== before) {
-      input.value = next;
-      const delta = next.length - before.length;
-      const pos = Math.max(0, start + delta);
-      input.setSelectionRange(pos, pos);
-    }
-    if (detectMode(input.value) !== "empty") {
-      showFieldError(input, null);
-    }
-  };
+  const bindInput = (input) => {
+    let phoneMode = false;
+    let phoneDigitBuf = "";
 
-  const onBlur = (event) => {
-    const input = event.target;
-    const err = validate(input.value, { required: input.required, allowIncomplete: false });
-    showFieldError(input, err);
+    const renderPhone = (digits, caretDigits) => {
+      phoneDigitBuf = phoneDigits(digits);
+      phoneMode = true;
+      const formatted = formatContactPhoneFromDigits(phoneDigitBuf);
+      input.value = formatted;
+      input.setAttribute("inputmode", "tel");
+      const want =
+        caretDigits == null
+          ? phoneDigitBuf.length
+          : Math.max(0, Math.min(caretDigits, phoneDigitBuf.length));
+      const pos = caretAfterContactPhoneDigits(formatted, want);
+      try {
+        input.setSelectionRange(pos, pos);
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const clearToEmail = () => {
+      phoneMode = false;
+      phoneDigitBuf = "";
+      input.value = "";
+      input.setAttribute("inputmode", "email");
+      showFieldError(input, null);
+    };
+
+    const toPlusOnly = () => {
+      phoneDigitBuf = "";
+      phoneMode = true;
+      input.value = "+";
+      try {
+        input.setSelectionRange(1, 1);
+      } catch {
+        /* ignore */
+      }
+    };
+
+    const syncPhoneFromRaw = (raw, caret) => {
+      const d = phoneDigits(raw);
+      if (!d && String(raw).includes("+")) {
+        toPlusOnly();
+        return;
+      }
+      if (!d) {
+        clearToEmail();
+        return;
+      }
+      const trimmed = d.slice(0, maxContactPhoneDigitLength(d));
+      const caretDigits =
+        caret == null ? trimmed.length : Math.min(trimmed.length, phoneDigits(String(raw).slice(0, caret)).length);
+      renderPhone(trimmed, caretDigits);
+    };
+
+    const phoneEdit = (e) => {
+      const v = input.value;
+      const start = input.selectionStart ?? 0;
+      const end = input.selectionEnd ?? 0;
+      const all = phoneDigitBuf || phoneDigits(v);
+      const leftDigits = phoneDigits(v.slice(0, start));
+      const rightDigits = phoneDigits(v.slice(end));
+      const dialLen = contactPhoneResolvedDialDigitLength(all);
+
+      if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault();
+        if (
+          all.length === 0 ||
+          (start === 0 && end >= v.length) ||
+          (e.key === "Backspace" && start === end && leftDigits.length === 0)
+        ) {
+          clearToEmail();
+          return;
+        }
+        if (
+          e.key === "Backspace" &&
+          start === end &&
+          leftDigits.length <= dialLen &&
+          all.length <= dialLen
+        ) {
+          const removeAt = leftDigits.length - 1;
+          if (removeAt < 0) {
+            toPlusOnly();
+            return;
+          }
+          const next = all.slice(0, removeAt) + all.slice(removeAt + 1);
+          if (!phoneDigits(next)) {
+            toPlusOnly();
+            return;
+          }
+          renderPhone(next, phoneDigits(next).length);
+          return;
+        }
+
+        let next;
+        let caretDigits;
+        if (start !== end) {
+          next = leftDigits + rightDigits;
+          caretDigits = leftDigits.length;
+        } else if (e.key === "Backspace") {
+          const removeAt = leftDigits.length - 1;
+          if (removeAt < 0) {
+            toPlusOnly();
+            return;
+          }
+          next = all.slice(0, removeAt) + all.slice(removeAt + 1);
+          caretDigits = removeAt;
+        } else {
+          if (leftDigits.length >= all.length) return;
+          const removeAt = leftDigits.length;
+          next = all.slice(0, removeAt) + all.slice(removeAt + 1);
+          caretDigits = leftDigits.length;
+        }
+        if (!phoneDigits(next)) {
+          toPlusOnly();
+          return;
+        }
+        renderPhone(next, caretDigits);
+        return;
+      }
+
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        const maxLen = maxContactPhoneDigitLength(all || e.key);
+        let next = leftDigits + e.key + rightDigits;
+        next = phoneDigits(next).slice(0, maxLen);
+        renderPhone(next, leftDigits.length + 1);
+      }
+    };
+
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+
+      if (!phoneMode && !input.value.startsWith("+") && (e.key === "+" || (e.code === "Equal" && e.shiftKey))) {
+        e.preventDefault();
+        toPlusOnly();
+        showFieldError(input, null);
+        return;
+      }
+
+      if (phoneMode || input.value.startsWith("+")) {
+        if (e.key === "Backspace" || e.key === "Delete" || (e.key >= "0" && e.key <= "9")) {
+          phoneEdit(e);
+        }
+        return;
+      }
+
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key.length !== 1) return;
+      const mapped = RU_LAYOUT_TO_EN[e.key] ?? RU_LAYOUT_TO_EN[e.key.toLowerCase()];
+      if (!mapped || mapped.length !== 1) return;
+      e.preventDefault();
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      const next = formatEmailInput(
+        input.value.slice(0, start) + mapped.toLowerCase() + input.value.slice(end),
+      );
+      input.value = next;
+      try {
+        input.setSelectionRange(Math.min(start + 1, next.length), Math.min(start + 1, next.length));
+      } catch {
+        /* ignore */
+      }
+    });
+
+    input.addEventListener("input", () => {
+      if (phoneMode || input.value.startsWith("+")) {
+        syncPhoneFromRaw(input.value, input.selectionStart);
+        return;
+      }
+      const next = formatEmailInput(input.value);
+      if (next !== input.value) input.value = next;
+      showFieldError(input, null);
+    });
+
+    input.addEventListener("paste", (e) => {
+      const text = e.clipboardData?.getData("text") ?? "";
+      if (!text.startsWith("+") && !phoneMode) return;
+      e.preventDefault();
+      syncPhoneFromRaw(text, null);
+    });
+
+    input.addEventListener("blur", () => {
+      const err = validate(input.value, { required: input.required, allowIncomplete: false });
+      showFieldError(input, err);
+    });
   };
 
   window.lisayInitContactEmailOrPhone = (root) => {
@@ -221,8 +428,7 @@
     root.querySelectorAll("[data-lisay-email-or-phone]").forEach((input) => {
       if (input.dataset.lisayEmailOrPhoneBound) return;
       input.dataset.lisayEmailOrPhoneBound = "1";
-      input.addEventListener("input", onInput);
-      input.addEventListener("blur", onBlur);
+      bindInput(input);
     });
   };
 

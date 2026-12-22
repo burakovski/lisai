@@ -102,6 +102,12 @@ export const contactFormVariants: Record<ContactVariantId, ContactVariant> = {
   },
 };
 
+export const contactFormSuccess = {
+  title: "Спасибо за обращение",
+  text: "Свяжемся с вами в ближайшее время",
+  homeLabel: "На главную",
+} as const;
+
 export const contactCards: {
   variant: ContactVariantId;
   title: string;

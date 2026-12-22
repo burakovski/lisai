@@ -160,8 +160,11 @@ function lisay_contact_form_client_config(): array {
 		'consentUrl'  => lisay_page_url( 'consent', '/consent/' ),
 		'privacyUrl'  => lisay_page_url( 'privacy', '/privacy/' ),
 		'success'     => array(
-			'title' => 'Сообщение отправлено',
-			'text'  => 'Спасибо! Маргарита получила ваше обращение и ответит на указанный email.',
+			'title'     => 'Спасибо за обращение',
+			'text'      => 'Свяжемся с вами в ближайшее время',
+			'homeLabel' => __( 'На главную', 'lisay-margarita' ),
+			'homeUrl'   => home_url( '/' ),
+			'iconUrl'   => lisay_public_url( 'icons/order-success.svg' ),
 		),
 		'errors'      => array(
 			'generic'  => 'Не удалось отправить. Попробуйте позже или напишите на hello@marharytalisai.org.',

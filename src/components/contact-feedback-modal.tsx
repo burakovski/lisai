@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ContactEmailOrPhoneField } from "@/components/contact-email-or-phone-field";
 import {
+  contactFormSuccess,
   contactFormVariants,
   type ContactField,
   type ContactVariantId,
@@ -230,34 +233,44 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
         onClick={close}
       />
       <div className="relative z-[1] max-h-[92svh] w-full max-w-lg overflow-y-auto border border-[color:var(--line)] bg-white px-6 py-8 sm:rounded-md sm:px-8 sm:py-10">
-        <button
-          type="button"
-          className="absolute right-3 top-3 grid h-11 w-11 place-items-center text-2xl leading-none text-[color:var(--ink)]"
-          aria-label="Закрыть"
-          onClick={close}
-        >
-          ×
-        </button>
+        {!success ? (
+          <button
+            type="button"
+            className="absolute right-3 top-3 grid h-11 w-11 place-items-center text-2xl leading-none text-[color:var(--ink)]"
+            aria-label="Закрыть"
+            onClick={close}
+          >
+            ×
+          </button>
+        ) : null}
 
         {success ? (
-          <div>
-            <p
+          <div className="text-center">
+            <Image
+              src="/icons/order-success.svg"
+              alt=""
+              width={120}
+              height={225}
+              className="mx-auto h-36 w-auto md:h-44"
+            />
+            <h2
               id="contact-modal-title"
-              className="text-[clamp(1.5rem,3vw,1.85rem)] font-semibold uppercase tracking-tight text-[color:var(--ink)]"
-              style={{ fontFamily: "var(--font-display), Arial, sans-serif" }}
+              className="type-title mt-8 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-[color:var(--ink)]"
             >
-              Сообщение отправлено
+              {contactFormSuccess.title}
+            </h2>
+            <p className="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+              {contactFormSuccess.text}
             </p>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
-              Спасибо! Маргарита получила ваше обращение и ответит на указанный email.
-            </p>
-            <button
-              type="button"
-              className="ripple-rect ripple-rect--outline-paper type-nav mt-8 inline-flex w-full items-center justify-center border border-[color:var(--line)] bg-white px-6 py-3.5 text-[color:var(--ink)] sm:w-auto"
+            <Link
+              href="/"
+              className="ripple-rect type-nav mt-10 inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-transparent px-7 py-3.5 text-[color:var(--ink)] sm:w-auto"
               onClick={close}
             >
-              <span className="relative z-[1]">Закрыть</span>
-            </button>
+              <span className="relative z-[1] whitespace-nowrap">
+                {contactFormSuccess.homeLabel}
+              </span>
+            </Link>
           </div>
         ) : (
           <form

@@ -113,17 +113,22 @@
     if (!dialog) return;
     const panel = dialog.querySelector("[data-lisay-contact-panel]");
     if (!panel) return;
+    const iconUrl = config.success?.iconUrl ?? "";
+    const homeUrl = config.success?.homeUrl ?? "/";
+    const homeLabel = config.success?.homeLabel ?? "На главную";
+    dialog.querySelector("[data-lisay-contact-close-icon]")?.remove();
     panel.innerHTML = `
-      <div class="lisay-contact-success">
-        <p class="lisay-contact-modal-title">${esc(config.success?.title ?? "Готово")}</p>
-        <p class="lisay-contact-modal-desc">${esc(config.success?.text ?? "")}</p>
-        <button type="button" class="ripple-rect ripple-rect--outline-paper type-nav mt-8 inline-flex w-full items-center justify-center border border-[color:var(--line)] bg-white px-6 py-3.5 text-[color:var(--ink)] sm:w-auto" data-lisay-contact-close>
-          <span class="relative z-[1]">Закрыть</span>
-        </button>
+      <div class="lisay-contact-success text-center">
+        ${iconUrl ? `<img src="${esc(iconUrl)}" alt="" width="120" height="225" class="mx-auto h-36 w-auto md:h-44" />` : ""}
+        <h2 class="type-title mt-8 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-[color:var(--ink)]">${esc(config.success?.title ?? "Готово")}</h2>
+        <p class="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">${esc(config.success?.text ?? "")}</p>
+        <a href="${esc(homeUrl)}" class="ripple-rect type-nav mt-10 inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-transparent px-7 py-3.5 text-[color:var(--ink)] sm:w-auto" data-lisay-contact-home>
+          <span class="relative z-[1] whitespace-nowrap">${esc(homeLabel)}</span>
+        </a>
       </div>
     `;
-    panel.querySelector("[data-lisay-contact-close]")?.addEventListener("click", close);
-    dialog.querySelector("[data-lisay-contact-close-icon]")?.focus();
+    panel.querySelector("[data-lisay-contact-home]")?.addEventListener("click", close);
+    panel.querySelector("[data-lisay-contact-home]")?.focus();
   };
 
   const renderForm = () => {

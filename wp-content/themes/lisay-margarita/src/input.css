@@ -137,6 +137,10 @@ body {
     @apply mt-3 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem];
   }
 
+  .lisay-contact-success {
+    @apply pb-2;
+  }
+
   .lisay-contact-fields {
     @apply mt-6 flex flex-col gap-5;
   }

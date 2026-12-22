@@ -4,11 +4,11 @@ import {
   formatInternationalPhone,
   getNationalDigits,
   matchPhoneDial,
-  normalizePhoneInput,
   phoneDigits,
   validateEmail,
   validatePhone,
 } from "@/lib/checkout-validation";
+import { formatContactPhoneFromDigits } from "@/lib/contact-phone-mask";
 
 export const CONTACT_INPUT_ERROR = "Проверьте введенные данные";
 
@@ -29,9 +29,12 @@ export function formatContactEmailOrPhoneInput(raw: string): string {
   const trimmed = mapped.trimStart();
   if (!trimmed) return "";
 
-  if (trimmed.startsWith("+") || detectContactInputMode(mapped) === "phone") {
-    const dial = matchPhoneDial(trimmed.startsWith("+") ? mapped : `+${phoneDigits(mapped)}`);
-    return normalizePhoneInput(mapped, dial.code);
+  if (trimmed.startsWith("+")) {
+    return formatContactPhoneFromDigits(phoneDigits(mapped));
+  }
+  if (detectContactInputMode(mapped) === "phone") {
+    const dial = matchPhoneDial(`+${phoneDigits(mapped)}`);
+    return formatInternationalPhone(dial.code, getNationalDigits(mapped, dial.code));
   }
 
   if (trimmed.includes("@") || /[a-z@]/.test(trimmed)) {
@@ -62,7 +65,7 @@ export function validateContactEmailOrPhone(
 ): string | null {
   const required = opts?.required ?? true;
   const v = value.trim();
-  if (!v) return required ? "Заполните поле" : null;
+  if (!v || v === "+") return required ? "Заполните поле" : null;
 
   if (v.startsWith("+")) {
     return validatePhone(v, undefined, { allowIncomplete: opts?.allowIncomplete });
