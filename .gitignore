@@ -22,6 +22,8 @@ wp-content/themes/lisay-margarita/node_modules
 /build
 
 # misc
+lisay-margarita-claude-review-*/
+*.zip
 .DS_Store
 *.pem
 

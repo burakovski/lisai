@@ -59,11 +59,10 @@ export async function POST(request: Request) {
   const to = site.email;
   const subject = contactFormVariants[variant].emailSubject;
   const text = formatContactEmailBody(variant, payload);
+  const emailOrPhone = fields.email_or_phone?.trim() ?? "";
   const replyTo =
-    payload.email?.trim() ||
-    (payload.email_or_phone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email_or_phone.trim())
-      ? payload.email_or_phone.trim()
-      : undefined);
+    fields.email?.trim() ||
+    (emailOrPhone && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailOrPhone) ? emailOrPhone : undefined);
 
   if (process.env.CONTACT_FORM_WEBHOOK_URL) {
     try {
