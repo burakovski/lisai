@@ -13,6 +13,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
+  "media-src 'self'",
   "connect-src 'self'",
   "frame-ancestors 'self'",
   "object-src 'none'",
@@ -42,10 +43,21 @@ const securityHeaders = [
   },
 ];
 
+const reviewAssetCache = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=31536000, immutable",
+  },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [
+      {
+        source: "/reviews/:path*",
+        headers: [...securityHeaders, ...reviewAssetCache],
+      },
       {
         source: "/:path*",
         headers: securityHeaders,
