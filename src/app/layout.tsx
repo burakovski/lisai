@@ -31,13 +31,43 @@ const serif = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
+const metadataBaseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : site.url);
+
+const defaultTitle = `${site.name} — ${site.tagline}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(metadataBaseUrl),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: defaultTitle,
     template: `%s · ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    url: "/",
+    siteName: site.name,
+    title: defaultTitle,
+    description: site.ogDescription,
+    images: [
+      {
+        url: site.ogImage,
+        width: 1600,
+        height: 907,
+        alt: defaultTitle,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: site.ogDescription,
+    images: [site.ogImage],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },

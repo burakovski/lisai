@@ -5,6 +5,9 @@ export const site = {
   tagline: "Возвращение к источнику любви",
   description:
     "Помощь людям ощутить состояние любви и возвращение к источнику — без ума, с настоящей глубиной.",
+  ogDescription:
+    "«Ты можешь не быть собой, но ты не можешь избежать этого навсегда.»",
+  ogImage: "/og.png",
   url: "https://marharytalisai.org",
   contactName: "Ирина",
   telegram: "https://t.me/lisai_marharyta",
