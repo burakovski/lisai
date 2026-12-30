@@ -9,8 +9,6 @@ const CYCLE_MS = 900;
 /** Start cycling when the block covers ≥⅓ of the viewport height */
 const VIEWPORT_HEIGHT_FRACTION = 1 / 3;
 const IO_THRESHOLDS = [0, 0.1, 0.2, 0.33, 0.5, 0.66, 0.75, 1] as const;
-const TOUCH_MQ = "(max-width: 1023px)";
-
 /** First = default idle photo */
 const MISSION_PHOTOS = [
   "/images/mission/01.png",
@@ -27,14 +25,12 @@ type MissionHoverProps = {
 
 export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   const [index, setIndex] = useState(0);
-  /** Defer loading cycle frames until first hover / in-view cycle */
+  /** Defer loading cycle frames until the block is in view */
   const [armed, setArmed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const viewReadyRef = useRef(false);
   const blockRef = useRef<HTMLDivElement>(null);
-  const mobilePhotoRef = useRef<HTMLDivElement>(null);
-  const desktopPhotoRef = useRef<HTMLDivElement>(null);
 
   const stop = useCallback(() => {
     if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
@@ -71,7 +67,6 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   );
 
   useEffect(() => {
-    const mq = window.matchMedia(TOUCH_MQ);
     const el = blockRef.current;
     if (!el) return;
 
@@ -86,12 +81,8 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
     const sync = (entry: IntersectionObserverEntry) => {
       const enough = enoughInView(entry);
       viewReadyRef.current = enough;
-      if (mq.matches) {
-        if (enough) start();
-        else stop();
-        return;
-      }
-      if (!enough) stop();
+      if (enough) start();
+      else stop();
     };
 
     const io = new IntersectionObserver(
@@ -102,19 +93,8 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
     );
     io.observe(el);
 
-    const onMq = () => {
-      if (!mq.matches) {
-        stop();
-        return;
-      }
-      if (viewReadyRef.current) start();
-      else stop();
-    };
-    mq.addEventListener("change", onMq);
-
     return () => {
       io.disconnect();
-      mq.removeEventListener("change", onMq);
     };
   }, [start, stop]);
 
@@ -124,11 +104,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
         <SectionEyebrow>{missionTitle}</SectionEyebrow>
       </div>
 
-      <h3
-        className="type-display relative z-[2] grid w-full max-w-none grid-cols-[1fr_auto_1fr] items-baseline gap-y-[0.02em] text-[clamp(2.75rem,12vw,7.5rem)] text-[color:var(--ink)] md:max-w-[18ch] md:grid-cols-1 md:pt-10 md:text-[clamp(2.75rem,9vw,7.5rem)]"
-        onPointerEnter={start}
-        onPointerLeave={stop}
-      >
+      <h3 className="type-display relative z-[2] grid w-full max-w-none grid-cols-[1fr_auto_1fr] items-baseline gap-y-[0.02em] text-[clamp(2.75rem,12vw,7.5rem)] text-[color:var(--ink)] md:max-w-[18ch] md:grid-cols-1 md:pt-10 md:text-[clamp(2.75rem,9vw,7.5rem)]">
         <span className="col-span-3 justify-self-start md:col-span-1">
           сделать
         </span>
@@ -141,12 +117,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
       </h3>
 
       {/* Mobile: photo directly under title, same width as about image */}
-      <div
-        ref={mobilePhotoRef}
-        className="relative z-0 mt-8 aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-[color:var(--ink)] md:hidden"
-        onPointerEnter={start}
-        onPointerLeave={stop}
-      >
+      <div className="relative z-0 mt-8 aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-[color:var(--ink)] md:hidden">
         {MISSION_PHOTOS.map((photo, i) => {
           if (!armed && i !== 0) return null;
           return (
@@ -168,12 +139,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
 
       <div className="mt-10 grid items-start gap-10 md:mt-0 md:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] md:gap-10 lg:gap-14">
         <div className="relative z-0 hidden md:block md:-mt-[2.25rem] lg:-mt-[2.75rem]">
-          <div
-            ref={desktopPhotoRef}
-            className="relative aspect-[3/4] w-full max-w-[340px] overflow-hidden bg-[color:var(--ink)]"
-            onPointerEnter={start}
-            onPointerLeave={stop}
-          >
+          <div className="relative aspect-[3/4] w-full max-w-[340px] overflow-hidden bg-[color:var(--ink)]">
             {MISSION_PHOTOS.map((photo, i) => {
               if (!armed && i !== 0) return null;
               return (

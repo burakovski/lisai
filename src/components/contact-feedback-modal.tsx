@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ContactEmailOrPhoneField } from "@/components/contact-email-or-phone-field";
 import {
   contactFormSuccess,
@@ -119,6 +120,11 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   const close = useCallback(() => {
     setErrors({});
@@ -129,16 +135,56 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
 
   useEffect(() => {
     if (!config) return;
-    document.body.style.overflow = "hidden";
+
+    const scrollY = window.scrollY;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    const body = document.body;
+    const prev = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      paddingRight: body.style.paddingRight,
+    };
+
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) {
+      body.style.paddingRight = `${scrollbar}px`;
+      document.documentElement.style.setProperty(
+        "--scroll-lock-pad",
+        `${scrollbar}px`,
+      );
+    }
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
-    const first = formRef.current?.querySelector<HTMLElement>("input, textarea");
-    first?.focus();
+
+    const focusId = requestAnimationFrame(() => {
+      const first = formRef.current?.querySelector<HTMLElement>("input, textarea");
+      first?.focus({ preventScroll: true });
+    });
+
     return () => {
-      document.body.style.overflow = "";
+      cancelAnimationFrame(focusId);
       window.removeEventListener("keydown", onKey);
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.left = prev.left;
+      body.style.right = prev.right;
+      body.style.width = prev.width;
+      body.style.overflow = prev.overflow;
+      body.style.paddingRight = prev.paddingRight;
+      document.documentElement.style.setProperty("--scroll-lock-pad", "0px");
+      window.scrollTo({ top: scrollY, left: 0, behavior: "auto" });
     };
   }, [config, close]);
 
@@ -219,7 +265,7 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
     }
   };
 
-  return (
+  const dialog = (
     <div
       className="fixed inset-0 z-[110] flex items-end justify-center p-0 sm:items-center sm:p-6"
       role="dialog"
@@ -375,4 +421,6 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
       </div>
     </div>
   );
+
+  return portalReady ? createPortal(dialog, document.body) : null;
 }

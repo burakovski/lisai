@@ -55,7 +55,7 @@ export function HomeOracle() {
               {oracle.leftParagraphs.map((p) => (
                 <p
                   key={p}
-                  className="type-body text-white/85 md:text-[1.15rem]"
+                  className="type-body text-white/85 [text-indent:2.7em] md:text-[1.15rem]"
                 >
                   {loveAccent(p)}
                 </p>
@@ -69,8 +69,8 @@ export function HomeOracle() {
                 <div
                   key={i}
                   className={[
-                    "relative isolate flex min-h-[200px] w-full items-center justify-center overflow-hidden border border-white/20 bg-[#A77479] px-8 py-9 md:min-h-[220px] md:px-10 md:py-10 lg:min-h-[240px] lg:py-11",
-                    i === 1 && "lg:translate-x-[8%]",
+                    "relative isolate flex w-fit min-h-[200px] max-w-[min(100%,32rem)] items-center justify-center self-start overflow-hidden border border-white/20 bg-[#A77479] px-9 py-9 md:min-h-[220px] md:px-10 md:py-10 lg:min-h-[240px] lg:max-w-[min(100%,36rem)] lg:px-11 lg:py-11",
+                    i === 1 && "lg:ml-auto lg:translate-x-[8%]",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -79,7 +79,7 @@ export function HomeOracle() {
                     className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full border border-white/10"
                     aria-hidden
                   />
-                  <div className="w-full max-w-[26rem] space-y-5 text-left">
+                  <div className="w-full space-y-5 text-left">
                     {card.text.split("\n\n").map((para) => (
                       <p
                         key={para.slice(0, 24)}

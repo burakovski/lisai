@@ -554,3 +554,7 @@ html[data-cookie-banner="open"] .product-buy-bar {
     animation: none !important;
   }
 }
+
+p.type-lead {
+  text-indent: 2.7em;
+}

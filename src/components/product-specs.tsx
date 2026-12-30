@@ -28,19 +28,33 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
       }
 
       const header = aside.querySelector(":scope > .shrink-0");
-      const headerBottom =
-        header?.getBoundingClientRect().bottom ?? aside.getBoundingClientRect().top;
-      const available = window.innerHeight - headerBottom - 24;
+      const headerH =
+        header instanceof HTMLElement ? header.offsetHeight : 0;
+      const slot = root.parentElement;
+      const slotPad =
+        slot instanceof HTMLElement
+          ? Number.parseFloat(getComputedStyle(slot).paddingTop) || 0
+          : 0;
+      // Stable budget: sticky top (7rem) + buy block, not live layout while panels open.
+      const stickyTopPx =
+        Number.parseFloat(getComputedStyle(document.documentElement).fontSize) *
+        7;
+      const available =
+        window.innerHeight - stickyTopPx - headerH - slotPad - 24;
 
       if (available <= 0) {
         setCollapse(false);
         return;
       }
 
-      const next = measure.scrollHeight > available + 1;
+      const overflow = measure.scrollHeight - available;
       setCollapse((prev) => {
-        if (next && !prev) setOpen(0);
-        return next;
+        if (overflow > 32) {
+          if (!prev) setOpen(0);
+          return true;
+        }
+        if (overflow < -48) return false;
+        return prev;
       });
     };
 
@@ -48,17 +62,12 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
     const ro = new ResizeObserver(check);
     ro.observe(measure);
     const aside = root.closest("aside");
-    if (aside) {
-      ro.observe(aside);
-      const header = aside.querySelector(":scope > .shrink-0");
-      if (header) ro.observe(header);
-    }
+    const header = aside?.querySelector(":scope > .shrink-0");
+    if (header instanceof HTMLElement) ro.observe(header);
     window.addEventListener("resize", check);
-    window.addEventListener("scroll", check, { passive: true });
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", check);
-      window.removeEventListener("scroll", check);
     };
   }, [specs]);
 
@@ -67,7 +76,9 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
       ref={rootRef}
       className={cn(
         "relative mt-8 border-y border-[color:var(--line)] type-body sm:mt-0",
-        collapse ? "w-full py-1" : "space-y-5 pt-6 pb-10 sm:pb-12",
+        collapse
+          ? "mt-auto w-full py-1 sm:mt-auto"
+          : "space-y-5 pt-6 pb-10 sm:mt-auto sm:pb-12",
       )}
     >
       <div
@@ -111,7 +122,11 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 className="flex w-full items-center justify-between gap-4 py-4 text-left transition hover:opacity-70"
-                onClick={() => setOpen(isOpen ? -1 : i)}
+                onClick={() =>
+                  setOpen((current) =>
+                    current === i ? -1 : i,
+                  )
+                }
               >
                 <span className="type-eyebrow !leading-[1.25] text-[color:var(--muted)]">
                   {spec.label}

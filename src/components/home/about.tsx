@@ -35,8 +35,7 @@ export function HomeAbout() {
                 {about.paragraphs.map((p) => (
                   <p
                     key={p}
-                    className="type-lead mb-4 text-[color:var(--ink-soft)] last:mb-0 md:mb-5"
-                    style={{ textIndent: "2.7em" }}
+                    className="type-lead mb-4 text-[color:var(--ink-soft)] [text-indent:2.7em] last:mb-0 md:mb-5"
                   >
                     {p}
                   </p>

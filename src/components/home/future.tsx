@@ -13,8 +13,7 @@ export function HomeFuture() {
             {future.paragraphs.map((p) => (
               <p
                 key={p}
-                className="type-lead text-[clamp(1.35rem,2.4vw,2rem)] text-[color:var(--ink)]"
-                style={{ textIndent: "2.7em" }}
+                className="type-lead-lg text-[color:var(--ink-soft)] [text-indent:2.7em]"
               >
                 {p}
               </p>

@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
 
       {/* Tablet / desktop ≥640 */}
       <div className="relative z-0 hidden px-5 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 sm:px-0 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
-        <aside className="flex flex-col sm:sticky sm:top-28 sm:self-start">
+        <aside className="flex min-h-0 flex-col sm:sticky sm:top-28 sm:min-h-[calc(100svh-7rem)] sm:self-start">
           <div className="shrink-0">
             <ProductBackLink />
 
@@ -98,12 +98,14 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           {product.specs ? (
-            <div className="pt-8">
+            <div className="flex flex-1 flex-col pt-8">
               <ProductSpecs specs={product.specs} />
             </div>
           ) : product.description ? (
-            <div className="pt-8 type-body text-[color:var(--ink-soft)]">
-              <p>{product.description}</p>
+            <div className="flex flex-1 flex-col pt-8 sm:mt-auto">
+              <p className="type-body text-[color:var(--ink-soft)]">
+                {product.description}
+              </p>
             </div>
           ) : null}
         </aside>
