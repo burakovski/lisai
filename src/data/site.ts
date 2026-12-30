@@ -8,6 +8,8 @@ export const site = {
   ogDescription:
     "«Ты можешь не быть собой, но ты не можешь избежать этого навсегда.»",
   ogImage: "/og.png",
+  /** Next.js preview on Vercel — public alias for shares and OG crawlers */
+  previewOrigin: "https://lisay-margarita.vercel.app",
   url: "https://marharytalisai.org",
   contactName: "Ирина",
   telegram: "https://t.me/lisai_marharyta",

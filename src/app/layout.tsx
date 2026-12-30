@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { Messengers } from "@/components/messengers";
 import { PageTransition } from "@/components/page-transition";
 import { site } from "@/data/site";
+import { absoluteUrl, getSiteOrigin } from "@/lib/site-url";
 import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
@@ -31,16 +32,11 @@ const serif = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const metadataBaseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : site.url);
-
 const defaultTitle = `${site.name} — ${site.tagline}`;
+const ogImageUrl = absoluteUrl(site.ogImage);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(metadataBaseUrl),
+  metadataBase: new URL(`${getSiteOrigin()}/`),
   title: {
     default: defaultTitle,
     template: `%s · ${site.name}`,
@@ -55,10 +51,11 @@ export const metadata: Metadata = {
     description: site.ogDescription,
     images: [
       {
-        url: site.ogImage,
+        url: ogImageUrl,
         width: 1600,
         height: 907,
         alt: defaultTitle,
+        type: "image/png",
       },
     ],
   },
@@ -66,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: site.ogDescription,
-    images: [site.ogImage],
+    images: [ogImageUrl],
   },
   icons: {
     icon: [
