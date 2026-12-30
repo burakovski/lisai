@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function DeliveryPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-32">
-      <h1 className="type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
+      <h1 className="type-title type-title-page text-[color:var(--ink)]">
         Доставка и оплата
       </h1>
 
@@ -19,7 +19,7 @@ export default function DeliveryPage() {
         className="mt-12 space-y-14 text-[color:var(--ink-soft)] leading-relaxed"
       >
         <section>
-          <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
+          <h2 className="type-title type-title-panel text-[color:var(--ink)]">
             Доставка
           </h2>
           <p className="mt-4">
@@ -103,7 +103,7 @@ export default function DeliveryPage() {
         </section>
 
         <section>
-          <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
+          <h2 className="type-title type-title-panel text-[color:var(--ink)]">
             Оплата
           </h2>
           <div className="mt-4 space-y-3">

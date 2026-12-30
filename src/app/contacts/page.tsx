@@ -46,7 +46,7 @@ export default function ContactsPage() {
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_55%_40%_at_50%_95%,rgba(234,207,214,0.35),transparent_55%)]" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1680px] px-5 pb-20 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
-        <h1 className="type-title text-center text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] text-white">
+        <h1 className="type-title type-title-section text-center leading-[1.05] text-white">
           Связаться с Маргаритой
         </h1>
 

@@ -14,7 +14,6 @@ export function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
   const { isHome, pastHero, visible, animateEnter, animKey } = useChromeVisible();
-  const overDark = pathname === "/contacts";
 
   useEffect(() => {
     setOpen(false);
@@ -46,30 +45,26 @@ export function Header() {
     <header
       className={cn(
         "inset-x-0 top-0 z-50 border-b",
-        overDark
-          ? "fixed border-transparent bg-transparent shadow-none"
-          : isHome
-            ? pastHero
-              ? cn(
-                  "fixed border-[color:var(--line)] bg-white",
-                  visible
-                    ? animateEnter
-                      ? "chrome-header-in"
-                      : "opacity-100"
-                    : "chrome-header-out",
-                )
-              : "header-hero-fade absolute border-transparent bg-transparent shadow-none"
-            : "fixed border-[color:var(--line)] bg-white",
+        isHome
+          ? pastHero
+            ? cn(
+                "fixed border-[color:var(--line)] bg-white",
+                visible
+                  ? animateEnter
+                    ? "chrome-header-in"
+                    : "opacity-100"
+                  : "chrome-header-out",
+              )
+            : "header-hero-fade absolute border-transparent bg-transparent shadow-none"
+          : "fixed border-[color:var(--line)] bg-white",
       )}
       style={{ paddingRight: "var(--scroll-lock-pad, 0px)" }}
       key={
-        overDark
-          ? "hdr-contacts"
-          : isHome
-            ? pastHero
-              ? `hdr-${visible}-${animKey}`
-              : "hdr-hero"
-            : "hdr-static"
+        isHome
+          ? pastHero
+            ? `hdr-${visible}-${animKey}`
+            : "hdr-hero"
+          : "hdr-static"
       }
     >
       <div className="relative z-[2] mx-auto flex max-w-[1680px] items-center justify-between gap-4 px-5 py-5 md:px-10 lg:px-14">
@@ -80,7 +75,7 @@ export function Header() {
             alt={site.name}
             width={684}
             height={231}
-            className={cn("h-11 w-auto", overDark && !open && "brightness-0 invert")}
+            className="h-11 w-auto"
             decoding="async"
           />
         </Link>
@@ -97,19 +92,10 @@ export function Header() {
                 href={item.href}
                 className={cn(
                   "type-nav relative px-3 py-2 transition-opacity after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100",
-                  overDark
-                    ? cn(
-                        "after:bg-white",
-                        active
-                          ? "text-white after:scale-x-100"
-                          : "text-white/70 hover:text-white hover:opacity-100",
-                      )
-                    : cn(
-                        "after:bg-[color:var(--ink)]",
-                        active
-                          ? "text-[color:var(--ink)] after:scale-x-100"
-                          : "text-[color:var(--ink-soft)] opacity-70 hover:opacity-100",
-                      ),
+                  "after:bg-[color:var(--ink)]",
+                  active
+                    ? "text-[color:var(--ink)] after:scale-x-100"
+                    : "text-[color:var(--ink-soft)] opacity-70 hover:opacity-100",
                 )}
               >
                 {item.label}
@@ -168,14 +154,14 @@ export function Header() {
               <span
                 className={cn(
                   "block h-px w-5 transition-transform duration-300",
-                  overDark && !open ? "bg-white" : "bg-[color:var(--ink)]",
+                  "bg-[color:var(--ink)]",
                   open && "translate-y-[3.5px] rotate-45",
                 )}
               />
               <span
                 className={cn(
                   "block h-px w-5 transition-transform duration-300",
-                  overDark && !open ? "bg-white" : "bg-[color:var(--ink)]",
+                  "bg-[color:var(--ink)]",
                   open && "-translate-y-[3.5px] -rotate-45",
                 )}
               />

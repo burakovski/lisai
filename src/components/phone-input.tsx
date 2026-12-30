@@ -228,7 +228,7 @@ export function PhoneInput({
           inputMode="tel"
           autoComplete="tel"
           placeholder={dial.code}
-          className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none placeholder:text-[color:var(--muted)] md:text-[1.05rem]"
+          className="min-w-0 flex-1 bg-transparent px-3 py-3.5 type-input text-[color:var(--ink)] outline-none placeholder:text-[color:var(--muted)]"
           value={value}
           onFocus={() => {
             // Do not write dial code into the value on focus — Chrome/Google
@@ -270,7 +270,7 @@ export function PhoneInput({
                 <button
                   type="button"
                   className={cn(
-                    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-[0.95rem] transition hover:bg-[color:var(--paper-soft)] md:text-[1.05rem]",
+                    "flex w-full items-center gap-3 px-4 py-2.5 text-left type-input transition hover:bg-[color:var(--paper-soft)]",
                     active && "text-[color:var(--accent)]",
                   )}
                   onClick={() => setDial(opt.code)}

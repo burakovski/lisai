@@ -31,13 +31,13 @@ export function ProductBuyActions({
 
   if (variant === "inline") {
     return (
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.25rem),1fr))] gap-3">
         <BuyButton slug={slug} label="Купить" className="w-full px-7 py-3.5" />
         <AddToCartButton
           slug={slug}
           label="В корзину"
           variant="outline"
-          className="w-full"
+          className="w-full shrink-0"
         />
       </div>
     );

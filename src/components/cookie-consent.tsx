@@ -79,14 +79,14 @@ export function CookieConsent() {
           </p>
           <Link
             href="/cookies"
-            className="shrink-0 text-[0.95rem] leading-relaxed text-[color:var(--accent)] underline-offset-2 transition hover:underline md:text-[1.05rem]"
+            className="shrink-0 type-body text-[color:var(--accent)] underline-offset-2 transition hover:underline"
           >
             Подробнее
           </Link>
         </div>
         <p
           id="cookie-consent-text"
-          className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]"
+          className="type-body mt-3 text-[color:var(--ink-soft)]"
         >
           Cookie помогают сайту работать лучше и делать ваше пребывание здесь
           комфортнее. Мы также используем Яндекс.Метрику для анализа

@@ -24,6 +24,7 @@ export const site = {
 export const nav = [
   { href: "/", label: "Главная" },
   { href: oracleCatalogHref, label: "Оракул" },
+  { href: "/library", label: "Библиотека смыслов" },
   { href: "/delivery", label: "Доставка" },
   { href: "/contacts", label: "Контакты" },
 ] as const;

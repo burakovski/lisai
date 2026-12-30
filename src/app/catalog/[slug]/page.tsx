@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FaqAccordion } from "@/components/faq-accordion";
 import { ProductBackLink } from "@/components/product-back-link";
 import { ProductBuyActions } from "@/components/product-buy-actions";
 import { ProductMobileHero } from "@/components/product-mobile-hero";
@@ -21,27 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: product.title, description: product.short };
 }
 
-const oracleFaq = [
-  {
-    q: "Что входит в комплект?",
-    a: "Колода карт, проводник по оракулу и упаковка.",
-  },
-  {
-    q: "Это предсказания?",
-    a: "Нет. Оракул направляет внимание к присутствию и к выбору Любви — без приговора.",
-  },
-  {
-    q: "Как доставка и оплата?",
-    a: "Физический комплект отправляется почтой. Подробности — на странице доставки. Оплата в демо — мок.",
-  },
-] as const;
-
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
 
-  const isOracle = product.category === "oracle";
   const gallery = product.gallery?.length
     ? product.gallery
     : product.image
@@ -62,7 +45,7 @@ export default async function ProductPage({ params }: Props) {
         )}
 
         <div className="px-5 pt-6">
-          <p className="text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.02em] text-[color:var(--ink)]">
+          <p className="type-price text-[color:var(--ink)]">
             {formatPrice(product.price, product.currency)}
           </p>
           <h1 className="mt-2 text-base font-medium leading-6 text-[color:var(--ink)]">
@@ -77,7 +60,7 @@ export default async function ProductPage({ params }: Props) {
           {product.specs && <ProductSpecs specs={product.specs} />}
 
           {!product.specs && product.description && (
-            <div className="mt-10 space-y-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <div className="mt-10 space-y-4 type-body text-[color:var(--ink-soft)]">
               <p>{product.description}</p>
             </div>
           )}
@@ -96,18 +79,18 @@ export default async function ProductPage({ params }: Props) {
 
       {/* Tablet / desktop ≥640 */}
       <div className="relative z-0 hidden px-5 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] sm:items-start sm:gap-6 sm:px-0 md:gap-8 lg:grid-cols-[minmax(17rem,0.36fr)_minmax(0,0.64fr)] lg:gap-14 xl:gap-20">
-        <aside className="flex flex-col overflow-hidden sm:sticky sm:top-28 sm:h-[calc(100svh-7rem)] sm:max-h-[calc(100svh-7rem)] sm:self-start">
+        <aside className="flex flex-col sm:sticky sm:top-28 sm:self-start">
           <div className="shrink-0">
             <ProductBackLink />
 
             <h1 className="type-title mt-8 text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.3] tracking-[-0.02em] text-[color:var(--ink)]">
               {product.title}
             </h1>
-            <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <p className="mt-4 max-w-md type-body text-[color:var(--ink-soft)]">
               {product.short}
             </p>
 
-            <p className="mt-8 type-title text-[clamp(1.75rem,3vw,2.35rem)] text-[color:var(--ink)]">
+            <p className="mt-8 type-title type-title-card text-[color:var(--ink)]">
               {formatPrice(product.price, product.currency)}
             </p>
 
@@ -115,11 +98,11 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           {product.specs ? (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden pt-8">
+            <div className="pt-8">
               <ProductSpecs specs={product.specs} />
             </div>
           ) : product.description ? (
-            <div className="min-h-0 flex-1 overflow-y-auto pt-8 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <div className="pt-8 type-body text-[color:var(--ink-soft)]">
               <p>{product.description}</p>
             </div>
           ) : null}
@@ -138,16 +121,6 @@ export default async function ProductPage({ params }: Props) {
         )}
       </div>
 
-      {isOracle && (
-        <div className="relative z-10 mt-16 px-5 sm:mt-24 sm:px-0">
-          <h2 className="type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
-            Вопросы о продукте
-          </h2>
-          <div className="mt-8">
-            <FaqAccordion items={oracleFaq} />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

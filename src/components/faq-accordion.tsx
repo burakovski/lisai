@@ -25,7 +25,7 @@ export function FaqAccordion({ items }: { items: readonly Item[] }) {
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
             >
-              <span className="type-lead max-w-[40rem] text-[clamp(1.1rem,1.6vw,1.35rem)] text-[color:var(--ink)]">
+              <span className="type-lead-lg max-w-[40rem] text-[color:var(--ink)]">
                 {loveAccent(item.q)}
               </span>
               <GuidanceHeart

@@ -5,19 +5,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { loveAccent } from "@/lib/love-accent";
 
-const CYCLE_MS = 300;
-/** Auto-cycle on mobile/tablet when ≥5% of the photo is in view */
-const VIEW_THRESHOLD = 0.05;
+const CYCLE_MS = 900;
+/** Start cycling when the block covers ≥⅓ of the viewport height */
+const VIEWPORT_HEIGHT_FRACTION = 1 / 3;
+const IO_THRESHOLDS = [0, 0.1, 0.2, 0.33, 0.5, 0.66, 0.75, 1] as const;
 const TOUCH_MQ = "(max-width: 1023px)";
 
 /** First = default idle photo */
 const MISSION_PHOTOS = [
-  "/images/mission/joakim-nadell-K67sBVqLLuw-unsplash.avif",
-  "/images/mission/alessio-soggetti-9eCDeoD9xLE-unsplash.avif",
-  "/images/mission/annie-spratt-4SWtLNxXmK0-unsplash.avif",
-  "/images/mission/chloe-OVQ2KD9fk1s-unsplash.avif",
-  "/images/mission/resource-database-DKCUXs7HxOk-unsplash.avif",
-  "/images/mission/vasi-yQ6rHNE7GY0-unsplash.avif",
+  "/images/mission/01.png",
+  "/images/mission/02.png",
+  "/images/mission/03.png",
+  "/images/mission/04.png",
+  "/images/mission/05.png",
 ] as const;
 
 type MissionHoverProps = {
@@ -31,6 +31,8 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   const [armed, setArmed] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const viewReadyRef = useRef(false);
+  const blockRef = useRef<HTMLDivElement>(null);
   const mobilePhotoRef = useRef<HTMLDivElement>(null);
   const desktopPhotoRef = useRef<HTMLDivElement>(null);
 
@@ -47,6 +49,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   }, []);
 
   const start = useCallback(() => {
+    if (!viewReadyRef.current) return;
     if (leaveTimerRef.current) {
       clearTimeout(leaveTimerRef.current);
       leaveTimerRef.current = null;
@@ -69,27 +72,43 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
 
   useEffect(() => {
     const mq = window.matchMedia(TOUCH_MQ);
-    const targets = [mobilePhotoRef.current, desktopPhotoRef.current].filter(
-      (el): el is HTMLDivElement => Boolean(el),
-    );
-    if (targets.length === 0) return;
+    const el = blockRef.current;
+    if (!el) return;
+
+    const enoughInView = (entry: IntersectionObserverEntry) => {
+      const vh = window.innerHeight;
+      return (
+        entry.isIntersecting &&
+        entry.intersectionRect.height >= vh * VIEWPORT_HEIGHT_FRACTION
+      );
+    };
 
     const sync = (entry: IntersectionObserverEntry) => {
-      if (!mq.matches) return;
-      if (entry.isIntersecting) start();
-      else stop();
+      const enough = enoughInView(entry);
+      viewReadyRef.current = enough;
+      if (mq.matches) {
+        if (enough) start();
+        else stop();
+        return;
+      }
+      if (!enough) stop();
     };
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) sync(entry);
       },
-      { threshold: VIEW_THRESHOLD },
+      { threshold: [...IO_THRESHOLDS] },
     );
-    targets.forEach((el) => io.observe(el));
+    io.observe(el);
 
     const onMq = () => {
-      if (!mq.matches) stop();
+      if (!mq.matches) {
+        stop();
+        return;
+      }
+      if (viewReadyRef.current) start();
+      else stop();
     };
     mq.addEventListener("change", onMq);
 
@@ -100,7 +119,7 @@ export function MissionHover({ missionTitle, mission }: MissionHoverProps) {
   }, [start, stop]);
 
   return (
-    <div className="relative">
+    <div ref={blockRef} className="relative">
       <div className="mb-10 md:absolute md:right-0 md:top-0 md:z-[2] md:mb-0">
         <SectionEyebrow>{missionTitle}</SectionEyebrow>
       </div>

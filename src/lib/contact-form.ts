@@ -5,7 +5,11 @@ import {
   validateContactText,
 } from "@/lib/contact-text-validation";
 
-export type ContactVariantId = "sessions" | "cooperation" | "products";
+export type ContactVariantId =
+  | "sessions"
+  | "cooperation"
+  | "products"
+  | "feedback";
 
 export type ContactField = {
   name: string;
@@ -76,6 +80,29 @@ export const contactFormVariants: Record<ContactVariantId, ContactVariant> = {
       { name: "message", type: "textarea", label: "Кратко о предложении", required: true },
     ],
   },
+  feedback: {
+    modalTitle: "Обратная связь",
+    modalDescription:
+      "Вопросы о Маргарите, Оракуле, продуктах и предложения команде — ответим с радостью.",
+    emailSubject: "Обратная связь с главной",
+    submitLabel: "Отправить",
+    fields: [
+      { name: "name", type: "text", label: "Имя", required: true, autocomplete: "name" },
+      {
+        name: "email_or_phone",
+        type: "email_or_phone",
+        label: "Телефон или почта",
+        required: true,
+        autocomplete: "email",
+      },
+      {
+        name: "message",
+        type: "textarea",
+        label: "Вопрос или предложение",
+        required: true,
+      },
+    ],
+  },
   products: {
     modalTitle: "Продукты и заказы",
     modalDescription: "Вопросы об авторских продуктах, заказах и доставке.",
@@ -115,10 +142,10 @@ export const contactCards: {
   ctaLabel: string;
 }[] = [
   {
-    variant: "sessions",
-    title: "Личные сессии",
-    text: "Индивидуальная работа, личные вопросы и возможность глубже познакомиться с собой.",
-    ctaLabel: "Записаться",
+    variant: "feedback",
+    title: "Обратная связь и вопросы",
+    text: "Вопросы о пространстве Маргариты, Оракуле, заказах и ваши предложения команде.",
+    ctaLabel: "Написать",
   },
   {
     variant: "cooperation",

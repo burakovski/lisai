@@ -61,7 +61,7 @@ export function AddToCartButton({
       className={cn("ripple-rect justify-center px-7 py-3.5", shellClass)}
       onClick={() => add(slug)}
     >
-      <span className="relative z-[1]">{label}</span>
+      <span className="relative z-[1] whitespace-nowrap">{label}</span>
     </button>
   );
 }

@@ -35,7 +35,7 @@ function Field({
   const [localError, setLocalError] = useState<string | null>(null);
   const textValidate = shouldValidateContactTextField(field.name, field.type);
   const inputClass = cn(
-    "w-full border bg-white px-4 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] md:text-[1.05rem]",
+    "w-full border bg-white px-4 py-3.5 type-input text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)]",
     error || localError ? "border-[color:var(--accent)]" : "border-[color:var(--line)]",
   );
   const applyTextFormat = (element: HTMLInputElement | HTMLTextAreaElement) => {
@@ -259,7 +259,7 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
             >
               {contactFormSuccess.title}
             </h2>
-            <p className="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <p className="mt-4 type-body text-[color:var(--ink-soft)]">
               {contactFormSuccess.text}
             </p>
             <Link
@@ -287,7 +287,7 @@ export function ContactFeedbackModal({ variant, onClose }: Props) {
             >
               {config.modalTitle}
             </p>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <p className="mt-3 type-body text-[color:var(--ink-soft)]">
               {config.modalDescription}
             </p>
             <div className="mt-6 flex flex-col gap-5">

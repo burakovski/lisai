@@ -14,7 +14,7 @@ export default function AccountPage() {
       <p className="type-eyebrow text-[color:var(--muted)]">
         Аккаунт
       </p>
-      <h1 className="mt-3 type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
+      <h1 className="mt-3 type-title type-title-page text-[color:var(--ink)]">
         Личный кабинет
       </h1>
       <div className="mt-10 rounded-[1.5rem] bg-[color:var(--wash)]/70 p-8">

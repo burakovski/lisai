@@ -32,7 +32,7 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-col gap-2 text-[color:var(--ink)]">
-        <p className="text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.02em]">
+        <p className="type-price">
           {formatPrice(product.price, product.currency)}
         </p>
         <div className="flex flex-col gap-0.5">

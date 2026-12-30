@@ -33,10 +33,10 @@ import {
 } from "@/lib/checkout-validation";
 
 const fieldClass =
-  "w-full border border-[color:var(--line)] bg-white px-4 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] md:text-[1.05rem]";
+  "w-full border border-[color:var(--line)] bg-white px-4 py-3.5 type-input text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)]";
 
 const fieldErrorClass =
-  "w-full border border-[color:var(--accent)] bg-white px-4 py-3.5 text-[0.95rem] text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] md:text-[1.05rem]";
+  "w-full border border-[color:var(--accent)] bg-white px-4 py-3.5 type-input text-[color:var(--ink)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)]";
 
 const labelClass = "mb-2 block text-sm font-medium text-[color:var(--ink)]";
 
@@ -441,7 +441,7 @@ export default function CheckoutPage() {
   if (!mounted || (lines.length === 0 && !submitted)) {
     return (
       <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
-        <p className="text-[0.95rem] text-[color:var(--ink-soft)] md:text-[1.05rem]">
+        <p className="type-body text-[color:var(--ink-soft)]">
           Загрузка…
         </p>
       </div>
@@ -462,39 +462,39 @@ export default function CheckoutPage() {
           <h1 className="type-title mt-8 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-[color:var(--ink)]">
             Заказ успешно оформлен
           </h1>
-          <p className="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+          <p className="mt-4 type-body text-[color:var(--ink-soft)]">
             Пусть то, что вы выбрали, станет ещё одним шагом навстречу себе.
           </p>
 
           <dl className="mt-10 grid w-full gap-5 border-y border-[color:var(--line)] py-8 text-left sm:grid-cols-2">
             <div>
               <dt className="text-sm text-[color:var(--muted)]">Номер заказа</dt>
-              <dd className="mt-1 text-[1.05rem] font-medium tabular-nums text-[color:var(--ink)]">
+              <dd className="mt-1 type-body font-medium tabular-nums text-[color:var(--ink)]">
                 № {receipt.number}
               </dd>
             </div>
             <div>
               <dt className="text-sm text-[color:var(--muted)]">Дата</dt>
-              <dd className="mt-1 text-[1.05rem] font-medium text-[color:var(--ink)]">
+              <dd className="mt-1 type-body font-medium text-[color:var(--ink)]">
                 {receipt.dateLabel}
               </dd>
             </div>
             <div>
               <dt className="text-sm text-[color:var(--muted)]">Способ оплаты</dt>
-              <dd className="mt-1 text-[1.05rem] font-medium text-[color:var(--ink)]">
+              <dd className="mt-1 type-body font-medium text-[color:var(--ink)]">
                 {receipt.payment}
               </dd>
             </div>
             <div>
               <dt className="text-sm text-[color:var(--muted)]">Итого</dt>
-              <dd className="mt-1 text-[1.05rem] font-medium tabular-nums text-[color:var(--ink)]">
+              <dd className="mt-1 type-body font-medium tabular-nums text-[color:var(--ink)]">
                 {receipt.totalLabel}
               </dd>
             </div>
             {receipt.addressLabel ? (
               <div className="col-span-full min-w-0">
                 <dt className="text-sm text-[color:var(--muted)]">Адрес</dt>
-                <dd className="mt-1 w-full break-words text-[1.05rem] font-medium text-[color:var(--ink)]">
+                <dd className="mt-1 w-full break-words type-body font-medium text-[color:var(--ink)]">
                   {receipt.addressLabel.split("\n").join(", ")}
                 </dd>
               </div>
@@ -504,7 +504,7 @@ export default function CheckoutPage() {
                 <dt className="text-sm text-[color:var(--muted)]">
                   Комментарий к заказу
                 </dt>
-                <dd className="mt-1 w-full whitespace-pre-line break-words text-[1.05rem] font-medium text-[color:var(--ink)]">
+                <dd className="mt-1 w-full whitespace-pre-line break-words type-body font-medium text-[color:var(--ink)]">
                   {receipt.comment}
                 </dd>
               </div>
@@ -512,7 +512,7 @@ export default function CheckoutPage() {
           </dl>
 
           <div className="mt-10 text-left">
-            <h2 className="type-title text-[clamp(1.35rem,3vw,1.75rem)] text-[color:var(--ink)]">
+            <h2 className="type-title type-title-compact text-[color:var(--ink)]">
               Что дальше?
             </h2>
             <ul className="mt-6 space-y-6">
@@ -520,7 +520,7 @@ export default function CheckoutPage() {
                 <p className="font-medium text-[color:var(--ink)]">
                   Подтверждение заказа
                 </p>
-                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+                <p className="mt-1.5 type-body text-[color:var(--ink-soft)]">
                   Информация о заказе отправлена на{" "}
                   <span className="break-all text-[color:var(--accent)]">
                     {receipt.email}
@@ -532,7 +532,7 @@ export default function CheckoutPage() {
                 <p className="font-medium text-[color:var(--ink)]">
                   Подготовка к отправке
                 </p>
-                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+                <p className="mt-1.5 type-body text-[color:var(--ink-soft)]">
                   Мы подготовим ваш заказ и сообщим на{" "}
                   <span className="break-all text-[color:var(--accent)]">
                     {receipt.email}
@@ -580,7 +580,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
-      <h1 className="type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
+      <h1 className="type-title type-title-page text-[color:var(--ink)]">
         Оформление
       </h1>
 
@@ -592,7 +592,7 @@ export default function CheckoutPage() {
       >
         <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-12 md:gap-14">
           <section>
-            <h2 className="type-title text-[clamp(1.5rem,3vw,2rem)] text-[color:var(--ink)]">
+            <h2 className="type-title type-title-sub text-[color:var(--ink)]">
               Получатель
             </h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -730,7 +730,7 @@ export default function CheckoutPage() {
 
           {needsShipping && (
             <section>
-              <h2 className="type-title text-[clamp(1.5rem,3vw,2rem)] text-[color:var(--ink)]">
+              <h2 className="type-title type-title-sub text-[color:var(--ink)]">
                 Адрес для отправления
               </h2>
 
@@ -1010,7 +1010,7 @@ export default function CheckoutPage() {
         </div>
 
         <aside className="w-full basis-[22rem] shrink grow-0 border border-[color:var(--line)] bg-[color:var(--paper)] p-7 md:p-8 lg:sticky lg:top-28 xl:basis-[400px]">
-          <h2 className="type-title text-[clamp(1.5rem,3vw,2rem)] text-[color:var(--ink)]">
+          <h2 className="type-title type-title-sub text-[color:var(--ink)]">
             Ваш заказ
           </h2>
 
@@ -1047,7 +1047,7 @@ export default function CheckoutPage() {
             })}
           </ul>
 
-          <dl className="mt-8 space-y-3 border-t border-[color:var(--line)] pt-6 text-[0.95rem] text-[color:var(--ink-soft)] md:text-[1.05rem]">
+          <dl className="mt-8 space-y-3 border-t border-[color:var(--line)] pt-6 type-body text-[color:var(--ink-soft)]">
             <div className="flex items-baseline justify-between gap-4">
               <dt>Товары</dt>
               <dd className="tabular-nums text-[color:var(--ink)]">{count}</dd>
@@ -1068,7 +1068,7 @@ export default function CheckoutPage() {
             )}
             <div className="flex items-baseline justify-between gap-4">
               <dt>Итого</dt>
-              <dd className="type-title text-[clamp(1.5rem,3vw,2rem)] tabular-nums text-[color:var(--ink)]">
+              <dd className="type-title type-title-sub tabular-nums text-[color:var(--ink)]">
                 {formatPrice(total, "BYN")}
               </dd>
             </div>

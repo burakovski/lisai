@@ -5,16 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ProductCard } from "@/components/product-card";
-import { formatPrice, getProduct, type Product } from "@/data/products";
+import { formatPrice, type Product } from "@/data/products";
 import { useCart } from "@/lib/cart";
 import { oracleCatalogHref } from "@/lib/catalog-url";
-
-const catalogSlugs = [
-  "orakul-lyubvi",
-  "podarochnyy-sertifikat",
-  "pechatnyy-sertifikat",
-] as const;
 
 /** Demo shipping weights (kg) until Woo stock weights are wired. */
 function unitWeightKg(product: Product) {
@@ -86,23 +79,6 @@ export default function CartPage() {
     .filter(Boolean)
     .join(" · ");
 
-  const catalogProducts = catalogSlugs
-    .map((slug) => getProduct(slug))
-    .filter((p): p is Product => Boolean(p));
-
-  const oracleSection = (
-    <section className="mt-16 md:mt-24">
-      <h2 className="type-title text-[clamp(1.75rem,4vw,2.5rem)] text-[color:var(--ink)]">
-        Познакомьтесь с нашим оракулом
-      </h2>
-      <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
-        {catalogProducts.map((product) => (
-          <ProductCard key={product.slug} product={product} />
-        ))}
-      </div>
-    </section>
-  );
-
   if (lines.length === 0) {
     return (
       <div className="pb-16 md:pb-24">
@@ -110,7 +86,7 @@ export default function CartPage() {
         <div className="flex min-h-[calc(100svh-5.25rem)] flex-col mt-[5.25rem]">
           <div className="relative min-h-0 w-full flex-1 overflow-hidden">
             <Image
-              src="/images/cart/empty.avif"
+              src="/images/cart/empty.png"
               alt=""
               fill
               sizes="100vw"
@@ -121,10 +97,10 @@ export default function CartPage() {
 
           <div className="mx-auto w-full max-w-[1680px] shrink-0 px-5 pb-10 pt-8 md:px-10 md:pb-12 md:pt-10 lg:px-14">
             <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-              <h1 className="type-title text-[clamp(1.75rem,4vw,2.25rem)] text-[color:var(--ink)]">
+              <h1 className="type-title type-title-cart text-[color:var(--ink)]">
                 В корзине пока ничего нет
               </h1>
-              <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+              <p className="mt-3 max-w-md type-body text-[color:var(--ink-soft)]">
                 Возможно, именно сейчас самое время найти то, что откликнется
                 вашему сердцу.
               </p>
@@ -140,9 +116,6 @@ export default function CartPage() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-[1680px] px-5 md:px-10 lg:px-14">
-          {oracleSection}
-        </div>
       </div>
     );
   }
@@ -156,7 +129,7 @@ export default function CartPage() {
         .filter(Boolean)
         .join(" ")}
     >
-      <h1 className="type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
+      <h1 className="type-title type-title-page text-[color:var(--ink)]">
         Корзина
       </h1>
 
@@ -204,7 +177,7 @@ export default function CartPage() {
                   </Link>
 
                   <div className="flex min-w-0 flex-col gap-2 text-[color:var(--ink)]">
-                    <p className="text-[clamp(1.75rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.02em]">
+                    <p className="type-price text-[color:var(--ink)]">
                       {formatPrice(lineTotal, line.product.currency)}
                     </p>
 
@@ -315,10 +288,10 @@ export default function CartPage() {
               .join(" ")}
             aria-hidden={compact}
           >
-            <p className="type-title text-[clamp(1.75rem,3vw,2.35rem)] text-[color:var(--ink)]">
+            <p className="type-title type-title-card text-[color:var(--ink)]">
               {formatPrice(total, "BYN")}
             </p>
-            <dl className="mt-6 space-y-3 text-[0.95rem] text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <dl className="mt-6 space-y-3 type-body text-[color:var(--ink-soft)]">
               <div className="flex items-baseline justify-between gap-4">
                 <dt>Товары</dt>
                 <dd className="tabular-nums text-[color:var(--ink)]">{count}</dd>
@@ -352,8 +325,6 @@ export default function CartPage() {
             </div>
           </aside>
         </div>
-
-      {oracleSection}
 
       {mounted &&
         compact &&

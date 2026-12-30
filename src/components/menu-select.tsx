@@ -77,7 +77,7 @@ export function MenuSelect({
         aria-controls={listId}
         aria-required={required || undefined}
         onClick={() => setOpen((v) => !v)}
-        className="relative z-[1] flex w-full items-center justify-between gap-3 border border-[color:var(--line)] bg-white px-4 py-3.5 text-left text-[0.95rem] text-[color:var(--ink)] outline-none transition hover:border-[color:var(--accent)] focus:border-[color:var(--accent)] md:text-[1.05rem]"
+        className="relative z-[1] flex w-full items-center justify-between gap-3 border border-[color:var(--line)] bg-white px-4 py-3.5 text-left type-input text-[color:var(--ink)] outline-none transition hover:border-[color:var(--accent)] focus:border-[color:var(--accent)]"
       >
         <span className={cn(!selected && "text-[color:var(--muted)]")}>
           {selected?.label ?? placeholder}
@@ -105,7 +105,7 @@ export function MenuSelect({
                 <button
                   type="button"
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-[0.95rem] transition hover:bg-[color:var(--paper-soft)] md:text-[1.05rem]",
+                    "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left type-input transition hover:bg-[color:var(--paper-soft)]",
                     active && "text-[color:var(--accent)]",
                   )}
                   onClick={() => {

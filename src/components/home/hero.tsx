@@ -62,7 +62,7 @@ export function HomeHero() {
             >
               Маргарита Лисай
             </h1>
-            <p className="mt-5 hidden max-w-[32rem] text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:mt-7 md:block md:text-[1.05rem]">
+            <p className="type-body mt-5 hidden max-w-[32rem] text-[color:var(--ink-soft)] md:mt-7 md:block">
               {loveAccent(hero.lead)}
             </p>
             <div className="mt-2.5 max-w-[32rem] md:mt-3">
@@ -87,7 +87,7 @@ export function HomeHero() {
           </div>
 
           <blockquote className="reveal-delay mt-[4.5rem] hidden max-w-[28rem] shrink-0 border-l border-[color:var(--ink)]/25 pl-5 md:mt-24 md:mb-6 md:block md:max-w-[30rem] md:self-start">
-            <p className="type-lead text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)] md:text-[1.05rem]">
+            <p className="type-body text-[color:var(--ink-soft)]">
               «{hero.quote}»
             </p>
           </blockquote>
@@ -95,7 +95,7 @@ export function HomeHero() {
 
         <div className="mx-auto max-w-[1680px] px-5 pb-16 pt-6 md:hidden">
           <blockquote className="reveal-delay max-w-[28rem] border-l border-[color:var(--ink)]/25 pl-5">
-            <p className="type-lead text-[0.95rem] leading-relaxed text-[color:var(--ink-soft)]">
+            <p className="type-body text-[color:var(--ink-soft)]">
               «{hero.quote}»
             </p>
           </blockquote>

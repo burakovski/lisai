@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter_Tight } from "next/font/google";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Footer } from "@/components/footer";
+import { SiteClosing } from "@/components/site-closing";
 import { Header } from "@/components/header";
 import { Messengers } from "@/components/messengers";
 import { PageTransition } from "@/components/page-transition";
@@ -62,6 +63,7 @@ export default function RootLayout({
           <PageTransition>
             <main className="flex-1">{children}</main>
           </PageTransition>
+          <SiteClosing />
           <Footer />
           <Messengers />
           <CookieConsent />

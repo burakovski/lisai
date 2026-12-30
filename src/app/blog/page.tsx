@@ -9,47 +9,48 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="mx-auto max-w-4xl px-5 py-14 md:px-8 md:py-20">
-      <p className="type-eyebrow text-[color:var(--muted)]">
-        Новости
-      </p>
-      <h1 className="mt-3 type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
-        Блог
-      </h1>
-      <p className="mt-4 max-w-2xl text-[color:var(--ink-soft)]">
-        Короткие тексты о настоящести, любви без ума и том, как проходит работа.
-      </p>
+    <div className="mx-auto w-full max-w-[1680px] px-5 pb-16 pt-28 md:px-10 md:pb-24 md:pt-32 lg:px-14">
+      <div className="max-w-3xl">
+        <h1 className="type-title type-title-page text-[color:var(--ink)]">
+          Блог
+        </h1>
+        <p className="type-lead mt-4 text-[color:var(--ink-soft)]">
+          Короткие тексты о настоящести, любви без ума и том, как проходит работа.
+        </p>
 
-      <div className="mt-12 space-y-10">
-        {posts.map((post) => (
-          <article
-            key={post.slug}
-            className="border-b border-[color:var(--line)] pb-10"
-          >
-            <p className="text-xs text-[color:var(--muted)]">
-              {new Date(post.date).toLocaleDateString("ru-RU", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-            <h2 className="mt-2 type-title text-[clamp(1.75rem,3vw,2.25rem)] text-[color:var(--ink)]">
+        <div className="mt-12 space-y-0 border-y border-[color:var(--line)]">
+          {posts.map((post) => (
+            <article
+              key={post.slug}
+              className="border-t border-[color:var(--line)] py-8 first:border-t-0"
+            >
+              <p className="text-xs text-[color:var(--muted)]">
+                {new Date(post.date).toLocaleDateString("ru-RU", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </p>
+              <h2 className="type-title mt-2 text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.05] text-[color:var(--ink)]">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="transition hover:text-[color:var(--accent)]"
+                >
+                  {post.title}
+                </Link>
+              </h2>
+              <p className="mt-3 type-body text-[color:var(--ink-soft)]">
+                {post.excerpt}
+              </p>
               <Link
                 href={`/blog/${post.slug}`}
-                className="hover:text-[color:var(--bordeaux)]"
+                className="type-nav mt-4 inline-block text-[color:var(--accent)] underline-offset-4 hover:underline"
               >
-                {post.title}
+                Читать
               </Link>
-            </h2>
-            <p className="mt-3 text-[color:var(--ink-soft)]">{post.excerpt}</p>
-            <Link
-              href={`/blog/${post.slug}`}
-              className="mt-4 inline-block text-sm text-[color:var(--bordeaux)] underline-offset-4 hover:underline"
-            >
-              Читать
-            </Link>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   );

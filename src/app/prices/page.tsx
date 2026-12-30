@@ -14,7 +14,7 @@ export default function PricesPage() {
       <p className="type-eyebrow text-[color:var(--muted)]">
         Цены
       </p>
-      <h1 className="mt-3 type-title text-[clamp(2.5rem,5vw,3.75rem)] text-[color:var(--ink)]">
+      <h1 className="mt-3 type-title type-title-page text-[color:var(--ink)]">
         Прайс
       </h1>
       <p className="mt-4 max-w-2xl text-[color:var(--ink-soft)]">
@@ -31,7 +31,7 @@ export default function PricesPage() {
             <div>
               <Link
                 href={`/catalog/${product.slug}`}
-                className="type-title text-[clamp(1.35rem,2vw,1.75rem)] text-[color:var(--ink)] hover:text-[color:var(--bordeaux)]"
+                className="type-title type-title-inline text-[color:var(--ink)] hover:text-[color:var(--bordeaux)]"
               >
                 {product.title}
               </Link>

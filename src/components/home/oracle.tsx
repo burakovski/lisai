@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { AnimatedSmoke } from "@/components/animated-smoke";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { homeContent } from "@/data/home";
+import { loveAccent } from "@/lib/love-accent";
 
 export function HomeOracle() {
   const { oracle } = homeContent;
@@ -44,26 +44,33 @@ export function HomeOracle() {
             <h2 className="type-display mt-8 text-[clamp(4rem,10vw,8.5rem)]">
               {oracle.title}
             </h2>
-            <p className="type-body-caps mt-6 max-w-md text-white/70">
-              {oracle.subtitle}
-            </p>
-            <Link
-              href={oracle.cta.href}
-              className="ripple-rect ripple-rect--outline-paper type-nav mt-10 inline-flex w-full items-center justify-center border border-white bg-white px-7 py-3.5 text-[color:var(--ink)] md:w-auto"
-            >
-              <span className="relative z-[1]">{oracle.cta.label}</span>
-            </Link>
+            <div className="mt-6 space-y-1">
+              {oracle.subtitles.map((line) => (
+                <p key={line} className="type-body-caps text-white/75">
+                  {line}
+                </p>
+              ))}
+            </div>
+            <div className="mt-6 space-y-5">
+              {oracle.leftParagraphs.map((p) => (
+                <p
+                  key={p}
+                  className="type-body text-white/85 md:text-[1.15rem]"
+                >
+                  {loveAccent(p)}
+                </p>
+              ))}
+            </div>
           </div>
 
           <div className="relative z-[2] w-full min-w-0">
             <div className="flex w-full flex-col gap-5 md:gap-6 lg:pl-4">
-              {oracle.items.map((item, i) => (
+              {oracle.cards.map((card, i) => (
                 <div
-                  key={item.label}
+                  key={i}
                   className={[
-                    "relative isolate min-h-[200px] w-full overflow-hidden border border-white/20 bg-[#A77479] p-8 md:min-h-[220px] md:p-10 lg:min-h-[240px]",
+                    "relative isolate flex min-h-[200px] w-full items-center justify-center overflow-hidden border border-white/20 bg-[#A77479] px-8 py-9 md:min-h-[220px] md:px-10 md:py-10 lg:min-h-[240px] lg:py-11",
                     i === 1 && "lg:translate-x-[8%]",
-                    i === 2 && "lg:translate-x-[4%]",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -72,12 +79,20 @@ export function HomeOracle() {
                     className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full border border-white/10"
                     aria-hidden
                   />
-                  <p className="type-title text-[clamp(2rem,3.5vw,2.75rem)] text-white/95">
-                    {item.label}
-                  </p>
-                  <p className="type-body-caps mt-7 max-w-[22rem] text-white/55">
-                    {item.text}
-                  </p>
+                  <div className="w-full max-w-[26rem] space-y-5 text-left">
+                    {card.text.split("\n\n").map((para) => (
+                      <p
+                        key={para.slice(0, 24)}
+                        className="type-body-caps whitespace-pre-line text-white/60"
+                        style={{ textIndent: "2.7em" }}
+                      >
+                        {loveAccent(
+                          para,
+                          "uppercase italic font-semibold tracking-[-0.02em] text-white",
+                        )}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

@@ -5,20 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { Smoke } from "@/components/smoke";
 import { site } from "@/data/site";
 import { oracleCatalogHref } from "@/lib/catalog-url";
-import { loveAccent } from "@/lib/love-accent";
 import { cn } from "@/lib/utils";
 
 const navPrimary = [
   { href: "/", label: "Главная" },
   { href: "/#margarita", label: "О Маргарите" },
   { href: oracleCatalogHref, label: "Оракул" },
-  { href: "/blog", label: "Новости" },
+  { href: "/library", label: "Библиотека смыслов" },
 ] as const;
 
 const navInfo = [
   { href: "/delivery", label: "Доставка и оплата" },
   { href: "/contacts", label: "Контакты" },
-  { href: "/#faq", label: "Частые вопросы" },
 ] as const;
 
 const navDocs = [
@@ -54,7 +52,7 @@ export function Footer() {
     <footer
       id="site-footer"
       ref={rootRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden border-t border-[color:var(--line)] bg-white"
+      className="relative flex flex-col overflow-hidden border-t border-[color:var(--line)] bg-white"
     >
       <div
         className={cn(
@@ -74,34 +72,8 @@ export function Footer() {
 
       <div
         id="site-footer-panel"
-        className="relative z-[1] mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-between gap-16 px-5 py-16 md:px-10 md:py-20 lg:px-14 lg:py-24"
+        className="relative z-[1] mx-auto flex w-full max-w-[1680px] flex-col justify-between gap-16 px-5 py-16 md:px-10 md:py-20 lg:px-14"
       >
-        {/* Верх — финальное послание */}
-        <div
-          className={cn(
-            "max-w-4xl transition-[opacity,transform] duration-1000 ease-out",
-            inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-          )}
-        >
-          <h2 className="type-display text-[clamp(3.25rem,9vw,7rem)] leading-[0.92] text-[color:var(--ink)]">
-            Вернись к источнику {loveAccent("ЛЮБВИ")}
-          </h2>
-          <p className="type-lead mt-8 max-w-2xl text-[clamp(1.1rem,1.8vw,1.45rem)] text-[color:var(--ink-soft)]">
-            {loveAccent(
-              "С каким бы вопросом ты ни обратился к Оракулу, он всегда направит тебя в самый центр источника ЛЮБВИ.",
-            )}
-          </p>
-          <Link
-            href={oracleCatalogHref}
-            className="ripple-rect ripple-rect--on-dark type-nav mt-10 inline-flex w-full items-center justify-center border border-[color:var(--accent)] bg-[color:var(--accent)] px-8 py-4 text-white md:w-auto"
-          >
-            <span className="relative z-[1] whitespace-nowrap">
-              Познакомиться с Оракулом
-            </span>
-          </Link>
-        </div>
-
-        {/* Центр — навигация и контакты */}
         <nav
           id="site-footer-nav"
           aria-label="Подвал"

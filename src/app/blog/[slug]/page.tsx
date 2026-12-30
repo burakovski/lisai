@@ -22,27 +22,32 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-14 md:px-8 md:py-20">
-      <Link
-        href="/blog"
-        className="text-sm text-[color:var(--muted)] hover:text-[color:var(--bordeaux)]"
-      >
-        ← Блог
-      </Link>
-      <p className="mt-6 text-xs text-[color:var(--muted)]">
-        {new Date(post.date).toLocaleDateString("ru-RU", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        })}
-      </p>
-      <h1 className="mt-3 type-title text-[clamp(2.5rem,5vw,3.75rem)] leading-tight text-[color:var(--ink)]">
-        {post.title}
-      </h1>
-      <div className="mt-10 space-y-5 text-lg leading-relaxed text-[color:var(--ink-soft)]">
-        {post.body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+    <article className="pb-16 pt-28 md:pb-24 md:pt-32">
+      <div className="mx-auto w-full max-w-[1680px] px-5 md:px-10 lg:px-14">
+        <div className="mx-auto max-w-3xl">
+          <Link
+            href="/blog"
+            className="text-sm text-[color:var(--muted)] transition hover:text-[color:var(--accent)]"
+          >
+            ← Блог
+          </Link>
+          <p className="mt-8 text-xs text-[color:var(--muted)]">
+            {new Date(post.date).toLocaleDateString("ru-RU", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </p>
+          <h1 className="type-title type-title-page mt-3 leading-[0.92] text-[color:var(--ink)]">
+            {post.title}
+          </h1>
+          <p className="type-lead mt-5 text-[color:var(--ink-soft)]">{post.excerpt}</p>
+          <div className="mt-10 space-y-5 border-t border-[color:var(--line)] pt-10 type-prose text-[color:var(--ink-soft)]">
+            {post.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
       </div>
     </article>
   );

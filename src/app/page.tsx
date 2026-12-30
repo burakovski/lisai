@@ -1,5 +1,6 @@
 import { HomeAbout } from "@/components/home/about";
-import { HomeFaq } from "@/components/home/faq";
+import { HomeFeedback } from "@/components/home/home-feedback";
+import { HomeReviews } from "@/components/home/home-reviews";
 import { HomeFuture } from "@/components/home/future";
 import { HomeHero } from "@/components/home/hero";
 import { HomeHow } from "@/components/home/how";
@@ -13,7 +14,8 @@ export default function HomePage() {
       <HomeOracle />
       <HomeHow />
       <HomeFuture />
-      <HomeFaq />
+      <HomeReviews />
+      <HomeFeedback />
     </>
   );
 }

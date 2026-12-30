@@ -20,16 +20,18 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
 
     const check = () => {
       const aside = root.closest("aside");
-      const slot = root.parentElement;
       const desktop = window.matchMedia("(min-width: 640px)").matches;
 
-      // Accordion only in sticky desktop column when full copy won't fit.
-      if (!aside || !slot || !desktop) {
+      if (!aside || !desktop) {
         setCollapse(false);
         return;
       }
 
-      const available = slot.clientHeight;
+      const header = aside.querySelector(":scope > .shrink-0");
+      const headerBottom =
+        header?.getBoundingClientRect().bottom ?? aside.getBoundingClientRect().top;
+      const available = window.innerHeight - headerBottom - 24;
+
       if (available <= 0) {
         setCollapse(false);
         return;
@@ -45,7 +47,6 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
     check();
     const ro = new ResizeObserver(check);
     ro.observe(measure);
-    if (root.parentElement) ro.observe(root.parentElement);
     const aside = root.closest("aside");
     if (aside) {
       ro.observe(aside);
@@ -53,9 +54,11 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
       if (header) ro.observe(header);
     }
     window.addEventListener("resize", check);
+    window.addEventListener("scroll", check, { passive: true });
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", check);
+      window.removeEventListener("scroll", check);
     };
   }, [specs]);
 
@@ -63,10 +66,8 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
     <dl
       ref={rootRef}
       className={cn(
-        "relative mt-8 border-y border-[color:var(--line)] text-[0.95rem] leading-relaxed md:text-[1.05rem] sm:mt-0",
-        collapse
-          ? "max-h-full min-h-0 w-full overflow-hidden py-1"
-          : "space-y-5 pt-6 pb-10 sm:mt-auto sm:pb-12",
+        "relative mt-8 border-y border-[color:var(--line)] type-body sm:mt-0",
+        collapse ? "w-full py-1" : "space-y-5 pt-6 pb-10 sm:pb-12",
       )}
     >
       <div
@@ -137,10 +138,10 @@ export function ProductSpecs({ specs }: { specs: readonly Spec[] }) {
                 aria-labelledby={buttonId}
                 className={cn(
                   "grid transition-[grid-template-rows] duration-300 ease-out",
-                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+                  isOpen ? "grid-rows-[auto]" : "grid-rows-[0fr]",
                 )}
               >
-                <div className="overflow-hidden">
+                <div className={cn("min-h-0", !isOpen && "overflow-hidden")}>
                   <p className="pb-4 text-[color:var(--ink-soft)]">{spec.text}</p>
                 </div>
               </div>

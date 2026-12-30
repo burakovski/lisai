@@ -136,7 +136,7 @@ export function PostalSuggestInput({
                   setOpen(false);
                 }}
               >
-                <span className="text-[0.95rem] text-[color:var(--ink)] md:text-[1.05rem]">
+                <span className="type-input text-[color:var(--ink)]">
                   {mode === "postal"
                     ? `${item.zip} — ${item.city}`
                     : `${item.city} · ${item.zip}`}
