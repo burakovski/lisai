@@ -16,6 +16,8 @@ interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
   draggable?: boolean;
   /** Autoplay duration in seconds when `draggable` (default 40) */
   durationSec?: number;
+  /** Pause auto-scroll (e.g. touch video playback) */
+  paused?: boolean;
   children: React.ReactNode;
   repeat?: number;
 }
@@ -26,6 +28,7 @@ export function Marquee({
   pauseOnHover = false,
   draggable = false,
   durationSec = 40,
+  paused = false,
   children,
   repeat = 2,
   ...props
@@ -40,6 +43,8 @@ export function Marquee({
   const dragStartRef = useRef({ x: 0, offset: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [loopWidth, setLoopWidth] = useState(0);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
     if (!draggable || !stripRef.current) return;
@@ -64,7 +69,9 @@ export function Marquee({
       const dt = Math.min(now - last, 48);
       last = now;
       const paused =
-        isDraggingRef.current || (pauseOnHover && isHoveredRef.current);
+        pausedRef.current ||
+        isDraggingRef.current ||
+        (pauseOnHover && isHoveredRef.current);
       if (!paused) {
         offsetRef.current += dir * pxPerMs * dt;
         if (reverse) {

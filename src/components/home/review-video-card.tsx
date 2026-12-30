@@ -1,49 +1,83 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
+function subscribeHoverPlay(cb: () => void) {
+  const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function canHoverPlay() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
 type Props = {
+  id: string;
   video: string;
   poster: string;
   className?: string;
+  playingId: string | null;
+  onPlayingIdChange: (id: string | null) => void;
 };
 
-export function ReviewVideoCard({ video, poster, className }: Props) {
+export function ReviewVideoCard({
+  id,
+  video,
+  poster,
+  className,
+  playingId,
+  onPlayingIdChange,
+}: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [active, setActive] = useState(false);
+  const hoverPlay = useSyncExternalStore(subscribeHoverPlay, canHoverPlay, () => false);
+  const active = playingId === id;
 
-  const onEnter = () => {
-    setActive(true);
-    const el = videoRef.current;
-    if (!el) return;
+  const stopMedia = (el: HTMLVideoElement) => {
+    el.pause();
+    el.currentTime = 0;
+  };
+
+  const startMedia = (el: HTMLVideoElement) => {
     if (el.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) el.load();
     const p = el.play();
     if (p) p.catch(() => {});
   };
 
-  const onLeave = () => {
-    setActive(false);
+  const startPlayback = () => {
     const el = videoRef.current;
-    if (!el) return;
-    el.pause();
-    el.currentTime = 0;
+    if (el) startMedia(el);
+    onPlayingIdChange(id);
+  };
+
+  const stopPlayback = () => {
+    if (playingId !== id) return;
+    const el = videoRef.current;
+    if (el) stopMedia(el);
+    onPlayingIdChange(null);
   };
 
   const onToggle = () => {
-    if (active) onLeave();
-    else onEnter();
+    if (active) stopPlayback();
+    else startPlayback();
   };
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (!active) stopMedia(el);
+  }, [active]);
 
   return (
     <div
       className={cn(
-        "relative aspect-[9/16] h-[min(87vh,48rem,calc(100svh-32px))] w-auto shrink-0 overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper-soft)]",
+        "relative aspect-[9/16] w-[80cqw] h-auto max-h-[min(87vh,calc(100svh-32px))] shrink-0 overflow-hidden border border-[color:var(--line)] bg-[color:var(--paper-soft)] sm:h-[min(87vh,48rem,calc(100svh-32px))] sm:max-h-none sm:w-auto",
         className,
       )}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
+      onMouseEnter={hoverPlay ? startPlayback : undefined}
+      onMouseLeave={hoverPlay ? stopPlayback : undefined}
       onClick={onToggle}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -63,7 +97,7 @@ export function ReviewVideoCard({ video, poster, className }: Props) {
           "object-cover transition-all duration-500",
           active ? "scale-105 opacity-0 grayscale-0" : "opacity-100 grayscale",
         )}
-        sizes="420px"
+        sizes="(max-width: 639px) 80vw, 420px"
       />
       <video
         ref={videoRef}

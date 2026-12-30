@@ -31,7 +31,7 @@ export function SectionEyebrow({
       className={cn("shrink-0", className)}
       style={{ width: "min(var(--eyebrow-rule), calc(100vw - 2.5rem))" }}
     >
-      <p className={cn("type-eyebrow", text)}>{children}</p>
+      <p className={cn("type-eyebrow leading-[1.2]", text)}>{children}</p>
       <div className={cn("mt-3 h-px w-full", line)} aria-hidden />
     </div>
   );
